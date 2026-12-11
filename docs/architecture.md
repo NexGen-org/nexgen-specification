@@ -69,6 +69,9 @@ Resource例:
 }
 ```
 
+### Resource Access / Semantics
+共通Resource Access Interfaceと検証済みAdapterを使用し、初期実装はRESTとする。ドメイン固有の意味定義と既存の意味体系への任意マッピングを許容する。詳細はADR-0019、0020を参照。
+
 ## Intent
 Default / Explicit / Implicitを扱い、明示的な要求を暗黙推論より優先する。自然言語は必須ではない。初回はDefault Intentの基本UIを提供し、AIが利用できない場合もフォールバック可能とする。Intent Resolverは目的・必須条件・選好・文脈を正規化し、ユーザーが訂正できるようにする。Intentは認可・同意ではない。
 
@@ -103,6 +106,9 @@ Hybrid Plannerは原則、実データではなくメタデータとIntentから
 ## Presentation
 CoreはUIプロトコルから独立し、初期リファレンス実装はA2UI Adapterとする。表示計画とData Modelを分離し、Rendererがクライアントの共通CatalogとThemeを用いて描画する。ドメインは宣言的な組み合わせで拡張できるが、任意コードの配信は許可しない。未登録コンポーネント、循環参照、過剰なネスト、危険なURLを検証し、未対応時のフォールバックを用意する。独自拡張構文は今後定義する。
 
+### Presentation / Client / Interaction
+表示目的と任意のレイアウトヒントを持つHybrid Presentation IRを使用する。クライアントは最低限の意味上の能力と追加能力の交渉を備える。操作はローカル処理、Intent更新・再解決、Resource移動、Action要求に分類する。詳細はADR-0021〜0023を参照。
+
 ## Action / Authorization
 Intent、Capability、Authorization、Consentは独立する。Action Gatewayは検証・認可・承認を管理し、ドメインが最終実行を担う。
 | Risk | 操作 | 制御 |
@@ -125,7 +131,7 @@ Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Truste
 Centralized、Domain Hosted、Client Hosted、Hybridを許容する。実行基盤、実装言語、運営主体を限定しない。どの配置でもドメインによるデータ管理と最終認可を維持する。
 
 ## 実装と仕様の区別
-18件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
+23件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
 詳細な決定は [ADR一覧](adr/README.md)、実装計画は [Roadmap](roadmap.md) を参照。
 
 ## References

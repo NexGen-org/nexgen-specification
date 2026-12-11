@@ -20,3 +20,8 @@
 - [ADR-0016: Policy-Based Hybrid](0016-policy-based-hybrid.md) — Accepted
 - [ADR-0017: Security & Trust Principles](0017-security-trust.md) — Accepted
 - [ADR-0018: Deployment Independent](0018-deployment-independent.md) — Accepted
+- [ADR-0019: Adapter Based Resource Access](0019-adapter-based-resource-access.md) — Accepted
+- [ADR-0020: Hybrid Semantics](0020-hybrid-semantics.md) — Accepted
+- [ADR-0021: Hybrid Presentation](0021-hybrid-presentation.md) — Accepted
+- [ADR-0022: Baseline + Negotiation](0022-baseline-negotiation.md) — Accepted
+- [ADR-0023: Hybrid Interaction](0023-hybrid-interaction.md) — Accepted
