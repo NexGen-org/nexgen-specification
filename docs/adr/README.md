@@ -27,3 +27,4 @@
 - [ADR-0023: Hybrid Interaction](0023-hybrid-interaction.md) — Accepted
 - [ADR-0024: Distributed State](0024-distributed-state.md) — Accepted
 - [ADR-0025: Separate Action Adapter](0025-separate-action-adapter.md) — Accepted
+- [ADR-0026: Policy Based Recovery](0026-policy-based-recovery.md) — Accepted
