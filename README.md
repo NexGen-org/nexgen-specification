@@ -1,2 +1,14 @@
-# nexgen-specification
-NexGenプロジェクトの設計思想・ロードマップの整備
+# NexGen Specification
+
+Intent-Driven Web Architecture — Webはページではなく、ユーザーの意図によって駆動されるべきである。
+
+このリポジトリはNexGenの仕様の正本です。v0.1.0の18件の設計判断は採用済みですが、ワイヤ仕様・適合性試験は未確定です。
+
+- [Architecture v0.1](docs/architecture.md)
+- [Philosophy](docs/philosophy.md)
+- [ADR一覧](docs/adr/README.md)
+- [Roadmap](docs/roadmap.md)
+- [詳細仕様](specification/v0.1/README.md)
+- [リファレンス実装](https://github.com/NexGen-org/nexgen)
+
+変更はADRで記録し、既存決定を変更する場合は後続ADRで置き換え関係を明記する。
