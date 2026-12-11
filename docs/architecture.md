@@ -110,6 +110,8 @@ CoreはUIプロトコルから独立し、初期リファレンス実装はA2UI 
 表示目的と任意のレイアウトヒントを持つHybrid Presentation IRを使用する。クライアントは最低限の意味上の能力と追加能力の交渉を備える。操作はローカル処理、Intent更新・再解決、Resource移動、Action要求に分類する。詳細はADR-0021〜0023を参照。
 
 ## Action / Authorization
+Resource AdapterとAction Adapterを独立させる。Action Gatewayは検証済みAction Adapterを介してドメインの操作を実行し、参照と状態変更の権限を分離する。重大操作はドメインがPrepare/Commitの取引固定・再検証・冪等性を保証できる場合に限り許可する。詳細は[ADR-0025](adr/0025-separate-action-adapter.md)を参照。
+
 Intent、Capability、Authorization、Consentは独立する。Action Gatewayは検証・認可・承認を管理し、ドメインが最終実行を担う。
 | Risk | 操作 | 制御 |
 |---|---|---|
@@ -134,7 +136,7 @@ Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Truste
 Centralized、Domain Hosted、Client Hosted、Hybridを許容する。実行基盤、実装言語、運営主体を限定しない。どの配置でもドメインによるデータ管理と最終認可を維持する。
 
 ## 実装と仕様の区別
-24件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
+25件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
 詳細な決定は [ADR一覧](adr/README.md)、実装計画は [Roadmap](roadmap.md) を参照。
 
 ## References
