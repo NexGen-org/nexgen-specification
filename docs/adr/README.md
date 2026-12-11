@@ -28,3 +28,4 @@
 - [ADR-0024: Distributed State](0024-distributed-state.md) — Accepted
 - [ADR-0025: Separate Action Adapter](0025-separate-action-adapter.md) — Accepted
 - [ADR-0026: Policy Based Recovery](0026-policy-based-recovery.md) — Accepted
+- [ADR-0027: Layered Versioning](0027-layered-versioning.md) — Accepted

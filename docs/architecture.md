@@ -129,6 +129,9 @@ Resource Cache / Domain Context Cache / Execution Plan Cache / Presentation Cach
 ## Error Recovery
 エラーの種類・依存関係・リスク・ポリシーに応じ、信頼されたプログラムが安全な再試行、制限付き再計画、代替表現、部分結果、状態照会、拒否を選択する。必須条件や認可・承認を緩和しない。不明な状態変更結果は状態照会を優先し、無条件に再実行しない。詳細は[ADR-0026](adr/0026-policy-based-recovery.md)を参照。
 
+## Version Management
+共通仕様のバージョンとドメイン固有の定義・実データのRevisionを分離する。対応バージョンを交渉し、非互換な定義を暗黙に使用しない。キャッシュは実際の依存関係と認可境界に基づき再検証する。詳細は[ADR-0027](adr/0027-layered-versioning.md)を参照。
+
 ## Security
 Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Trusted Execution、Consent、Revocable Delegation、Auditability、Data Minimizationを必須原則とする。AI・クライアント・外部データは信頼できない入力として検証する。機密情報をログ・プロンプトに不必要に出力しない。ドメイン間で権限や非公開キャッシュを共有しない。OAuth 2.0 / OpenID Connect / WebAuthn等の既存技術を利用可能とし、独自暗号を原則作らない。
 
@@ -139,7 +142,7 @@ Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Truste
 Centralized、Domain Hosted、Client Hosted、Hybridを許容する。実行基盤、実装言語、運営主体を限定しない。どの配置でもドメインによるデータ管理と最終認可を維持する。
 
 ## 実装と仕様の区別
-26件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
+27件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
 詳細な決定は [ADR一覧](adr/README.md)、実装計画は [Roadmap](roadmap.md) を参照。
 
 ## References
