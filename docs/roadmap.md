@@ -3,19 +3,19 @@
 ## 現行コードと移行
 - data-transform: 現在は domain + page ID をキーにKVからPageContextを取得。Domain Interface / Resource Executorへ段階的に移行。
 - markup-generator: 現在はPageContextをLLMに渡しHTML/CSSを直接生成。Intent Resolver、Hybrid Planner、Validator、A2UI Adapterへ段階的に移行。
-- 既存2 Worker構成をPoCで維持し、React等のWeb Clientを追加する候補。物理的な分割は仕様で強制しない。
+- 新しいリファレンス実装はEngine WorkerとWeb Clientを初期デプロイ対象とする。独立ドメインは別リポジトリ・別デプロイの検証サービスとし、DB・業務ロジック・ホスティングをNexGenの管理対象に含めない。物理構成は仕様で強制しない。
 - 既存の公開デモは現行方式。新仕様の実装済み機能として扱わない。
 
 ## 実装順序
-1. 仕様とADRのレビュー、正式なJSON Schema・API契約の設計。
+1. リファレンス実装のインフラ・非機能要件設計（[Infrastructure](https://github.com/NexGen-org/nexgen/tree/main/docs/infrastructure)）と仕様・ADRのレビュー、正式なJSON Schema・API契約の設計。
 2. 既存実装の秘密情報ログ・データアクセス境界・生成HTMLの安全性のレビューと改善（公開範囲は未確認）。
-3. Resource First、Domain Context、Intent Resolver、Hybrid Planner、Validator、A2UI Adapter、Web Client。
+3. CI/CDとEngine/Clientのインフラ構築、Resource First、Domain Context、Intent Resolver、Hybrid Planner、Validator、A2UI Adapter、Web Client。独立ドメインとのHTTPS相互運用を検証する。
 4. Layered Cache、ストリーミング、差分更新、SSR/SEO検証。
 5. Action Gateway、Prepare/Commit、Trusted UI、模擬購入・認可テスト。実決済・事前委譲はPoC対象外。
 6. 検証結果をv0.2とADRへ反映。
 
 ## 暫定PoC目標（未合意の数値を含む）
-- 独立した2ドメイン以上、同一Resourceで3種類以上のUI。
+- 独立した2ドメイン以上との相互運用、同一Resourceで3種類以上のUI。サンプルドメインの運営はコア実装と分離する。
 - キャッシュ済み初回表示1秒以内、キャッシュミス時の初回有用表示3秒以内。
 - 同一モデル・データ・ネットワーク・表示要件で旧HTML方式と比較し、生成トークン数、TTFB、初回有用表示、描画完了、Workers CPU、クライアントCPU、コストを測定。冷・温キャッシュを分け、p50/p95を記録する。
 - 再利用可能な構造化Intent/PlanのキャッシュヒットでLLM呼び出し0回。
