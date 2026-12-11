@@ -25,3 +25,4 @@
 - [ADR-0021: Hybrid Presentation](0021-hybrid-presentation.md) — Accepted
 - [ADR-0022: Baseline + Negotiation](0022-baseline-negotiation.md) — Accepted
 - [ADR-0023: Hybrid Interaction](0023-hybrid-interaction.md) — Accepted
+- [ADR-0024: Distributed State](0024-distributed-state.md) — Accepted
