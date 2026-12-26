@@ -10,7 +10,7 @@
 1. リファレンス実装のインフラ・非機能要件設計（[Infrastructure](https://github.com/NexGen-org/nexgen/tree/main/docs/infrastructure)）と仕様・ADRのレビュー、正式なJSON Schema・API契約の設計。
 2. 既存実装の秘密情報ログ・データアクセス境界・生成HTMLの安全性のレビューと改善（公開範囲は未確認）。
 3. CI/CDとEngine/Clientのインフラ構築、Resource First、Domain Context、Intent Resolver、Hybrid Planner、Validator、A2UI Adapter、Web Client。独立ドメインとのHTTPS相互運用を検証する。
-4. Layered Cache、ストリーミング、差分更新、SSR/SEO検証。
+4. Layered Cache、ストリーミング、差分更新、SSR/SEO検証。リファレンス実装では [INFRA-0003: Purpose Based Storage](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0003.md) を採用済み。公開・派生キャッシュの初期候補はWorkers KVとし、Engine固有の永続化は必要時にのみ追加する。共通仕様にストレージ製品を強制しない。
 5. Action Gateway、Prepare/Commit、Trusted UI、模擬購入・認可テスト。実決済・事前委譲はPoC対象外。
 6. 検証結果をv0.2とADRへ反映。
 
