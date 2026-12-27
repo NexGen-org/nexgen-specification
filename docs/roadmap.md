@@ -1,14 +1,14 @@
 # NexGen v0.1 Roadmap
 
-## 現行コードと移行
-- data-transform: 現在は domain + page ID をキーにKVからPageContextを取得。Domain Interface / Resource Executorへ段階的に移行。
-- markup-generator: 現在はPageContextをLLMに渡しHTML/CSSを直接生成。Intent Resolver、Hybrid Planner、Validator、A2UI Adapterへ段階的に移行。
+## 旧実装と新規構築（Greenfield）
+- data-transformとmarkup-generatorは旧PoCの比較・履歴保存用とする。旧環境を廃止し、新しいリファレンス実装を独立した環境に新規構築する。既存Worker・KV・資格情報・PageContextを流用せず、段階的なインプレース移行は行わない。
+- 旧環境の稼働状況、依存先、共有リソース、ルート、必要なデータの保持・バックアップ、資格情報の失効を確認してから廃止作業を行う。外部Domain運営者の資産や他サービスの共有リソースは管理対象外。実際の停止・削除は未実施。
 - 新しいリファレンス実装はEngine WorkerとWeb Clientを初期デプロイ対象とする。独立ドメインは別リポジトリ・別デプロイの検証サービスとし、DB・業務ロジック・ホスティングをNexGenの管理対象に含めない。物理構成は仕様で強制しない。
-- 既存の公開デモは現行方式。新仕様の実装済み機能として扱わない。
+- 旧公開デモは廃止予定。稼働状況は未確認で、新仕様の実装済み機能として扱わない。
 
 ## 実装順序
 1. リファレンス実装のインフラ・非機能要件設計（[Infrastructure](https://github.com/NexGen-org/nexgen/tree/main/docs/infrastructure)）。初期インフラADR 9件は採用済み。次に仕様・インフラADRの横断レビュー、詳細設計、正式なJSON Schema・API契約の設計を行う。
-2. 既存実装の秘密情報ログ・データアクセス境界・生成HTMLの安全性のレビューと改善（公開範囲は未確認）。リファレンス実装では [INFRA-0004: Layered Trust Architecture](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0004.md) を採用済み。信頼境界別の検証・最小権限・Secrets管理を具体化し、初期の公開データ読み取りPoCと後続の模擬Actionを分離する。Domain内部のセキュリティ運用は各運営者の責務。
+2. 旧環境の廃止計画と旧資格情報の失効・露出可能性の調査（稼働状況・公開範囲は未確認）。新環境はクリーンに構築し、旧コードの改修・インプレース移行を新仕様実装の前提にしない。リファレンス実装では [INFRA-0004: Layered Trust Architecture](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0004.md) を採用済み。信頼境界別の検証・最小権限・Secrets管理を具体化し、初期の公開データ読み取りPoCと後続の模擬Actionを分離する。Domain内部のセキュリティ運用は各運営者の責務。
 3. CI/CDとEngine/Clientのインフラ構築、Resource First、Domain Context、Intent Resolver、Hybrid Planner、Validator、A2UI Adapter、Web Client。独立ドメインとのHTTPS相互運用を検証する。リファレンス実装では [INFRA-0005: Hybrid Environment](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0005.md) を採用済み。Local/Stagingを初期構成とし、Productionは正式公開時、Preview/Evaluationは必要時に追加する。評価条件をバージョン管理し、環境間のSecrets・キャッシュ・権限を分離する。[INFRA-0006: Progressive IaC](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0006.md) を採用済み。初期の構成管理とCI/CDをコード化し、追加IaCは必要時に導入する。決定的な契約・セキュリティテストとAI評価を区別する。
 4. Layered Cache、ストリーミング、差分更新、SSR/SEO検証。リファレンス実装では [INFRA-0003: Purpose Based Storage](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0003.md) を採用済み。公開・派生キャッシュの初期候補はWorkers KVとし、Engine固有の永続化は必要時にのみ追加する。共通仕様にストレージ製品を強制しない。[INFRA-0007: Hybrid Observability](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0007.md) を採用済み。基盤標準監視と共通計装を組み合わせ、Engine各段階・外部呼び出し・Client描画を計測する。ドメイン内部の監視は対象外。[INFRA-0008: Progressive Resilience](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0008.md) を採用済み。制限付きの回復・安全な縮退・拒否を基本とし、追加冗長化は実測や要件に応じて導入する。Engine/Clientの復旧を対象とし、Domain内部の復旧は運営者の責務。[INFRA-0009: Adaptive Cost Control](https://github.com/NexGen-org/nexgen/blob/main/docs/adr/INFRA-0009.md) を採用済み。実行上限、利用量計測、安全なキャッシュ・ルール再利用を初期に導入し、高度な費用制御は必要時に追加する。予算額・制限値は未確定。
 5. Action Gateway、Prepare/Commit、Trusted UI、模擬購入・認可テスト。実決済・事前委譲はPoC対象外。
@@ -17,7 +17,7 @@
 ## 暫定PoC目標（未合意の数値を含む）
 - 独立した2ドメイン以上との相互運用、同一Resourceで3種類以上のUI。サンプルドメインの運営はコア実装と分離する。
 - キャッシュ済み初回表示1秒以内、キャッシュミス時の初回有用表示3秒以内。
-- 同一モデル・データ・ネットワーク・表示要件で旧HTML方式と比較し、生成トークン数、TTFB、初回有用表示、描画完了、Workers CPU、クライアントCPU、コストを測定。冷・温キャッシュを分け、p50/p95を記録する。
+- 旧環境を維持することなく、必要時は隔離した安全な比較用実装・公開または合成データで旧HTML方式を再現する。同一モデル・データ・ネットワーク・表示要件で比較し、生成トークン数、TTFB、初回有用表示、描画完了、Workers CPU、クライアントCPU、コストを測定。冷・温キャッシュを分け、p50/p95を記録する。
 - 再利用可能な構造化Intent/PlanのキャッシュヒットでLLM呼び出し0回。
 - 元データとの不整合なし、ドメイン間不正アクセス・未承認重大操作の試験ケースをすべて拒否。
 - 目標は未実測であり、性能保証ではない。
