@@ -98,12 +98,20 @@ Hybrid Plannerは原則、実データではなくメタデータとIntentから
   "operations": [
     {"type": "resource.query", "resource": "products", "filter": {"price": {"lte": 100000}}, "limit": 20}
   ],
-  "analysis": {"required": false},
-  "presentation": {"component": "ProductList", "dataPath": "/products"}
+  "analysis": {"required": false}
 }
 ```
 
 ## Presentation
+Execution Planの実行操作とPresentation IRの表示目的は論理的に分離する。Planからクライアント固有コンポーネントへの必須依存を持たせない。表示目的はIntent・検証済み結果等に基づいて解決する。以下は別個の非規範的なPresentation IR概念例（正式なフィールドや型は未確定）。
+
+```json
+{
+  "purpose": "list",
+  "dataPath": "/products"
+}
+```
+
 CoreはUIプロトコルから独立し、初期リファレンス実装はA2UI Adapterとする。表示計画とData Modelを分離し、Rendererがクライアントの共通CatalogとThemeを用いて描画する。ドメインは宣言的な組み合わせで拡張できるが、任意コードの配信は許可しない。未登録コンポーネント、循環参照、過剰なネスト、危険なURLを検証し、未対応時のフォールバックを用意する。独自拡張構文は今後定義する。
 
 ### Presentation / Client / Interaction
@@ -143,7 +151,7 @@ Centralized、Domain Hosted、Client Hosted、Hybridを許容する。実行基�
 
 ## 実装と仕様の区別
 27件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
-詳細な決定は [ADR一覧](adr/README.md)、実装計画は [Roadmap](roadmap.md) を参照。
+詳細な決定は [ADR一覧](adr/README.md)、横断レビュー・改善事項は [Architecture review](reviews/v0.1-architecture-review.md)、実装計画は [Roadmap](roadmap.md) を参照。
 
 ## References
 - [data-transform](https://github.com/NexGen-org/nexgen-worker-data-transform/blob/main/src/index.ts)

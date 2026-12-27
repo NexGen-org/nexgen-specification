@@ -7,7 +7,9 @@ Intent-Driven Web Architecture — Webはページではなく、ユーザーの
 - [Architecture v0.1](docs/architecture.md)
 - [Philosophy](docs/philosophy.md)
 - [ADR一覧](docs/adr/README.md)
+- [Architecture review / 改善事項](docs/reviews/v0.1-architecture-review.md)
 - [Roadmap](docs/roadmap.md)
+- [最小PoC計画](https://github.com/NexGen-org/nexgen/blob/main/docs/poc/plan.md)
 - [詳細仕様](specification/v0.1/README.md)
 - [リファレンス実装](https://github.com/NexGen-org/nexgen)
 
