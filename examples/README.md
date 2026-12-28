@@ -1,3 +1,5 @@
 # Examples
 
 [Domain Manifest/Registryの構造fixture](../specification/v0.1/domain/fixtures/README.md)を追加。全体の適合性試験は未完了。概念例は [Architecture](../docs/architecture.md) を参照。
+
+[EC・不動産Resource fixture](../specification/v0.1/resource/fixtures/README.md)を追加。オフライン契約確認済み、独立APIや完全Intent契約の適合性試験は未実施。
