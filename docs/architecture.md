@@ -152,6 +152,8 @@ Resource Cache / Domain Context Cache / Execution Plan Cache / Presentation Cach
 Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Trusted Execution、Consent、Revocable Delegation、Auditability、Data Minimizationを必須原則とする。AI・クライアント・外部データは信頼できない入力として検証する。機密情報をログ・プロンプトに不必要に出力しない。ドメイン間で権限や非公開キャッシュを共有しない。OAuth 2.0 / OpenID Connect / WebAuthn等の既存技術を利用可能とし、独自暗号を原則作らない。
 
 ## State Management
+M0の正式な[Event / Error Profile・State Synchronization](../specification/v0.1/event/README.md)を参照。Semantic Event、HTTP、Client状態と短寿命のEngine検証用状態、原子的Revision確認・予約、RFC 9457、固定互換Profileを定義。業務データの書き込みは対象外。実装・適合性は未検証。
+
 状態は責務と信頼境界に応じてClient・Engine・Domainで分散管理する。ClientはUI・Navigation・Intent、Engineは必要なExecution・派生Presentation・Cache、DomainはResource・業務取引・最終認可を管理する。配置は論理的責務であり物理構成を限定しない。クライアント状態は認可の根拠とせず、更新時の検証・競合制御を行う。詳細は[ADR-0024](adr/0024-distributed-state.md)を参照。
 
 ## Deployment

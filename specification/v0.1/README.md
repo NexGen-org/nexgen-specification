@@ -8,6 +8,7 @@
 - [Intent Contract / Intent Resolver](intent/README.md): 初期契約採用済み（Domain Intent定義・意味制約・候補/解決結果・Revision更新・offline fixture）。実AI・実装/適合性は未検証。
 - [Execution Plan / Validation](plan/README.md): 初期読み取り契約採用済み（Plan・Validator・Result・予算・M3再利用境界、offline fixture確認済み）。実行時・実AI・相互運用・Cacheは未検証。
 - [Presentation IR / Presentation Generator](presentation/README.md): 初期読み取り契約採用済み（IR/Data Model、意味検証、固定A2UI 1.0 Profile、fallback、offline fixture）。実SDK・Renderer・相互運用は未検証。
-- 次: Event/Error / State・互換プロファイルの残項目。
+- [Event / Error Profile・State Synchronization](event/README.md): 初期読み取り契約採用済み（Semantic Event、HTTP、状態予約/Revision/有効期限、RFC 9457、固定Profile、offline fixture）。実HTTP・状態ストア・認可/競合・Renderer未検証。
+- 次: M0詳細契約の横断レビューと完了判定。主要契約の採用は実装試験完了を意味しない。
 
 [横断レビュー](../../docs/reviews/v0.1-architecture-review.md)と[最小PoC計画](https://github.com/NexGen-org/nexgen/blob/main/docs/poc/plan.md)に従う。公開モックデータ、既知ドメイン、REST、固定のA2UI互換プロファイルのみ。

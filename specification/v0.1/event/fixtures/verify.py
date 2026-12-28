@@ -1,0 +1,107 @@
+"""Offline schema and transition oracle only. No actual HTTP, concurrency, storage or authorization."""
+import json, copy
+from pathlib import Path
+from jsonschema import Draft202012Validator, ValidationError
+from referencing import Registry, Resource
+root=Path(__file__).resolve().parent
+spec=root.parent.parent
+names=("resource","intent","plan","presentation","event")
+schemas=[json.loads((spec/n/"schemas"/(n+".schema.json")).read_text()) for n in names]
+reg=Registry().with_resources([("urn:nexgen:"+n+":0.1.0",Resource.from_contents(s)) for n,s in zip(names,schemas)])
+for s in schemas:Draft202012Validator.check_schema(s)
+def validate(name,x):Draft202012Validator({"$ref":"urn:nexgen:event:0.1.0#/$defs/"+name},registry=reg).validate(x)
+def need(ok,why):
+    if not ok:raise ValueError(why)
+def change(x,edits):
+    for c in edits:
+        t=x
+        for k in c["path"][:-1]:t=t[k]
+        if c["op"]=="remove":del t[c["path"][-1]]
+        else:t[c["path"][-1]]=c["value"]
+def outcome(fn):
+    try:fn();return "accept"
+    except (ValueError,ValidationError,KeyError,TypeError):return "reject"
+f=json.loads((root/"cases.json").read_text())
+for c in f["cases"]:
+    x=copy.deepcopy(f["bases"][c["base"]]);change(x,c["changes"])
+    actual=outcome(lambda:validate("event",x))
+    assert actual==c["expected"],(c["name"],actual)
+    print("event",c["name"],actual)
+# Shape-only illustrative response, not full upstream A2UI or semantic display proof.
+for k in ("response","clarification"):validate("response",f[k]);print(k,"accept")
+for path,value in [
+    (["surface","version"],"0.9.1"),
+    (["surface","createSurface","components",1,"text"],{"@call":"openUrl"}),
+    (["surface","createSurface","components",1,"text"],{"@path":"/other"}),
+    (["surface","createSurface","components",1,"component"],"Button"),
+    (["surface","createSurface","sendDataModel"],True),
+    (["controls","recordIds"],["record-001","record-001"]),
+    (["intent","context"],{}),
+    (["state","expiresAt"],-1)]:
+    x=copy.deepcopy(f["response"]);change(x,[{"path":path,"value":value,"op":"set"}])
+    assert outcome(lambda:validate("response",x))=="reject",path
+    print("response mutation",path,"reject")
+for err in f["errorCases"]:validate("problem",err);print("problem",err["code"],"accept")
+for field,value in [("status",200),("recovery","auto-retry"),("type","https://evil.example"),("detail","raw secret"),("code","UNKNOWN")]:
+    x={**f["errorCases"][0],field:value}
+    assert outcome(lambda:validate("problem",x))=="reject",field
+    print("problem mutation",field,"reject")
+# Synthetic authoritative in-memory state. Actual atomicity is an M1/M3 runtime test.
+def state(phase="ready"):
+    return dict(phase=phase,ref=f["bases"]["next"]["binding"]["stateRef"],rev="s2" if phase=="pending" else "s1",presentation="presentation-001",clarification="clarification-001",intentRev=f["bases"]["update"]["payload"]["baseRevision"],proposal=f["bases"]["confirm"]["payload"]["proposal"],owner=True,idle=1900,absolute=4600,pendingExpiry=1300,context=True,busy=False,used=set(),events=0,size=1024,seen=2,visible={"record-001","record-002"},continuation=True,prior=True,fence=0)
+def reserve(s,x,now):
+    validate("event",x);b=x["binding"];typ=x["type"]
+    need(s["owner"] and b["stateRef"]==s["ref"],"scope")
+    need(now<min(s["idle"],s["absolute"]),"expired")
+    need(not s["busy"] and x["eventId"] not in s["used"],"busy/replay")
+    need(s["events"]<512 and s["size"]<=4194304 and s["seen"]<=10050,"capacity")
+    if typ=="state.resync":
+        need(s["phase"] in ("ready","needs-resync") and s["prior"],"no accepted intent")
+    elif b["kind"]=="active":
+        need(s["phase"]=="ready" and b["baseRevision"]==s["rev"] and b["presentationId"]==s["presentation"],"stale")
+    elif b["kind"]=="pending":
+        need(s["phase"]=="pending" and b["baseRevision"]==s["rev"] and b["clarificationId"]==s["clarification"],"pending mismatch")
+    else:raise ValueError("not bound")
+    if typ=="intent.confirm":
+        need(now<s["pendingExpiry"] and x["payload"]["clarificationId"]==s["clarification"] and x["payload"]["proposal"]==s["proposal"],"candidate invalid")
+    if typ=="intent.update":need(x["payload"]["baseRevision"]==s["intentRev"],"stale intent")
+    if typ=="resource.navigate":need(set(x["payload"]["recordIds"])<=s["visible"],"ineligible selection")
+    if typ=="page.next":need(s["continuation"],"no continuation")
+    # Simulates authoritative current context signal; in runtime check independently after reserve before Resource/AI.
+    need(s["context"],"context changed")
+    s["used"].add(x["eventId"]);s["events"]+=1;s["fence"]+=1;s["busy"]=True;s["phase"]="processing";s["presentation"]=None;s["clarification"]=None
+    s["rev"]="reserved-"+str(s["fence"]);s["leaseUntil"]=now+15;return s["fence"]
+def finalize(s,x,fence,now,success=True,clarify=False):
+    need(s["busy"] and fence==s["fence"] and now<min(s["idle"],s["absolute"],s["leaseUntil"]) and s["context"],"stale fence/expiry")
+    s["busy"]=False;s["rev"]="final-"+str(fence)
+    if not success:s["phase"]="needs-resync";return
+    s["idle"]=min(now+900,s["absolute"])
+    if clarify:s["phase"]="pending";s["clarification"]="new-clarification";return
+    s["phase"]="ready";s["presentation"]="new-presentation"
+    if x["type"]!="page.next":s["intentRev"]="new-intent-"+str(fence)
+    if x["type"]=="state.resync":s["seen"]=0
+for name,base,phase,expected,mods in f["stateCases"]:
+    s=state(phase);x=copy.deepcopy(f["bases"][base]);now=mods.get("now",1000)
+    for k,v in mods.items():
+        if k in ("baseRevision","presentationId","clarificationId"):x["binding"][k]=v
+        elif k=="intentRevision":x["payload"]["baseRevision"]=v
+        elif k=="recordIds":x["payload"]["recordIds"]=v
+        elif k=="changeProposal":x["payload"]["proposal"]["constraints"]=[]
+        elif k=="used":s["used"].add(x["eventId"])
+        elif k!="now":s[k]=v
+    actual=outcome(lambda:reserve(s,x,now))
+    assert actual==expected,(name,actual,expected)
+    print("state",name,actual)
+# Sequential model of duplicate/competing reservation, late commit, failure, revision distinction.
+s=state();x=copy.deepcopy(f["bases"]["next"]);old=s["intentRev"];fence=reserve(s,x,1000)
+y=copy.deepcopy(x);y["eventId"]="event_1123456789abcdefghi"
+assert outcome(lambda:reserve(s,y,1000))=="reject";print("transition competing reservation reject")
+finalize(s,x,fence,1001);assert s["intentRev"]==old and s["rev"]!="s1" and s["presentation"]!="presentation-001";print("transition page revision accept")
+assert outcome(lambda:reserve(s,x,1002))=="reject";print("transition duplicate completed reject")
+assert outcome(lambda:finalize(s,x,fence,1002))=="reject";print("transition delayed finalize reject")
+s=state("pending");x=copy.deepcopy(f["bases"]["confirm"]);fence=reserve(s,x,1000);finalize(s,x,fence,1001,False)
+assert s["phase"]=="needs-resync" and s["clarification"] is None and outcome(lambda:reserve(s,x,1002))=="reject";print("transition confirmation failure consumes accept")
+s=state();x=copy.deepcopy(f["bases"]["next"]);fence=reserve(s,x,1000);assert outcome(lambda:finalize(s,x,fence,1900))=="reject";print("transition expiration before finalize reject")
+s=state();x=copy.deepcopy(f["bases"]["next"]);fence=reserve(s,x,1000);assert outcome(lambda:finalize(s,x,fence,1015))=="reject";print("transition lease expiry reject")
+s=state();x=copy.deepcopy(f["bases"]["resync"]);fence=reserve(s,x,1000);finalize(s,x,fence,1001);assert s["seen"]==0 and s["intentRev"]!="intent-001";print("transition explicit resync accept")
+print("Offline event/schema/state oracle passed; live atomic store, owner/CSRF, transport, security, budget and renderer tests pending.")

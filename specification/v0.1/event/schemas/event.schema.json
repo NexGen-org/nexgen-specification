@@ -1,0 +1,1829 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nexgen:event:0.1.0",
+  "$defs": {
+    "binding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "start"
+            },
+            "viewId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "kind",
+            "viewId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "active"
+            },
+            "stateRef": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "baseRevision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "presentationId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "kind",
+            "stateRef",
+            "baseRevision",
+            "presentationId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "pending"
+            },
+            "stateRef": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "baseRevision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "clarificationId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            }
+          },
+          "required": [
+            "kind",
+            "stateRef",
+            "baseRevision",
+            "clarificationId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "resync"
+            },
+            "stateRef": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "kind",
+            "stateRef"
+          ]
+        }
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "intent.default"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "start"
+                },
+                "viewId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                }
+              },
+              "required": [
+                "kind",
+                "viewId"
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "default"
+                },
+                "domainId": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 253,
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+                }
+              },
+              "required": [
+                "kind",
+                "domainId"
+              ]
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "intent.submit"
+            },
+            "binding": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "start"
+                    },
+                    "viewId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "viewId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "active"
+                    },
+                    "stateRef": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    },
+                    "baseRevision": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    "presentationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "stateRef",
+                    "baseRevision",
+                    "presentationId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "pending"
+                    },
+                    "stateRef": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    },
+                    "baseRevision": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    "clarificationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "stateRef",
+                    "baseRevision",
+                    "clarificationId"
+                  ]
+                }
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "structured"
+                },
+                "proposal": {
+                  "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
+                }
+              },
+              "required": [
+                "kind",
+                "proposal"
+              ]
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "intent.resolve"
+            },
+            "binding": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "start"
+                    },
+                    "viewId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "viewId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "active"
+                    },
+                    "stateRef": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    },
+                    "baseRevision": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    "presentationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "stateRef",
+                    "baseRevision",
+                    "presentationId"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "pending"
+                    },
+                    "stateRef": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                    },
+                    "baseRevision": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    },
+                    "clarificationId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "stateRef",
+                    "baseRevision",
+                    "clarificationId"
+                  ]
+                }
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "natural"
+                },
+                "domainId": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 253,
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                }
+              },
+              "required": [
+                "kind",
+                "domainId",
+                "text"
+              ]
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "intent.confirm"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "pending"
+                },
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "baseRevision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "clarificationId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                }
+              },
+              "required": [
+                "kind",
+                "stateRef",
+                "baseRevision",
+                "clarificationId"
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "confirm"
+                },
+                "clarificationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "proposal": {
+                  "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
+                }
+              },
+              "required": [
+                "kind",
+                "clarificationId",
+                "proposal"
+              ]
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "intent.update"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "active"
+                },
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "baseRevision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "presentationId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                }
+              },
+              "required": [
+                "kind",
+                "stateRef",
+                "baseRevision",
+                "presentationId"
+              ]
+            },
+            "payload": {
+              "$ref": "urn:nexgen:intent:0.1.0#/$defs/intentUpdate"
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "resource.navigate"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "active"
+                },
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "baseRevision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "presentationId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                }
+              },
+              "required": [
+                "kind",
+                "stateRef",
+                "baseRevision",
+                "presentationId"
+              ]
+            },
+            "payload": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "target": {
+                      "const": "detail"
+                    },
+                    "intentId": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "recordIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                      },
+                      "minItems": 1,
+                      "maxItems": 1,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "target",
+                    "intentId",
+                    "recordIds"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "target": {
+                      "const": "compare"
+                    },
+                    "intentId": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "recordIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 5,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "target",
+                    "intentId",
+                    "recordIds"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "page.next"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "active"
+                },
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "baseRevision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "presentationId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                }
+              },
+              "required": [
+                "kind",
+                "stateRef",
+                "baseRevision",
+                "presentationId"
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "type": {
+              "const": "state.resync"
+            },
+            "binding": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "resync"
+                },
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                }
+              },
+              "required": [
+                "kind",
+                "stateRef"
+              ]
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "required": []
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "clientProfile",
+            "eventId",
+            "type",
+            "binding",
+            "payload"
+          ]
+        }
+      ]
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "createSurface": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "surfaceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "catalogId": {
+              "const": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+            },
+            "components": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      },
+                      "component": {
+                        "const": "Text"
+                      },
+                      "text": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "@path": {
+                            "type": "string",
+                            "pattern": "^/slots/s[0-9]{1,6}$"
+                          }
+                        },
+                        "required": [
+                          "@path"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "component",
+                      "text"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      },
+                      "component": {
+                        "enum": [
+                          "Column",
+                          "Row"
+                        ]
+                      },
+                      "children": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                        },
+                        "minItems": 1,
+                        "maxItems": 4096,
+                        "uniqueItems": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "component",
+                      "children"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      },
+                      "component": {
+                        "const": "Card"
+                      },
+                      "child": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "component",
+                      "child"
+                    ]
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4096,
+              "uniqueItems": true
+            },
+            "dataModel": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "slots": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 4096,
+                  "propertyNames": {
+                    "pattern": "^s[0-9]{1,6}$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "maxLength": 16384
+                  }
+                }
+              },
+              "required": [
+                "slots"
+              ]
+            }
+          },
+          "required": [
+            "surfaceId",
+            "catalogId",
+            "components",
+            "dataModel"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "createSurface"
+      ]
+    },
+    "response": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "state": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "expiresAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "stateRef",
+                "revision",
+                "expiresAt"
+              ]
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "outcome": {
+              "const": "presentation"
+            },
+            "presentationId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "intentRevision": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "intent": {
+              "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
+            },
+            "controls": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "recordIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 50,
+                  "uniqueItems": true
+                },
+                "navigation": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "goal": {
+                        "enum": [
+                          "detail",
+                          "compare"
+                        ]
+                      },
+                      "intentId": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128
+                      }
+                    },
+                    "required": [
+                      "goal",
+                      "intentId",
+                      "label"
+                    ]
+                  },
+                  "minItems": 0,
+                  "maxItems": 32,
+                  "uniqueItems": true
+                },
+                "continuationAllowed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "recordIds",
+                "navigation",
+                "continuationAllowed"
+              ]
+            },
+            "surface": {
+              "$ref": "#/$defs/surface"
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "eventId",
+            "requestId",
+            "state",
+            "clientProfile",
+            "outcome",
+            "presentationId",
+            "intentRevision",
+            "intent",
+            "controls",
+            "surface"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "specVersion": {
+              "const": "0.1.0"
+            },
+            "eventVersion": {
+              "const": "0.1.0"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "state": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "stateRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                },
+                "expiresAt": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "stateRef",
+                "revision",
+                "expiresAt"
+              ]
+            },
+            "clientProfile": {
+              "$ref": "urn:nexgen:presentation:0.1.0#/$defs/clientProfile"
+            },
+            "outcome": {
+              "const": "clarification_required"
+            },
+            "clarification": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "status": {
+                  "const": "clarification_required"
+                },
+                "reason": {
+                  "enum": [
+                    "ambiguous-goal",
+                    "ambiguous-field",
+                    "ambiguous-unit",
+                    "ambiguous-obligation",
+                    "unverified-coverage",
+                    "missing-record-id",
+                    "conflicting-constraints",
+                    "scope-change"
+                  ]
+                },
+                "clarificationId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
+                  },
+                  "maxItems": 5,
+                  "uniqueItems": true
+                },
+                "question": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "status",
+                "reason",
+                "clarificationId"
+              ]
+            },
+            "clarificationExpiresAt": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "specVersion",
+            "eventVersion",
+            "eventId",
+            "requestId",
+            "state",
+            "clientProfile",
+            "outcome",
+            "clarification",
+            "clarificationExpiresAt"
+          ]
+        }
+      ]
+    },
+    "problem": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:invalid-event"
+            },
+            "title": {
+              "const": "Invalid event"
+            },
+            "status": {
+              "const": 400
+            },
+            "code": {
+              "const": "INVALID_EVENT"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:payload-too-large"
+            },
+            "title": {
+              "const": "Payload too large"
+            },
+            "status": {
+              "const": 413
+            },
+            "code": {
+              "const": "PAYLOAD_TOO_LARGE"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:unsupported-media-type"
+            },
+            "title": {
+              "const": "Unsupported media type"
+            },
+            "status": {
+              "const": 415
+            },
+            "code": {
+              "const": "UNSUPPORTED_MEDIA_TYPE"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:operation-not-allowed"
+            },
+            "title": {
+              "const": "Operation not allowed"
+            },
+            "status": {
+              "const": 403
+            },
+            "code": {
+              "const": "OPERATION_NOT_ALLOWED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "none"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:state-conflict"
+            },
+            "title": {
+              "const": "State conflict"
+            },
+            "status": {
+              "const": 409
+            },
+            "code": {
+              "const": "STATE_CONFLICT"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "resync"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:context-changed"
+            },
+            "title": {
+              "const": "Context changed"
+            },
+            "status": {
+              "const": 409
+            },
+            "code": {
+              "const": "CONTEXT_CHANGED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "restart"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:state-expired"
+            },
+            "title": {
+              "const": "State expired"
+            },
+            "status": {
+              "const": 410
+            },
+            "code": {
+              "const": "STATE_EXPIRED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "restart"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:restart-required"
+            },
+            "title": {
+              "const": "Restart required"
+            },
+            "status": {
+              "const": 409
+            },
+            "code": {
+              "const": "RESTART_REQUIRED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "restart"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:unsupported-intent"
+            },
+            "title": {
+              "const": "Unsupported intent"
+            },
+            "status": {
+              "const": 422
+            },
+            "code": {
+              "const": "UNSUPPORTED_INTENT"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:profile-incompatible"
+            },
+            "title": {
+              "const": "Profile incompatible"
+            },
+            "status": {
+              "const": 422
+            },
+            "code": {
+              "const": "PROFILE_INCOMPATIBLE"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "none"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:rate-limit-exceeded"
+            },
+            "title": {
+              "const": "Rate limit exceeded"
+            },
+            "status": {
+              "const": 429
+            },
+            "code": {
+              "const": "RATE_LIMIT_EXCEEDED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:resource-result-invalid"
+            },
+            "title": {
+              "const": "Resource result invalid"
+            },
+            "status": {
+              "const": 502
+            },
+            "code": {
+              "const": "RESOURCE_RESULT_INVALID"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "none"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:resource-fetch-failed"
+            },
+            "title": {
+              "const": "Resource fetch failed"
+            },
+            "status": {
+              "const": 502
+            },
+            "code": {
+              "const": "RESOURCE_FETCH_FAILED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:service-unavailable"
+            },
+            "title": {
+              "const": "Service unavailable"
+            },
+            "status": {
+              "const": 503
+            },
+            "code": {
+              "const": "SERVICE_UNAVAILABLE"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:resource-timeout"
+            },
+            "title": {
+              "const": "Resource timeout"
+            },
+            "status": {
+              "const": 504
+            },
+            "code": {
+              "const": "RESOURCE_TIMEOUT"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:execution-budget-exceeded"
+            },
+            "title": {
+              "const": "Execution budget exceeded"
+            },
+            "status": {
+              "const": 422
+            },
+            "code": {
+              "const": "EXECUTION_BUDGET_EXCEEDED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:internal-error"
+            },
+            "title": {
+              "const": "Internal error"
+            },
+            "status": {
+              "const": 500
+            },
+            "code": {
+              "const": "INTERNAL_ERROR"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+            },
+            "recovery": {
+              "const": "none"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        }
+      ]
+    }
+  }
+}

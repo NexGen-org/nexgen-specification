@@ -1,0 +1,1147 @@
+{
+  "bases": {
+    "default": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "intent.default",
+      "binding": {
+        "kind": "start",
+        "viewId": "view_0123456789abcdefghij"
+      },
+      "payload": {
+        "kind": "default",
+        "domainId": "shop.example.com"
+      }
+    },
+    "submit": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "intent.submit",
+      "binding": {
+        "kind": "start",
+        "viewId": "view_0123456789abcdefghij"
+      },
+      "payload": {
+        "kind": "structured",
+        "proposal": {
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "resolve": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "intent.resolve",
+      "binding": {
+        "kind": "start",
+        "viewId": "view_0123456789abcdefghij"
+      },
+      "payload": {
+        "kind": "natural",
+        "domainId": "shop.example.com",
+        "text": "10万円以下の商品"
+      }
+    },
+    "confirm": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "intent.confirm",
+      "binding": {
+        "kind": "pending",
+        "stateRef": "state_0123456789abcdefghi",
+        "baseRevision": "s2",
+        "clarificationId": "clarification-001"
+      },
+      "payload": {
+        "kind": "confirm",
+        "clarificationId": "clarification-001",
+        "proposal": {
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "update": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "intent.update",
+      "binding": {
+        "kind": "active",
+        "stateRef": "state_0123456789abcdefghi",
+        "baseRevision": "s1",
+        "presentationId": "presentation-001"
+      },
+      "payload": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace",
+          "before": {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          "after": {
+            "field": "price",
+            "operator": "lte",
+            "value": 90000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        }
+      }
+    },
+    "navigate": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "resource.navigate",
+      "binding": {
+        "kind": "active",
+        "stateRef": "state_0123456789abcdefghi",
+        "baseRevision": "s1",
+        "presentationId": "presentation-001"
+      },
+      "payload": {
+        "target": "compare",
+        "intentId": "compare",
+        "recordIds": [
+          "record-001",
+          "record-002"
+        ]
+      }
+    },
+    "next": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "page.next",
+      "binding": {
+        "kind": "active",
+        "stateRef": "state_0123456789abcdefghi",
+        "baseRevision": "s1",
+        "presentationId": "presentation-001"
+      },
+      "payload": {}
+    },
+    "resync": {
+      "specVersion": "0.1.0",
+      "eventVersion": "0.1.0",
+      "clientProfile": {
+        "profileId": "nexgen-web-read-0.1.0",
+        "protocol": "a2ui",
+        "protocolVersion": "1.0",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "themeId": "nexgen-basic",
+        "themeVersion": "0.1.0"
+      },
+      "eventId": "event_0123456789abcdefghi",
+      "type": "state.resync",
+      "binding": {
+        "kind": "resync",
+        "stateRef": "state_0123456789abcdefghi"
+      },
+      "payload": {}
+    }
+  },
+  "cases": [
+    {
+      "name": "default",
+      "base": "default",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "submit",
+      "base": "submit",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "resolve",
+      "base": "resolve",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "confirm",
+      "base": "confirm",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "update",
+      "base": "update",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "navigate",
+      "base": "navigate",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "next",
+      "base": "next",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "resync",
+      "base": "resync",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "action",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "type"
+          ],
+          "op": "set",
+          "value": "action.commit"
+        }
+      ]
+    },
+    {
+      "name": "raw-a2ui",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "action"
+          ],
+          "op": "set",
+          "value": "foo"
+        }
+      ]
+    },
+    {
+      "name": "arbitrary-url",
+      "base": "navigate",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "url"
+          ],
+          "op": "set",
+          "value": "https://example.com"
+        }
+      ]
+    },
+    {
+      "name": "unknown-evt-version",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "eventVersion"
+          ],
+          "op": "set",
+          "value": "0.2.0"
+        }
+      ]
+    },
+    {
+      "name": "wrong-profile",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "clientProfile",
+            "protocolVersion"
+          ],
+          "op": "set",
+          "value": "0.9"
+        }
+      ]
+    },
+    {
+      "name": "offset",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "offset"
+          ],
+          "op": "set",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "name": "limit",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "limit"
+          ],
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "missing-state",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding",
+            "stateRef"
+          ],
+          "op": "remove"
+        }
+      ]
+    },
+    {
+      "name": "missing-base",
+      "base": "update",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "baseRevision"
+          ],
+          "op": "remove"
+        }
+      ]
+    },
+    {
+      "name": "invalid-handle",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding",
+            "stateRef"
+          ],
+          "op": "set",
+          "value": "x"
+        }
+      ]
+    },
+    {
+      "name": "default-active",
+      "base": "default",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding"
+          ],
+          "op": "set",
+          "value": {
+            "kind": "active",
+            "stateRef": "state_0123456789abcdefghi",
+            "baseRevision": "s1",
+            "presentationId": "presentation-001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "next-pending",
+      "base": "next",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding"
+          ],
+          "op": "set",
+          "value": {
+            "kind": "pending",
+            "stateRef": "state_0123456789abcdefghi",
+            "baseRevision": "s2",
+            "clarificationId": "clarification-001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "confirm-active",
+      "base": "confirm",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding"
+          ],
+          "op": "set",
+          "value": {
+            "kind": "active",
+            "stateRef": "state_0123456789abcdefghi",
+            "baseRevision": "s1",
+            "presentationId": "presentation-001"
+          }
+        }
+      ]
+    },
+    {
+      "name": "duplicate-records",
+      "base": "navigate",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "recordIds"
+          ],
+          "op": "set",
+          "value": [
+            "record-001",
+            "record-001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "too-few-compare",
+      "base": "navigate",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "recordIds"
+          ],
+          "op": "set",
+          "value": [
+            "record-001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-input-kind",
+      "base": "resolve",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "kind"
+          ],
+          "op": "set",
+          "value": "structured"
+        }
+      ]
+    },
+    {
+      "name": "arbitrary-patch",
+      "base": "update",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "change",
+            "op"
+          ],
+          "op": "set",
+          "value": "execute"
+        }
+      ]
+    },
+    {
+      "name": "resync-with-offset",
+      "base": "resync",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "payload",
+            "offset"
+          ],
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "resync-with-base",
+      "base": "resync",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "binding",
+            "baseRevision"
+          ],
+          "op": "set",
+          "value": "s1"
+        }
+      ]
+    }
+  ],
+  "stateCases": [
+    [
+      "page-ok",
+      "next",
+      "ready",
+      "accept",
+      {}
+    ],
+    [
+      "stale-revision",
+      "next",
+      "ready",
+      "reject",
+      {
+        "baseRevision": "old"
+      }
+    ],
+    [
+      "stale-surface",
+      "next",
+      "ready",
+      "reject",
+      {
+        "presentationId": "old"
+      }
+    ],
+    [
+      "wrong-owner",
+      "next",
+      "ready",
+      "reject",
+      {
+        "owner": false
+      }
+    ],
+    [
+      "expired-idle",
+      "next",
+      "ready",
+      "reject",
+      {
+        "now": 1900
+      }
+    ],
+    [
+      "expired-absolute",
+      "next",
+      "ready",
+      "reject",
+      {
+        "now": 4600
+      }
+    ],
+    [
+      "busy",
+      "next",
+      "ready",
+      "reject",
+      {
+        "busy": true
+      }
+    ],
+    [
+      "replay",
+      "next",
+      "ready",
+      "reject",
+      {
+        "used": true
+      }
+    ],
+    [
+      "page-end",
+      "next",
+      "ready",
+      "reject",
+      {
+        "continuation": false
+      }
+    ],
+    [
+      "changed-context",
+      "next",
+      "ready",
+      "reject",
+      {
+        "context": false
+      }
+    ],
+    [
+      "compare-current",
+      "navigate",
+      "ready",
+      "accept",
+      {}
+    ],
+    [
+      "compare-not-visible",
+      "navigate",
+      "ready",
+      "reject",
+      {
+        "recordIds": [
+          "record-001",
+          "other"
+        ]
+      }
+    ],
+    [
+      "update-current",
+      "update",
+      "ready",
+      "accept",
+      {}
+    ],
+    [
+      "update-stale-intent",
+      "update",
+      "ready",
+      "reject",
+      {
+        "intentRevision": "old"
+      }
+    ],
+    [
+      "confirmation-current",
+      "confirm",
+      "pending",
+      "accept",
+      {}
+    ],
+    [
+      "confirmation-expired",
+      "confirm",
+      "pending",
+      "reject",
+      {
+        "now": 1300
+      }
+    ],
+    [
+      "confirmation-altered",
+      "confirm",
+      "pending",
+      "reject",
+      {
+        "changeProposal": true
+      }
+    ],
+    [
+      "confirmation-wrong-id",
+      "confirm",
+      "pending",
+      "reject",
+      {
+        "clarificationId": "old"
+      }
+    ],
+    [
+      "confirmation-replayed",
+      "confirm",
+      "pending",
+      "reject",
+      {
+        "used": true
+      }
+    ],
+    [
+      "resync-ready",
+      "resync",
+      "ready",
+      "accept",
+      {}
+    ],
+    [
+      "resync-needs-resync",
+      "resync",
+      "needs-resync",
+      "accept",
+      {}
+    ],
+    [
+      "resync-pending",
+      "resync",
+      "pending",
+      "reject",
+      {}
+    ],
+    [
+      "resync-no-accepted",
+      "resync",
+      "needs-resync",
+      "reject",
+      {
+        "prior": false
+      }
+    ],
+    [
+      "resync-context-changed",
+      "resync",
+      "needs-resync",
+      "reject",
+      {
+        "context": false
+      }
+    ],
+    [
+      "state-limit",
+      "next",
+      "ready",
+      "reject",
+      {
+        "events": 512
+      }
+    ],
+    [
+      "state-size",
+      "next",
+      "ready",
+      "reject",
+      {
+        "size": 4194305
+      }
+    ],
+    [
+      "seen-limit",
+      "next",
+      "ready",
+      "reject",
+      {
+        "seen": 10051
+      }
+    ]
+  ],
+  "errorCases": [
+    {
+      "type": "urn:nexgen:error:invalid-event",
+      "title": "Invalid event",
+      "status": 400,
+      "code": "INVALID_EVENT",
+      "requestId": "request-001",
+      "recovery": "correct-input"
+    },
+    {
+      "type": "urn:nexgen:error:payload-too-large",
+      "title": "Payload too large",
+      "status": 413,
+      "code": "PAYLOAD_TOO_LARGE",
+      "requestId": "request-001",
+      "recovery": "correct-input"
+    },
+    {
+      "type": "urn:nexgen:error:unsupported-media-type",
+      "title": "Unsupported media type",
+      "status": 415,
+      "code": "UNSUPPORTED_MEDIA_TYPE",
+      "requestId": "request-001",
+      "recovery": "correct-input"
+    },
+    {
+      "type": "urn:nexgen:error:operation-not-allowed",
+      "title": "Operation not allowed",
+      "status": 403,
+      "code": "OPERATION_NOT_ALLOWED",
+      "requestId": "request-001",
+      "recovery": "none"
+    },
+    {
+      "type": "urn:nexgen:error:state-conflict",
+      "title": "State conflict",
+      "status": 409,
+      "code": "STATE_CONFLICT",
+      "requestId": "request-001",
+      "recovery": "resync"
+    },
+    {
+      "type": "urn:nexgen:error:context-changed",
+      "title": "Context changed",
+      "status": 409,
+      "code": "CONTEXT_CHANGED",
+      "requestId": "request-001",
+      "recovery": "restart"
+    },
+    {
+      "type": "urn:nexgen:error:state-expired",
+      "title": "State expired",
+      "status": 410,
+      "code": "STATE_EXPIRED",
+      "requestId": "request-001",
+      "recovery": "restart"
+    },
+    {
+      "type": "urn:nexgen:error:restart-required",
+      "title": "Restart required",
+      "status": 409,
+      "code": "RESTART_REQUIRED",
+      "requestId": "request-001",
+      "recovery": "restart"
+    },
+    {
+      "type": "urn:nexgen:error:unsupported-intent",
+      "title": "Unsupported intent",
+      "status": 422,
+      "code": "UNSUPPORTED_INTENT",
+      "requestId": "request-001",
+      "recovery": "correct-input"
+    },
+    {
+      "type": "urn:nexgen:error:profile-incompatible",
+      "title": "Profile incompatible",
+      "status": 422,
+      "code": "PROFILE_INCOMPATIBLE",
+      "requestId": "request-001",
+      "recovery": "none"
+    },
+    {
+      "type": "urn:nexgen:error:rate-limit-exceeded",
+      "title": "Rate limit exceeded",
+      "status": 429,
+      "code": "RATE_LIMIT_EXCEEDED",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:resource-result-invalid",
+      "title": "Resource result invalid",
+      "status": 502,
+      "code": "RESOURCE_RESULT_INVALID",
+      "requestId": "request-001",
+      "recovery": "none"
+    },
+    {
+      "type": "urn:nexgen:error:resource-fetch-failed",
+      "title": "Resource fetch failed",
+      "status": 502,
+      "code": "RESOURCE_FETCH_FAILED",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:resource-timeout",
+      "title": "Resource timeout",
+      "status": 504,
+      "code": "RESOURCE_TIMEOUT",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:execution-budget-exceeded",
+      "title": "Execution budget exceeded",
+      "status": 422,
+      "code": "EXECUTION_BUDGET_EXCEEDED",
+      "requestId": "request-001",
+      "recovery": "correct-input"
+    },
+    {
+      "type": "urn:nexgen:error:internal-error",
+      "title": "Internal error",
+      "status": 500,
+      "code": "INTERNAL_ERROR",
+      "requestId": "request-001",
+      "recovery": "none"
+    }
+  ],
+  "response": {
+    "specVersion": "0.1.0",
+    "eventVersion": "0.1.0",
+    "eventId": "event_0123456789abcdefghi",
+    "requestId": "request-001",
+    "state": {
+      "stateRef": "state_0123456789abcdefghi",
+      "revision": "s3",
+      "expiresAt": 1900
+    },
+    "clientProfile": {
+      "profileId": "nexgen-web-read-0.1.0",
+      "protocol": "a2ui",
+      "protocolVersion": "1.0",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "themeId": "nexgen-basic",
+      "themeVersion": "0.1.0"
+    },
+    "outcome": "presentation",
+    "presentationId": "presentation-002",
+    "intentRevision": "intent-001",
+    "intent": {
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "intentId": "search",
+      "goal": "search",
+      "recordIds": [],
+      "constraints": [
+        {
+          "field": "price",
+          "operator": "lte",
+          "value": 100000,
+          "semantic": {
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        }
+      ],
+      "requirements": {
+        "sort": []
+      },
+      "preferences": {
+        "sort": [
+          {
+            "field": "price",
+            "direction": "asc"
+          }
+        ]
+      }
+    },
+    "controls": {
+      "recordIds": [
+        "record-001",
+        "record-002"
+      ],
+      "navigation": [
+        {
+          "goal": "compare",
+          "intentId": "compare",
+          "label": "比較"
+        }
+      ],
+      "continuationAllowed": false
+    },
+    "surface": {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "surface-002",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "text-001"
+            ]
+          },
+          {
+            "id": "text-001",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s001"
+            }
+          }
+        ],
+        "dataModel": {
+          "slots": {
+            "s001": "商品価格: 89800 JPY"
+          }
+        }
+      }
+    }
+  },
+  "clarification": {
+    "specVersion": "0.1.0",
+    "eventVersion": "0.1.0",
+    "eventId": "event_0123456789abcdefghi",
+    "requestId": "request-001",
+    "state": {
+      "stateRef": "state_0123456789abcdefghi",
+      "revision": "s3",
+      "expiresAt": 1900
+    },
+    "clientProfile": {
+      "profileId": "nexgen-web-read-0.1.0",
+      "protocol": "a2ui",
+      "protocolVersion": "1.0",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "themeId": "nexgen-basic",
+      "themeVersion": "0.1.0"
+    },
+    "outcome": "clarification_required",
+    "clarification": {
+      "status": "clarification_required",
+      "reason": "unverified-coverage",
+      "clarificationId": "clarification-001",
+      "options": [
+        {
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clarificationExpiresAt": 1300
+  }
+}
