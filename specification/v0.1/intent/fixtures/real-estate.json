@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "specVersion": "0.1.0",
+    "domainId": "realestate.example.com",
+    "revision": "rev-intent-001",
+    "defaultIntent": "browse",
+    "resources": [
+      {
+        "id": "properties",
+        "type": "property",
+        "schemaId": "property",
+        "semanticsId": "property",
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ]
+      }
+    ],
+    "schemas": {
+      "property": {
+        "version": "0.1.0",
+        "definition": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "rent": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "area": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "title",
+            "rent",
+            "area"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "semantics": {
+      "property": {
+        "revision": "sem-001",
+        "definition": {
+          "fields": {
+            "title": {
+              "label": "物件名",
+              "kind": "text",
+              "role": "primary-label"
+            },
+            "rent": {
+              "label": "月額賃料",
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "per-month"
+            },
+            "area": {
+              "label": "面積",
+              "kind": "quantity",
+              "unit": "m2",
+              "scale": 0
+            }
+          },
+          "query": {
+            "filterable": {
+              "title": [
+                "contains",
+                "eq"
+              ],
+              "rent": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "area": [
+                "gte"
+              ]
+            },
+            "sortable": [
+              "rent",
+              "area"
+            ]
+          }
+        }
+      }
+    },
+    "capabilities": [
+      "resource.query",
+      "resource.get"
+    ],
+    "intents": [
+      {
+        "id": "browse",
+        "resourceId": "properties",
+        "operation": "resource.query",
+        "definition": {
+          "goal": "browse",
+          "label": "一覧",
+          "allowedFilters": {},
+          "allowedSort": [
+            "rent",
+            "area"
+          ],
+          "defaultSort": [],
+          "defaultLimit": 20
+        }
+      },
+      {
+        "id": "search",
+        "resourceId": "properties",
+        "operation": "resource.query",
+        "definition": {
+          "goal": "search",
+          "label": "検索",
+          "allowedFilters": {
+            "title": [
+              "contains",
+              "eq"
+            ],
+            "rent": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "area": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "rent",
+            "area"
+          ],
+          "defaultSort": [],
+          "defaultLimit": 20
+        }
+      },
+      {
+        "id": "detail",
+        "resourceId": "properties",
+        "operation": "resource.get",
+        "definition": {
+          "goal": "detail",
+          "label": "詳細",
+          "allowedFilters": {
+            "title": [
+              "contains",
+              "eq"
+            ],
+            "rent": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "area": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "rent",
+            "area"
+          ]
+        }
+      },
+      {
+        "id": "compare",
+        "resourceId": "properties",
+        "operation": "resource.get",
+        "definition": {
+          "goal": "compare",
+          "label": "比較",
+          "allowedFilters": {
+            "title": [
+              "contains",
+              "eq"
+            ],
+            "rent": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "area": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "rent",
+            "area"
+          ]
+        }
+      }
+    ],
+    "policy": {
+      "visibility": "public",
+      "reuse": {
+        "allowed": false
+      }
+    }
+  },
+  "context": {
+    "registryRevision": "registry-001",
+    "manifestRevision": "rev-intent-001",
+    "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "schemaId": "property",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "property",
+    "semanticRevision": "sem-001",
+    "policyRevision": "policy-001"
+  },
+  "effective": {
+    "operations": [
+      "resource.query",
+      "resource.get"
+    ],
+    "filterable": {
+      "title": [
+        "contains",
+        "eq"
+      ],
+      "rent": [
+        "eq",
+        "lte",
+        "gte"
+      ],
+      "area": [
+        "gte"
+      ]
+    },
+    "sortable": [
+      "rent",
+      "area"
+    ]
+  },
+  "proposal": {
+    "domainId": "realestate.example.com",
+    "intentId": "search",
+    "resourceId": "properties",
+    "goal": "search",
+    "recordIds": [],
+    "constraints": [
+      {
+        "field": "rent",
+        "operator": "lte",
+        "value": 100000,
+        "semantic": {
+          "kind": "money",
+          "currency": "JPY",
+          "scale": 0,
+          "basis": "per-month"
+        }
+      }
+    ],
+    "requirements": {
+      "sort": []
+    },
+    "preferences": {
+      "sort": [
+        {
+          "field": "rent",
+          "direction": "asc"
+        }
+      ]
+    }
+  },
+  "resolved": {
+    "specVersion": "0.1.0",
+    "source": "explicit",
+    "revision": "intent-001",
+    "context": {
+      "registryRevision": "registry-001",
+      "manifestRevision": "rev-intent-001",
+      "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "schemaId": "property",
+      "schemaVersion": "0.1.0",
+      "semanticsId": "property",
+      "semanticRevision": "sem-001",
+      "policyRevision": "policy-001"
+    },
+    "domainId": "realestate.example.com",
+    "intentId": "search",
+    "resourceId": "properties",
+    "goal": "search",
+    "recordIds": [],
+    "constraints": [
+      {
+        "field": "rent",
+        "operator": "lte",
+        "value": 100000,
+        "semantic": {
+          "kind": "money",
+          "currency": "JPY",
+          "scale": 0,
+          "basis": "per-month"
+        }
+      }
+    ],
+    "requirements": {
+      "sort": []
+    },
+    "preferences": {
+      "sort": [
+        {
+          "field": "rent",
+          "direction": "asc"
+        }
+      ]
+    },
+    "unappliedPreferences": []
+  }
+}
