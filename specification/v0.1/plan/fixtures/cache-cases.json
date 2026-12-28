@@ -1,0 +1,533 @@
+{
+  "note": "Synthetic M3 admission/rebinding examples; not actual cache storage or implementation.",
+  "bases": {
+    "exact": {
+      "stage": "M3",
+      "current": {
+        "dependencies": {
+          "environment": "local",
+          "visibility": "public",
+          "authorizationScope": "public-read-only",
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "context": {
+            "registryRevision": "registry-001",
+            "manifestRevision": "rev-intent-001",
+            "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "policyRevision": "policy-001"
+          },
+          "adapterVersion": "0.1.0",
+          "plannerVersion": "0.1.0",
+          "templateVersion": "0.1.0",
+          "budgetPolicyRevision": "policy-001"
+        },
+        "visibility": "public",
+        "reuseAllowed": true,
+        "maxAgeSeconds": 60,
+        "contextFresh": true,
+        "classification": "public-reusable",
+        "continuation": false,
+        "nowSeconds": 100,
+        "engineMaxAgeSeconds": 30,
+        "intentKey": {
+          "specVersion": "0.1.0",
+          "source": "explicit",
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "unappliedPreferences": []
+        }
+      },
+      "entry": {
+        "kind": "exact",
+        "dependencies": {
+          "environment": "local",
+          "visibility": "public",
+          "authorizationScope": "public-read-only",
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "context": {
+            "registryRevision": "registry-001",
+            "manifestRevision": "rev-intent-001",
+            "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "policyRevision": "policy-001"
+          },
+          "adapterVersion": "0.1.0",
+          "plannerVersion": "0.1.0",
+          "templateVersion": "0.1.0",
+          "budgetPolicyRevision": "policy-001"
+        },
+        "createdSeconds": 90,
+        "intentKey": {
+          "specVersion": "0.1.0",
+          "source": "explicit",
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "unappliedPreferences": []
+        },
+        "candidate": {
+          "operations": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "template": {
+      "stage": "M3",
+      "current": {
+        "dependencies": {
+          "environment": "local",
+          "visibility": "public",
+          "authorizationScope": "public-read-only",
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "context": {
+            "registryRevision": "registry-001",
+            "manifestRevision": "rev-intent-001",
+            "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "policyRevision": "policy-001"
+          },
+          "adapterVersion": "0.1.0",
+          "plannerVersion": "0.1.0",
+          "templateVersion": "0.1.0",
+          "budgetPolicyRevision": "policy-001"
+        },
+        "visibility": "public",
+        "reuseAllowed": true,
+        "maxAgeSeconds": 60,
+        "contextFresh": true,
+        "classification": "public-reusable",
+        "continuation": false,
+        "nowSeconds": 100,
+        "engineMaxAgeSeconds": 30,
+        "intentKey": {
+          "specVersion": "0.1.0",
+          "source": "explicit",
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 80000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "unappliedPreferences": []
+        }
+      },
+      "entry": {
+        "kind": "template",
+        "dependencies": {
+          "environment": "local",
+          "visibility": "public",
+          "authorizationScope": "public-read-only",
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "intentId": "search",
+          "context": {
+            "registryRevision": "registry-001",
+            "manifestRevision": "rev-intent-001",
+            "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "policyRevision": "policy-001"
+          },
+          "adapterVersion": "0.1.0",
+          "plannerVersion": "0.1.0",
+          "templateVersion": "0.1.0",
+          "budgetPolicyRevision": "policy-001"
+        },
+        "createdSeconds": 90,
+        "shape": {
+          "specVersion": "0.1.0",
+          "source": "explicit",
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "unappliedPreferences": []
+        },
+        "slots": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "exact-reusable",
+      "base": "exact",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "template-new-typed-value",
+      "base": "template",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "cache-m1-disabled",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "stage"
+          ],
+          "value": "M1"
+        }
+      ]
+    },
+    {
+      "name": "cache-m2-disabled",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "stage"
+          ],
+          "value": "M2"
+        }
+      ]
+    },
+    {
+      "name": "cache-no-permission",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "reuseAllowed"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "cache-stale-context",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "contextFresh"
+          ],
+          "value": false
+        }
+      ]
+    },
+    {
+      "name": "cache-private-classification",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "classification"
+          ],
+          "value": "private"
+        }
+      ]
+    },
+    {
+      "name": "cache-old-policy",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "dependencies",
+            "context",
+            "policyRevision"
+          ],
+          "value": "changed"
+        }
+      ]
+    },
+    {
+      "name": "cache-expired",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "nowSeconds"
+          ],
+          "value": 120
+        }
+      ]
+    },
+    {
+      "name": "cache-environment-mismatch",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "dependencies",
+            "environment"
+          ],
+          "value": "staging"
+        }
+      ]
+    },
+    {
+      "name": "cache-continuation-denied",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "continuation"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "cache-exact-value-mismatch",
+      "base": "exact",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "intentKey",
+            "constraints",
+            0,
+            "value"
+          ],
+          "value": 80000
+        }
+      ]
+    },
+    {
+      "name": "cache-template-operator-mismatch",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "intentKey",
+            "constraints",
+            0,
+            "operator"
+          ],
+          "value": "gte"
+        }
+      ]
+    },
+    {
+      "name": "cache-template-unit-mismatch",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "intentKey",
+            "constraints",
+            0,
+            "semantic",
+            "basis"
+          ],
+          "value": "per-month"
+        }
+      ]
+    },
+    {
+      "name": "cache-template-bad-type",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "current",
+            "intentKey",
+            "constraints",
+            0,
+            "value"
+          ],
+          "value": "80000"
+        }
+      ]
+    },
+    {
+      "name": "cache-template-stale-slot",
+      "base": "template",
+      "expected": "reject",
+      "changes": [
+        {
+          "path": [
+            "entry",
+            "slots",
+            0,
+            "field"
+          ],
+          "value": "stock"
+        }
+      ]
+    }
+  ]
+}
