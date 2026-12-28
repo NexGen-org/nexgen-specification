@@ -1,0 +1,1089 @@
+{
+  "description": "Structural envelope cases and expected semantic rejections; resolver/registry checks pending M1.",
+  "cases": [
+    {
+      "name": "valid-manifest-envelope",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "accept",
+      "stage": "schema"
+    },
+    {
+      "name": "valid-registry",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "accept",
+      "stage": "schema"
+    },
+    {
+      "name": "manifest-unknown-field",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        },
+        "execute": "anything"
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "unsupported-version",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.2.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "action-capability",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get",
+          "action.commit"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "private-visibility",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "private",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "reuse-no-expiry",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": true
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "registry-write",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "POST",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "registry-http",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "http://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "registry-unknown-field",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ],
+            "secret": "not-allowed"
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "schema"
+    },
+    {
+      "name": "identity-mismatch",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "other.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "unknown-default-intent",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "missing",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "unknown-schema",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "missing",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "unknown-semantics",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "missing",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "remote-ref",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "$ref": "https://other.example.com/schema.json"
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "duplicate-resource",
+      "target": "manifest",
+      "document": {
+        "specVersion": "0.1.0",
+        "domainId": "shop.example.com",
+        "revision": "rev-001",
+        "defaultIntent": "browse_products",
+        "resources": [
+          {
+            "id": "products",
+            "type": "product",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          },
+          {
+            "id": "products",
+            "type": "other",
+            "schemaId": "product",
+            "semanticsId": "product",
+            "capabilities": [
+              "resource.query",
+              "resource.get"
+            ]
+          }
+        ],
+        "schemas": {
+          "product": {
+            "version": "0.1.0",
+            "definition": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "semantics": {
+          "product": {
+            "revision": "sem-001",
+            "definition": {}
+          }
+        },
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ],
+        "intents": [
+          {
+            "id": "browse_products",
+            "resourceId": "products",
+            "operation": "resource.query",
+            "definition": {}
+          }
+        ],
+        "policy": {
+          "visibility": "public",
+          "reuse": {
+            "allowed": false
+          }
+        }
+      },
+      "expected": "reject",
+      "stage": "resolver"
+    },
+    {
+      "name": "registry-origin-mismatch",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://other.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "registry"
+    },
+    {
+      "name": "registry-path-traversal",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/../secret",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "registry"
+    },
+    {
+      "name": "registry-duplicate-id",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          },
+          {
+            "domainId": "shop.example.com",
+            "enabled": false,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "registry"
+    },
+    {
+      "name": "registry-operation-conflict",
+      "target": "registry",
+      "document": {
+        "registryVersion": "0.1.0",
+        "revision": "registry-001",
+        "environment": "local",
+        "domains": [
+          {
+            "domainId": "shop.example.com",
+            "enabled": true,
+            "origin": "https://shop.example.com",
+            "manifestPath": "/.well-known/nexgen.json",
+            "allowedOrigins": [
+              "https://shop.example.com"
+            ],
+            "transport": "https",
+            "adapter": "rest",
+            "accessScope": "public-read-only",
+            "allowedOperations": [
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/nexgen/products"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.get",
+                "method": "GET",
+                "path": "/nexgen/products/{id}"
+              },
+              {
+                "resourceId": "products",
+                "operation": "resource.query",
+                "method": "GET",
+                "path": "/other"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": "reject",
+      "stage": "registry"
+    }
+  ]
+}
