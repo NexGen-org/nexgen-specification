@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NexGen Domain Manifest M0 structural envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "specVersion": {
+      "const": "0.1.0"
+    },
+    "domainId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 253,
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "defaultIntent": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "schemaId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "semanticsId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "resource.query",
+                "resource.get"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "schemaId",
+          "semanticsId",
+          "capabilities"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "schemas": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+            "maxLength": 32
+          },
+          "definition": {
+            "type": "object",
+            "maxProperties": 64,
+            "description": "Opaque inline definition envelope; following contract must validate before use. No network resolution."
+          }
+        },
+        "required": [
+          "version",
+          "definition"
+        ]
+      }
+    },
+    "semantics": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          },
+          "definition": {
+            "type": "object",
+            "maxProperties": 64,
+            "description": "Opaque inline definition envelope; following contract must validate before use. No network resolution."
+          }
+        },
+        "required": [
+          "revision",
+          "definition"
+        ]
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "resource.query",
+          "resource.get"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "resourceId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "operation": {
+            "enum": [
+              "resource.query",
+              "resource.get"
+            ]
+          },
+          "definition": {
+            "type": "object",
+            "maxProperties": 64,
+            "description": "Opaque inline definition envelope; following contract must validate before use. No network resolution."
+          }
+        },
+        "required": [
+          "id",
+          "resourceId",
+          "operation",
+          "definition"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visibility": {
+          "const": "public"
+        },
+        "reuse": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "allowed": {
+                  "const": false
+                }
+              },
+              "required": [
+                "allowed"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "allowed": {
+                  "const": true
+                },
+                "maxAgeSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3600
+                }
+              },
+              "required": [
+                "allowed",
+                "maxAgeSeconds"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "visibility",
+        "reuse"
+      ]
+    }
+  },
+  "required": [
+    "specVersion",
+    "domainId",
+    "revision",
+    "defaultIntent",
+    "resources",
+    "schemas",
+    "semantics",
+    "capabilities",
+    "intents",
+    "policy"
+  ]
+}
