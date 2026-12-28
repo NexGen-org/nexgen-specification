@@ -1,6 +1,9 @@
 """Offline design-stage fixture oracle; not a production resolver/adapter or security test."""
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
+from typed_json import equal, contains, count, index, matches
 from jsonschema import Draft202012Validator, ValidationError
 
 root = Path(__file__).resolve().parent
@@ -70,16 +73,6 @@ def validate_query(f,r,d,s):
             else: Draft202012Validator(props[k]).validate(v)
     fields=[v["field"] for v in q["sort"]]
     need(len(set(fields))==len(fields) and all(k in s["query"]["sortable"] for k in fields),"invalid sort")
-def matches(x,op,v):
-    if op=="eq": return x==v
-    if op=="in": return x in v
-    if op=="contains": return v in x
-    if op=="gt": return x>v
-    if op=="gte": return x>=v
-    if op=="lt": return x<v
-    if op=="lte": return x<=v
-    return False
-
 def validate_result(f,r,d,s):
     m=f["manifest"]; q=f["query"]; qr=f["queryResult"]; g=f["get"]; rr=f["result"]
     check("queryResult",qr); check("result",rr)
@@ -111,7 +104,7 @@ def validate_result(f,r,d,s):
     stable=sorted(rows,key=lambda x:x["id"])
     for sort in reversed(q["sort"]):
         stable.sort(key=lambda x:x["data"][sort["field"]],reverse=sort["direction"]=="desc")
-    need(stable==rows,"sort order")
+    need(equal(stable,rows),"sort order")
 
 def run(f):
     for step,call in [

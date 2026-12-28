@@ -1,6 +1,9 @@
 """Offline design-stage contract oracle. No outbound calls, runtime ledger, real AI or auth/cache implementation."""
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
+from typed_json import equal, contains, count, index, matches
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 
@@ -97,18 +100,9 @@ def validate_plan(f):
         need((i["goal"]=="detail" and len(ids)==1) or (i["goal"]=="compare" and 2<=len(ids)<=5),"invalid selected set")
         need([o["request"]["id"] for o in ops]==ids and all(o["type"]=="resource.get" for o in ops),"selected IDs mismatch")
         need("maxItems" not in i["requirements"] or len(ids)<=i["requirements"]["maxItems"],"selection over count")
-    need(p["intentRevision"]==i["revision"] and p["intentDigest"]==f["intentDigest"] and p["context"]==f["context"] and p["executionId"]==f["executionId"] and p["budgetId"]==b["budgetId"] and p["operations"]==ops,"validated snapshot mismatch")
+    need(p["intentRevision"]==i["revision"] and p["intentDigest"]==f["intentDigest"] and p["context"]==f["context"] and p["executionId"]==f["executionId"] and p["budgetId"]==b["budgetId"] and equal(p["operations"],ops),"validated snapshot mismatch")
     return data_schema,sort
 
-def matches(a,op,b):
-    if op=="eq":return a==b
-    if op=="in":return a in b
-    if op=="contains":return b in a
-    if op=="gte":return a>=b
-    if op=="gt":return a>b
-    if op=="lte":return a<=b
-    if op=="lt":return a<b
-    return False
 def ordered(rows,sort):
     out=sorted(rows,key=lambda row:row["id"])
     for s in reversed(sort):out.sort(key=lambda row:row["data"][s["field"]],reverse=s["direction"]=="desc")
@@ -132,12 +126,12 @@ def validate_results(f,data_schema,sort):
             need(len(response["items"])<=page["limit"] and (not page["hasMore"] or len(response["items"])==page["limit"]),"page size")
             records=[{**header,**row} for row in response["items"]]
             need(len({r["id"] for r in records})==len(records),"duplicate records")
-            need(records==ordered(records,sort),"page ordering")
+            need(equal(records,ordered(records,sort)),"page ordering")
             cont=f.get("continuation")
             if cont:
                 need(response["collectionRevision"]==cont["collectionRevision"],"collection revision")
                 need(bool(records) and not set(r["id"] for r in records)&set(cont["seenIds"]),"empty/duplicate continuation")
-                need(ordered([cont["lastRecord"]]+records,sort)==[cont["lastRecord"]]+records,"cross-page order")
+                need(equal(ordered([cont["lastRecord"]]+records,sort),[cont["lastRecord"]]+records),"cross-page order")
             for row in records:
                 for fil in q["filters"]:need(matches(row["data"][fil["field"]],fil["operator"],fil["value"]),"query predicate violated")
             count=(cont["deliveredCount"] if cont else 0)+len(records)
@@ -154,12 +148,15 @@ def validate_results(f,data_schema,sort):
             records.append(response)
     for row in records:
         Draft202012Validator(data_schema).validate(row["data"])
+        sem=m["semantics"][r["semanticsId"]]["definition"]["fields"]
+        for key,meta in sem.items():
+            if meta.get("role")=="primary-label":need(type(row["data"][key]) is str and bool(row["data"][key].strip()),"empty primary label")
         for c in i["constraints"]:need(matches(row["data"][c["field"]],c["operator"],c["value"]),"Intent predicate violated")
     if i["goal"] in ("detail","compare"):
         need(len({r["id"] for r in records})==len(records),"duplicate selection")
         records=ordered(records,sort)
         scope={"kind":"selection","recordIds":i["recordIds"]}
-    need(vr["records"]==records and vr["scope"]==scope and vr["unappliedPreferences"]==i["unappliedPreferences"],"validated result altered")
+    need(equal(vr["records"],records) and equal(vr["scope"],scope) and equal(vr["unappliedPreferences"],i["unappliedPreferences"]),"validated result altered")
     for k in ("specVersion","executionId","planId","intentRevision","intentDigest","context","budgetId"):need(vr[k]==p[k],"result snapshot binding")
 
 def run(f):
@@ -193,12 +190,12 @@ def cache_check(x):
     key=cur["intentKey"]
     need(key["goal"] in ("browse","search") and not key["recordIds"],"unsupported reuse scope")
     if entry["kind"]=="exact":
-        need(entry["intentKey"]==key,"exact key mismatch")
+        need(equal(entry["intentKey"],key),"exact key mismatch")
         return
     descriptors=[{k:v for k,v in c.items() if k!="value"} for c in key["constraints"]]
     need(len({(c["field"],c["operator"]) for c in descriptors})==len(descriptors),"ambiguous slots")
-    need(entry["shape"]=={**key,"constraints":descriptors},"template shape mismatch")
-    need(entry["slots"]==descriptors and all(c["operator"]!="in" for c in descriptors),"slot mismatch")
+    need(equal(entry["shape"],{**key,"constraints":descriptors}),"template shape mismatch")
+    need(equal(entry["slots"],descriptors) and all(c["operator"]!="in" for c in descriptors),"slot mismatch")
     fixture=json.loads((root/"commerce.json").read_text())
     for c in key["constraints"]:
         validate(ins,"predicate",c)

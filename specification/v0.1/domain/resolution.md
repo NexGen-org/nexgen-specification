@@ -11,7 +11,7 @@ Input: environment from trusted runtime, current validated registry snapshot, do
 3. Read a bounded decoded byte stream, enforce limits before/mid parsing, parse UTF-8 JSON with duplicate-key rejection and bounded depth/nodes/strings. Reject any ref keyword (`$ref`, `$dynamicRef`, `$recursiveRef`) or schema resolution directives (`$id`, `$schema`, `$anchor`, `$dynamicAnchor`, `$recursiveAnchor`) inside Domain-supplied opaque definitions in this profile; no ref resolver/network, inline local IDs are allowed. Never evaluate code, instructions, expressions, or regular expressions supplied in definitions until a subsequent strict bounded schema dialect contract explicitly permits them. Unknown/unvalidated payload definitions fail closed before Context becomes usable.
 4. Validate outer Manifest Schema and exact Domain identity/version; ensure unique IDs, local references, capability subsets, intents targeting declared capabilities, revision consistency when known, and public-only policy. Do not infer permission from descriptions. Validate inline payloads using accepted [Resource](../resource/README.md) and [Intent](../intent/README.md) contracts and enforce their budgets before exposing Context. A malformed or unsupported declared definition/operation is rejected rather than guessed.
 5. Effective permissions are the intersection of Registry resource+operation rules, declared Resource and Manifest capabilities, present Engine read policy (and actual Domain-side authorization at access). Unapproved advertised read operations are excluded; if default Intent does not resolve to a permitted supported operation, reject rather than invent alternative. Other unavailable Intents must be excluded from executable projection. No state changes (including GET endpoints with side effects), no arbitrary endpoint or cross-domain join, no auth bypass.
-6. Build a single normalized immutable snapshot for this execution; pin digest and revisions. Before executing any operation verify current Registry/Engine policy and the same snapshot; if changed/mismatch, reject/re-resolve within overall budget. Validate Plan and Resource result separately under later contracts; no privilege gained by Planner, cached content or fallback. No stale Context fallback in M1/M2. No automatic retry for Manifest during initial read path; on failure report explicit error.
+6. Build a single normalized immutable snapshot for this execution; pin digest and revisions. Before each operation verify current Registry/Engine policy and pinned immutable snapshot binding; known invalidation/change rejects. M0/M1/M2 fetch one Manifest per execution, no hidden refetch or re-resolve; this does not prove no mid-flight remote change. Domain result revision checks remain mandatory. Validate Plan and Resource result separately under later contracts; no privilege gained by Planner, cached content or fallback. No stale Context fallback in M1/M2. No automatic retry for Manifest during initial read path; on failure report explicit error.
 7. Log correlation ID, domain ID, revisions, stage, error code and measured durations/limits; not full Manifest body, prompts, credentials, URL query or untrusted messages. External-facing errors provide safe categories without internal routes or raw upstream error text.
 
 ## Initial configurable upper limits
@@ -34,7 +34,7 @@ Defaults for contract fixtures and reference M0/M1 evaluation. Tightening is all
 
 Use limits on decoded data even with missing/inaccurate Content-Length. If time budget cannot interrupt validation safely, use deterministic step/operation budgets and measure wall time as a secondary guard; never advertise hard wall-time guarantee without runtime tests. No unsafe fallback on timeouts or invalid data.
 
-## Error mapping (internal categories; outward Error contract follows later)
+## Error mapping (internal categories; [outward Error contract](../event/errors.md) adopted)
 | Condition | Code |
 | --- | --- |
 | Invalid trusted configuration | REGISTRY_INVALID |
@@ -52,3 +52,6 @@ Use limits on decoded data even with missing/inaccurate Content-Length. If time 
 | Definition contract missing | CONTEXT_CONTRACT_UNAVAILABLE |
 
 Do not proceed to AI or resource access if resolution fails. A structurally valid envelope is not a resolved context. No runtime security tests or actual domain registration/deployment are claimed here.
+
+
+M0-R06–R08 acceptance gates are tracked in [review disposition](../../../docs/reviews/v0.1-m0-contract-review-2026-12-28.md). Remote DNS/egress and controlled HTTPS verification precede remote access; offline fixtures cannot establish their safety.

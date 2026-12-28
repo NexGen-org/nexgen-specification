@@ -1,6 +1,9 @@
 """Offline contract fixture oracle; no live AI, production Resolver or security claims."""
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
+from typed_json import equal, contains, count, index, matches
 from jsonschema import Draft202012Validator, ValidationError
 
 root = Path(__file__).resolve().parent
@@ -114,8 +117,8 @@ def validate_resolved(f,unapplied):
     r=f["resolved"]
     check("resolved",r)
     need(r["context"]==f["context"],"context mismatch")
-    need(all(r[k]==v for k,v in f["proposal"].items()),"proposal changed")
-    need(r["unappliedPreferences"]==unapplied,"preference notice mismatch")
+    need(all(equal(r[k],v) for k,v in f["proposal"].items()),"proposal changed")
+    need(equal(r["unappliedPreferences"],unapplied),"preference notice mismatch")
     if r["source"]=="default":
         need(r["intentId"]==f["manifest"]["defaultIntent"] and r["goal"]=="browse" and not r["constraints"] and not r["recordIds"] and not r["requirements"]["sort"] and "maxItems" not in r["requirements"] and not r["preferences"]["sort"],"default changed")
 
@@ -148,7 +151,7 @@ for case in cases:
 # Compare independently annotated required goal/constraints/order/selection to candidate and evidence.
 def natural_case(candidate,text,expected):
     check("naturalCandidate",candidate)
-    need(candidate["proposal"]==expected,"candidate differs from independent annotation")
+    need(equal(candidate["proposal"],expected),"candidate differs from independent annotation")
     p=candidate["proposal"]
     targets={("goal",0)}
     for k,seq in [("constraint",p["constraints"]),("required-sort",p["requirements"]["sort"]),("preferred-sort",p["preferences"]["sort"]),("record-id",p["recordIds"])]:
@@ -165,28 +168,31 @@ def update_case(previous,patch,next_intent):
     need(patch["baseRevision"]==previous["revision"] and next_intent["revision"]!=previous["revision"],"stale revision")
     expected=json.loads(json.dumps(previous)); change=patch["change"]
     expected["revision"]=next_intent["revision"]
+    expected["source"]="explicit"
+    need(not equal(change["before"],change["after"]) if "before" in change and "after" in change else True,"no-op")
+    need(next_intent["source"]=="explicit","explicit user update source")
     if change["op"] in ("add","remove","replace"):
         constraints=expected["constraints"]
         if change["op"] in ("remove","replace"):
-            need(constraints.count(change["before"])==1,"missing constraint")
-            i=constraints.index(change["before"])
+            need(count(constraints,change["before"])==1,"missing constraint")
+            i=index(constraints,change["before"])
             if change["op"]=="remove":constraints.pop(i)
             else:constraints[i]=change["after"]
         else:
-            need(change["after"] not in constraints,"duplicate constraint")
+            need(not contains(constraints,change["after"]),"duplicate constraint")
             constraints.append(change["after"])
     elif change["op"] in ("replace-required-sort","replace-preferred-sort"):
         target=expected["requirements" if change["op"]=="replace-required-sort" else "preferences"]
-        need(target["sort"]==change["before"],"sort base mismatch")
+        need(equal(target["sort"],change["before"]),"sort base mismatch")
         target["sort"]=change["after"]
         # Derived notices are recomputed by normal Resolver; fixture here tests preservation only.
         expected["unappliedPreferences"]=next_intent["unappliedPreferences"]
     elif change["op"]=="replace-max-items":
         target=expected["requirements"]
-        need(target.get("maxItems")==change["before"],"limit base mismatch")
+        need(equal(target.get("maxItems"),change["before"]),"limit base mismatch")
         if change["after"] is None:target.pop("maxItems",None)
         else:target["maxItems"]=change["after"]
-    need(expected==next_intent,"non-target fields changed")
+    need(equal(expected,next_intent),"non-target fields changed")
 
 extra=json.loads((root/"resolution-cases.json").read_text())
 for case in extra["natural"]:

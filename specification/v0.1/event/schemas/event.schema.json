@@ -13,7 +13,7 @@
             },
             "viewId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -30,15 +30,15 @@
             },
             "stateRef": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "baseRevision": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "presentationId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             }
           },
           "required": [
@@ -57,15 +57,15 @@
             },
             "stateRef": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "baseRevision": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "clarificationId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             }
           },
           "required": [
@@ -84,7 +84,7 @@
             },
             "stateRef": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -111,7 +111,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "intent.default"
@@ -125,7 +125,7 @@
                 },
                 "viewId": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -144,7 +144,7 @@
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 253,
-                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
                 }
               },
               "required": [
@@ -178,7 +178,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "intent.submit"
@@ -194,7 +194,7 @@
                     },
                     "viewId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -211,15 +211,15 @@
                     },
                     "stateRef": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     },
                     "baseRevision": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     },
                     "presentationId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -238,15 +238,15 @@
                     },
                     "stateRef": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     },
                     "baseRevision": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     },
                     "clarificationId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -300,7 +300,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "intent.resolve"
@@ -316,7 +316,7 @@
                     },
                     "viewId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -333,15 +333,15 @@
                     },
                     "stateRef": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     },
                     "baseRevision": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     },
                     "presentationId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -360,15 +360,15 @@
                     },
                     "stateRef": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                      "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                     },
                     "baseRevision": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     },
                     "clarificationId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                     }
                   },
                   "required": [
@@ -391,7 +391,7 @@
                   "type": "string",
                   "minLength": 3,
                   "maxLength": 253,
-                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+                  "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
                 },
                 "text": {
                   "type": "string",
@@ -431,7 +431,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "intent.confirm"
@@ -445,15 +445,15 @@
                 },
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "baseRevision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "clarificationId": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -474,7 +474,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 128,
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
                 },
                 "proposal": {
                   "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
@@ -512,7 +512,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "intent.update"
@@ -526,15 +526,15 @@
                 },
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "baseRevision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "presentationId": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -573,7 +573,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "resource.navigate"
@@ -587,15 +587,15 @@
                 },
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "baseRevision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "presentationId": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -616,13 +616,13 @@
                     },
                     "intentId": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                     },
                     "recordIds": {
                       "type": "array",
                       "items": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
                       },
                       "minItems": 1,
                       "maxItems": 1,
@@ -644,13 +644,13 @@
                     },
                     "intentId": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                     },
                     "recordIds": {
                       "type": "array",
                       "items": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
                       },
                       "minItems": 2,
                       "maxItems": 5,
@@ -691,7 +691,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "page.next"
@@ -705,15 +705,15 @@
                 },
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "baseRevision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "presentationId": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -755,7 +755,7 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "type": {
               "const": "state.resync"
@@ -769,7 +769,7 @@
                 },
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 }
               },
               "required": [
@@ -809,7 +809,7 @@
           "properties": {
             "surfaceId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "catalogId": {
               "const": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
@@ -824,7 +824,7 @@
                     "properties": {
                       "id": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                       },
                       "component": {
                         "const": "Text"
@@ -835,7 +835,7 @@
                         "properties": {
                           "@path": {
                             "type": "string",
-                            "pattern": "^/slots/s[0-9]{1,6}$"
+                            "pattern": "^/slots/s[0-9]{1,6}(?![\\s\\S])"
                           }
                         },
                         "required": [
@@ -855,7 +855,7 @@
                     "properties": {
                       "id": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                       },
                       "component": {
                         "enum": [
@@ -867,7 +867,7 @@
                         "type": "array",
                         "items": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                         },
                         "minItems": 1,
                         "maxItems": 4096,
@@ -886,14 +886,14 @@
                     "properties": {
                       "id": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                       },
                       "component": {
                         "const": "Card"
                       },
                       "child": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                       }
                     },
                     "required": [
@@ -917,7 +917,7 @@
                   "minProperties": 1,
                   "maxProperties": 4096,
                   "propertyNames": {
-                    "pattern": "^s[0-9]{1,6}$"
+                    "pattern": "^s[0-9]{1,6}(?![\\s\\S])"
                   },
                   "additionalProperties": {
                     "type": "string",
@@ -957,11 +957,11 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "state": {
               "type": "object",
@@ -969,11 +969,11 @@
               "properties": {
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "revision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "expiresAt": {
                   "type": "integer",
@@ -995,11 +995,11 @@
             },
             "presentationId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "intentRevision": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "intent": {
               "$ref": "urn:nexgen:intent:0.1.0#/$defs/proposal"
@@ -1012,7 +1012,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
                   },
                   "minItems": 0,
                   "maxItems": 50,
@@ -1032,7 +1032,7 @@
                       },
                       "intentId": {
                         "type": "string",
-                        "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                        "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                       },
                       "label": {
                         "type": "string",
@@ -1062,6 +1062,9 @@
             },
             "surface": {
               "$ref": "#/$defs/surface"
+            },
+            "interaction": {
+              "$ref": "#/$defs/interaction"
             }
           },
           "required": [
@@ -1076,7 +1079,8 @@
             "intentRevision",
             "intent",
             "controls",
-            "surface"
+            "surface",
+            "interaction"
           ]
         },
         {
@@ -1091,11 +1095,11 @@
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "state": {
               "type": "object",
@@ -1103,11 +1107,11 @@
               "properties": {
                 "stateRef": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9_-]{22,128}$"
+                  "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
                 },
                 "revision": {
                   "type": "string",
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
                 },
                 "expiresAt": {
                   "type": "integer",
@@ -1150,7 +1154,7 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 128,
-                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
                 },
                 "options": {
                   "type": "array",
@@ -1212,14 +1216,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "correct-input"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1249,14 +1253,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "correct-input"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1286,14 +1290,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "correct-input"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1323,14 +1327,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "none"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1360,14 +1364,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "resync"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1397,14 +1401,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "restart"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1434,14 +1438,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "restart"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1471,14 +1475,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "restart"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1508,14 +1512,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "correct-input"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1545,14 +1549,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "none"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1582,14 +1586,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "retry-explicit"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1619,14 +1623,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "none"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1656,14 +1660,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "retry-explicit"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1693,14 +1697,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "retry-explicit"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1730,14 +1734,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "retry-explicit"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1767,14 +1771,14 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "correct-input"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1804,14 +1808,162 @@
             },
             "requestId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
             },
             "recovery": {
               "const": "none"
             },
             "eventId": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{22,128}$"
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:manifest-invalid"
+            },
+            "title": {
+              "const": "Manifest invalid"
+            },
+            "status": {
+              "const": 502
+            },
+            "code": {
+              "const": "MANIFEST_INVALID"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "recovery": {
+              "const": "none"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:manifest-timeout"
+            },
+            "title": {
+              "const": "Manifest timeout"
+            },
+            "status": {
+              "const": 504
+            },
+            "code": {
+              "const": "MANIFEST_TIMEOUT"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:manifest-fetch-failed"
+            },
+            "title": {
+              "const": "Manifest fetch failed"
+            },
+            "status": {
+              "const": 502
+            },
+            "code": {
+              "const": "MANIFEST_FETCH_FAILED"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "recovery": {
+              "const": "retry-explicit"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
+            }
+          },
+          "required": [
+            "type",
+            "title",
+            "status",
+            "code",
+            "requestId",
+            "recovery"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "urn:nexgen:error:resource-not-found"
+            },
+            "title": {
+              "const": "Resource not found"
+            },
+            "status": {
+              "const": 404
+            },
+            "code": {
+              "const": "RESOURCE_NOT_FOUND"
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+            },
+            "recovery": {
+              "const": "correct-input"
+            },
+            "eventId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22,128}(?![\\s\\S])"
             }
           },
           "required": [
@@ -1823,6 +1975,122 @@
             "recovery"
           ]
         }
+      ]
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 253,
+          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+        },
+        "fields": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+          },
+          "maxProperties": 32,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "dataSchema": {
+                "$ref": "urn:nexgen:resource:0.1.0#/$defs/dataSchema/properties/properties/additionalProperties"
+              },
+              "semantic": {
+                "$ref": "urn:nexgen:resource:0.1.0#/$defs/semantics/properties/fields/additionalProperties"
+              }
+            },
+            "required": [
+              "dataSchema",
+              "semantic"
+            ]
+          }
+        },
+        "intents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "intentId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+              },
+              "goal": {
+                "enum": [
+                  "browse",
+                  "search",
+                  "detail",
+                  "compare"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "filterable": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+                },
+                "maxProperties": 32,
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "eq",
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte",
+                      "contains",
+                      "in"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 7,
+                  "uniqueItems": true
+                }
+              },
+              "sortable": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
+                },
+                "minItems": 0,
+                "maxItems": 32,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "intentId",
+              "goal",
+              "label",
+              "filterable",
+              "sortable"
+            ]
+          }
+        }
+      },
+      "required": [
+        "domainId",
+        "resourceId",
+        "fields",
+        "intents"
       ]
     }
   }

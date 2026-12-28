@@ -24,7 +24,7 @@
               "type": "object",
               "propertyNames": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "maxProperties": 32,
               "additionalProperties": {
@@ -49,7 +49,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "minItems": 0,
               "maxItems": 32,
@@ -92,7 +92,7 @@
               "type": "object",
               "propertyNames": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "maxProperties": 32,
               "additionalProperties": {
@@ -117,7 +117,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "minItems": 0,
               "maxItems": 32,
@@ -141,15 +141,15 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 253,
-          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
         },
         "intentId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "resourceId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "goal": {
           "enum": [
@@ -163,7 +163,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
           },
           "minItems": 0,
           "maxItems": 5,
@@ -227,42 +227,42 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         },
         "manifestRevision": {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         },
         "snapshotDigest": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
         },
         "schemaId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "schemaVersion": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?![\\s\\S])",
           "maxLength": 32
         },
         "semanticsId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "semanticRevision": {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         },
         "policyRevision": {
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         }
       },
       "required": [
@@ -293,7 +293,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         },
         "context": {
           "$ref": "#/$defs/context"
@@ -302,15 +302,15 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 253,
-          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+          "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
         },
         "intentId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "resourceId": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "goal": {
           "enum": [
@@ -324,7 +324,7 @@
           "type": "array",
           "items": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
           },
           "minItems": 0,
           "maxItems": 5,
@@ -376,7 +376,7 @@
             "properties": {
               "field": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "direction": {
                 "enum": [
@@ -488,7 +488,7 @@
               "type": "string",
               "minLength": 3,
               "maxLength": 253,
-              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
             }
           },
           "required": [
@@ -523,7 +523,7 @@
               "type": "string",
               "minLength": 3,
               "maxLength": 253,
-              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+              "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
             },
             "text": {
               "type": "string",
@@ -548,7 +548,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 128,
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
             },
             "proposal": {
               "$ref": "#/$defs/proposal"
@@ -603,7 +603,7 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 128,
-              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
             },
             "options": {
               "type": "array",
@@ -665,7 +665,7 @@
           "properties": {
             "field": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             },
             "operator": {
               "enum": [
@@ -710,7 +710,7 @@
           "properties": {
             "field": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             },
             "operator": {
               "const": "in"
@@ -840,7 +840,7 @@
       "properties": {
         "field": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "direction": {
           "enum": [
@@ -862,7 +862,7 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 128,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
         },
         "change": {
           "oneOf": [

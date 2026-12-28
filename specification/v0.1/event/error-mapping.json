@@ -1,0 +1,174 @@
+{
+  "eventVersion": "0.1.0",
+  "public": {
+    "INVALID_EVENT": {
+      "type": "urn:nexgen:error:invalid-event",
+      "title": "Invalid event",
+      "status": 400,
+      "recovery": "correct-input"
+    },
+    "PAYLOAD_TOO_LARGE": {
+      "type": "urn:nexgen:error:payload-too-large",
+      "title": "Payload too large",
+      "status": 413,
+      "recovery": "correct-input"
+    },
+    "UNSUPPORTED_MEDIA_TYPE": {
+      "type": "urn:nexgen:error:unsupported-media-type",
+      "title": "Unsupported media type",
+      "status": 415,
+      "recovery": "correct-input"
+    },
+    "OPERATION_NOT_ALLOWED": {
+      "type": "urn:nexgen:error:operation-not-allowed",
+      "title": "Operation not allowed",
+      "status": 403,
+      "recovery": "none"
+    },
+    "STATE_CONFLICT": {
+      "type": "urn:nexgen:error:state-conflict",
+      "title": "State conflict",
+      "status": 409,
+      "recovery": "resync"
+    },
+    "CONTEXT_CHANGED": {
+      "type": "urn:nexgen:error:context-changed",
+      "title": "Context changed",
+      "status": 409,
+      "recovery": "restart"
+    },
+    "STATE_EXPIRED": {
+      "type": "urn:nexgen:error:state-expired",
+      "title": "State expired",
+      "status": 410,
+      "recovery": "restart"
+    },
+    "RESTART_REQUIRED": {
+      "type": "urn:nexgen:error:restart-required",
+      "title": "Restart required",
+      "status": 409,
+      "recovery": "restart"
+    },
+    "UNSUPPORTED_INTENT": {
+      "type": "urn:nexgen:error:unsupported-intent",
+      "title": "Unsupported intent",
+      "status": 422,
+      "recovery": "correct-input"
+    },
+    "PROFILE_INCOMPATIBLE": {
+      "type": "urn:nexgen:error:profile-incompatible",
+      "title": "Profile incompatible",
+      "status": 422,
+      "recovery": "none"
+    },
+    "RATE_LIMIT_EXCEEDED": {
+      "type": "urn:nexgen:error:rate-limit-exceeded",
+      "title": "Rate limit exceeded",
+      "status": 429,
+      "recovery": "retry-explicit"
+    },
+    "RESOURCE_RESULT_INVALID": {
+      "type": "urn:nexgen:error:resource-result-invalid",
+      "title": "Resource result invalid",
+      "status": 502,
+      "recovery": "none"
+    },
+    "RESOURCE_FETCH_FAILED": {
+      "type": "urn:nexgen:error:resource-fetch-failed",
+      "title": "Resource fetch failed",
+      "status": 502,
+      "recovery": "retry-explicit"
+    },
+    "SERVICE_UNAVAILABLE": {
+      "type": "urn:nexgen:error:service-unavailable",
+      "title": "Service unavailable",
+      "status": 503,
+      "recovery": "retry-explicit"
+    },
+    "RESOURCE_TIMEOUT": {
+      "type": "urn:nexgen:error:resource-timeout",
+      "title": "Resource timeout",
+      "status": 504,
+      "recovery": "retry-explicit"
+    },
+    "EXECUTION_BUDGET_EXCEEDED": {
+      "type": "urn:nexgen:error:execution-budget-exceeded",
+      "title": "Execution budget exceeded",
+      "status": 422,
+      "recovery": "correct-input"
+    },
+    "INTERNAL_ERROR": {
+      "type": "urn:nexgen:error:internal-error",
+      "title": "Internal error",
+      "status": 500,
+      "recovery": "none"
+    },
+    "MANIFEST_INVALID": {
+      "type": "urn:nexgen:error:manifest-invalid",
+      "title": "Manifest invalid",
+      "status": 502,
+      "recovery": "none"
+    },
+    "MANIFEST_TIMEOUT": {
+      "type": "urn:nexgen:error:manifest-timeout",
+      "title": "Manifest timeout",
+      "status": 504,
+      "recovery": "retry-explicit"
+    },
+    "MANIFEST_FETCH_FAILED": {
+      "type": "urn:nexgen:error:manifest-fetch-failed",
+      "title": "Manifest fetch failed",
+      "status": 502,
+      "recovery": "retry-explicit"
+    },
+    "RESOURCE_NOT_FOUND": {
+      "type": "urn:nexgen:error:resource-not-found",
+      "title": "Resource not found",
+      "status": 404,
+      "recovery": "correct-input"
+    }
+  },
+  "internalToPublic": {
+    "REGISTRY_INVALID": "INTERNAL_ERROR",
+    "DOMAIN_NOT_ALLOWED": "OPERATION_NOT_ALLOWED",
+    "DESTINATION_NOT_ALLOWED": "OPERATION_NOT_ALLOWED",
+    "MANIFEST_FETCH_FAILED": "MANIFEST_FETCH_FAILED",
+    "MANIFEST_TIMEOUT": "MANIFEST_TIMEOUT",
+    "MANIFEST_LIMIT_EXCEEDED": "MANIFEST_INVALID",
+    "MANIFEST_INVALID": "MANIFEST_INVALID",
+    "DOMAIN_ID_MISMATCH": "MANIFEST_INVALID",
+    "UNSUPPORTED_SPEC_VERSION": "MANIFEST_INVALID",
+    "MANIFEST_REFERENCE_NOT_ALLOWED": "MANIFEST_INVALID",
+    "CONTEXT_CHANGED": "CONTEXT_CHANGED",
+    "OPERATION_NOT_ALLOWED": "OPERATION_NOT_ALLOWED",
+    "CONTEXT_CONTRACT_UNAVAILABLE": "INTERNAL_ERROR",
+    "INVALID_RESOURCE_DEFINITION": "MANIFEST_INVALID",
+    "QUERY_INVALID": "INTERNAL_ERROR",
+    "RESOURCE_FETCH_FAILED": "RESOURCE_FETCH_FAILED",
+    "RESOURCE_TIMEOUT": "RESOURCE_TIMEOUT",
+    "RESOURCE_LIMIT_EXCEEDED": "RESOURCE_RESULT_INVALID",
+    "RESOURCE_NOT_FOUND": "RESOURCE_NOT_FOUND",
+    "RESOURCE_RESULT_INVALID": "RESOURCE_RESULT_INVALID",
+    "INTENT_CONSTRAINT_VIOLATION": "RESOURCE_RESULT_INVALID",
+    "PLAN_INVALID": "INTERNAL_ERROR",
+    "PLAN_INTENT_MISMATCH": "INTERNAL_ERROR",
+    "EXECUTION_BUDGET_EXCEEDED": "EXECUTION_BUDGET_EXCEEDED",
+    "PRESENTATION_INVALID": "INTERNAL_ERROR",
+    "PRESENTATION_BINDING_MISMATCH": "INTERNAL_ERROR",
+    "PRESENTATION_SEMANTIC_MISMATCH": "INTERNAL_ERROR",
+    "PRESENTATION_UNSAFE": "INTERNAL_ERROR",
+    "PRESENTATION_INCOMPATIBLE": "PROFILE_INCOMPATIBLE",
+    "PRESENTATION_LIMIT_EXCEEDED": "EXECUTION_BUDGET_EXCEEDED",
+    "unsupported-goal": "UNSUPPORTED_INTENT",
+    "unsupported-constraint": "UNSUPPORTED_INTENT",
+    "invalid-input": "INVALID_EVENT",
+    "domain-mismatch": "CONTEXT_CHANGED",
+    "stale-context": "CONTEXT_CHANGED",
+    "stale-intent": "STATE_CONFLICT",
+    "not-allowed": "OPERATION_NOT_ALLOWED",
+    "budget-exceeded": "EXECUTION_BUDGET_EXCEEDED",
+    "invalid-candidate": "INTERNAL_ERROR",
+    "constraint-conflict": "UNSUPPORTED_INTENT"
+  },
+  "unknown": "INTERNAL_ERROR"
+}

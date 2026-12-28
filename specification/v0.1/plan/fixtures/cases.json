@@ -1365,6 +1365,39 @@
           ]
         }
       ]
+    },
+    {
+      "name": "result-integer-mutated-to-boolean",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results",
+            0,
+            "response",
+            "items",
+            0,
+            "data",
+            "stock"
+          ],
+          "value": 1
+        },
+        {
+          "op": "set",
+          "path": [
+            "validatedResult",
+            "records",
+            0,
+            "data",
+            "stock"
+          ],
+          "value": true
+        }
+      ]
     }
   ]
 }

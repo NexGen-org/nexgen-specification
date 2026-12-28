@@ -1,6 +1,9 @@
 """Offline schema and transition oracle only. No actual HTTP, concurrency, storage or authorization."""
 import json, copy
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
+from typed_json import equal, contains, count, index, matches
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 root=Path(__file__).resolve().parent
@@ -63,12 +66,12 @@ def reserve(s,x,now):
         need(s["phase"]=="pending" and b["baseRevision"]==s["rev"] and b["clarificationId"]==s["clarification"],"pending mismatch")
     else:raise ValueError("not bound")
     if typ=="intent.confirm":
-        need(now<s["pendingExpiry"] and x["payload"]["clarificationId"]==s["clarification"] and x["payload"]["proposal"]==s["proposal"],"candidate invalid")
+        need(now<s["pendingExpiry"] and x["payload"]["clarificationId"]==s["clarification"] and equal(x["payload"]["proposal"],s["proposal"]),"candidate invalid")
     if typ=="intent.update":need(x["payload"]["baseRevision"]==s["intentRev"],"stale intent")
     if typ=="resource.navigate":need(set(x["payload"]["recordIds"])<=s["visible"],"ineligible selection")
     if typ=="page.next":need(s["continuation"],"no continuation")
     # Simulates authoritative current context signal; in runtime check independently after reserve before Resource/AI.
-    need(s["context"],"context changed")
+    need(typ in ("intent.submit","intent.resolve") or s["context"],"context changed")
     s["used"].add(x["eventId"]);s["events"]+=1;s["fence"]+=1;s["busy"]=True;s["phase"]="processing";s["presentation"]=None;s["clarification"]=None
     s["rev"]="reserved-"+str(s["fence"]);s["leaseUntil"]=now+15;return s["fence"]
 def finalize(s,x,fence,now,success=True,clarify=False):

@@ -36,3 +36,6 @@
 
 ## 文書管理
 このリポジトリを仕様の正本とする。リファレンス実装は [NexGen-org/nexgen](https://github.com/NexGen-org/nexgen) に配置する。旧2リポジトリは比較用PoCとして保存する。仕様変更はADRで追跡する。
+
+## M0横断レビュー disposition
+[M0-R01〜R08](reviews/v0.1-m0-contract-review-2026-12-28.md)を採用。M0は改訂契約ベースライン、M1は実SDK lock/renderer/状態/REST、M2は独立Domain接続前のDNS/egress・事前登録AI評価、M3は比較条件/キャッシュ鮮度・安全性/性能評価を必須ゲートとする。数値目標は測定前に合意し、実測結果は未確認。

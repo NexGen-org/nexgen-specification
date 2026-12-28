@@ -1,6 +1,9 @@
 """Offline Presentation contract tests. Not a production validator/renderer."""
 import copy, json, runpy
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
+from typed_json import equal, contains, count, index, matches
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 
@@ -50,12 +53,16 @@ def check(f,sort,x,profile):
     need(g["dataRef"]==m["id"] and g["id"]!=m["id"],"data reference")
     need((m["domainId"],m["resourceId"])==(i["domainId"],i["resourceId"]),"identity")
     fields=f["manifest"]["semantics"][i["context"]["semanticsId"]]["definition"]["fields"]
-    need(m["fields"]==fields,"metadata changed")
+    need(equal(m["fields"],fields),"metadata changed")
     primary=[k for k,s in fields.items() if s.get("role")=="primary-label"]
     need(g["fields"]==primary+sorted(set(fields)-set(primary)),"field coverage")
-    for k in ("records","scope","unappliedPreferences"):need(m[k]==v[k],k+" changed")
-    for k in ("constraints","requirements","preferences"):need(m[k]==i[k],k+" changed")
-    need(m["effectiveSort"]==sort,"effective sort changed")
+    for k in ("records","scope","unappliedPreferences"):need(equal(m[k],v[k]),k+" changed")
+    for k in ("constraints","requirements","preferences"):need(equal(m[k],i[k]),k+" changed")
+    need(equal(m["effectiveSort"],sort),"effective sort changed")
+    data_schema=f["manifest"]["schemas"][i["context"]["schemaId"]]["definition"]
+    for row in m["records"]:
+        Draft202012Validator(data_schema).validate(row["data"])
+        for key in primary:need(type(row["data"][key]) is str and bool(row["data"][key].strip()),"empty primary label")
     purpose=g["purpose"]
     need(purpose=={"browse":"list","search":"list","detail":"detail","compare":"compare"}[i["goal"]],"wrong purpose")
     n=len(m["records"]);k=m["scope"]["kind"]
@@ -92,4 +99,14 @@ for c in cases["formatCases"]:
     actual=render_value(c["value"],c["semantic"])
     assert actual==c["expected"],(c,actual)
     print(c["name"],"format accepted")
+# Regression: source itself has legitimate integer 1; derived boolean must reject.
+f,sort=source("commerce")
+f["validatedResult"]["records"][0]["data"]["stock"]=1
+f["executionResponses"]["results"][0]["response"]["items"][0]["data"]["stock"]=1
+ds,sort=prior["validate_plan"](f);prior["validate_results"](f,ds,sort)
+x=generate(f,sort);x["dataModel"]["records"][0]["data"]["stock"]=True
+try:check(f,sort,x,cases["profile"]);actual="accept"
+except (ValueError,ValidationError,KeyError,TypeError):actual="reject"
+assert actual=="reject",actual
+print("integer-mutated-to-boolean",actual)
 print("Presentation offline cases passed. Renderer/wire conformance, live policy, parser limits and events pending.")

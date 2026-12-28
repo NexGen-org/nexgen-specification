@@ -902,6 +902,144 @@
         "unappliedPreferences": []
       },
       "expected": "reject"
+    },
+    {
+      "name": "default-to-explicit-cap",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "default",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "browse",
+        "resourceId": "products",
+        "goal": "browse",
+        "recordIds": [],
+        "constraints": [],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace-max-items",
+          "before": null,
+          "after": 5
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-default-updated",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "browse",
+        "resourceId": "products",
+        "goal": "browse",
+        "recordIds": [],
+        "constraints": [],
+        "requirements": {
+          "sort": [],
+          "maxItems": 5
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "accept"
+    },
+    {
+      "name": "default-source-retained-invalid",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "default",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "browse",
+        "resourceId": "products",
+        "goal": "browse",
+        "recordIds": [],
+        "constraints": [],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace-max-items",
+          "before": null,
+          "after": 5
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "default",
+        "revision": "intent-default-updated",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "browse",
+        "resourceId": "products",
+        "goal": "browse",
+        "recordIds": [],
+        "constraints": [],
+        "requirements": {
+          "sort": [],
+          "maxItems": 5
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "reject"
     }
   ],
   "outcomes": [

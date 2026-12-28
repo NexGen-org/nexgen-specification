@@ -988,6 +988,38 @@
       "code": "INTERNAL_ERROR",
       "requestId": "request-001",
       "recovery": "none"
+    },
+    {
+      "type": "urn:nexgen:error:manifest-invalid",
+      "title": "Manifest invalid",
+      "status": 502,
+      "code": "MANIFEST_INVALID",
+      "requestId": "request-001",
+      "recovery": "none"
+    },
+    {
+      "type": "urn:nexgen:error:manifest-timeout",
+      "title": "Manifest timeout",
+      "status": 504,
+      "code": "MANIFEST_TIMEOUT",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:manifest-fetch-failed",
+      "title": "Manifest fetch failed",
+      "status": 502,
+      "code": "MANIFEST_FETCH_FAILED",
+      "requestId": "request-001",
+      "recovery": "retry-explicit"
+    },
+    {
+      "type": "urn:nexgen:error:resource-not-found",
+      "title": "Resource not found",
+      "status": 404,
+      "code": "RESOURCE_NOT_FOUND",
+      "requestId": "request-001",
+      "recovery": "correct-input"
     }
   ],
   "response": {
@@ -1083,6 +1115,129 @@
           }
         }
       }
+    },
+    "interaction": {
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "fields": {
+        "name": {
+          "dataSchema": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "semantic": {
+            "label": "商品名",
+            "kind": "text",
+            "role": "primary-label"
+          }
+        },
+        "price": {
+          "dataSchema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic": {
+            "label": "商品価格",
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        },
+        "stock": {
+          "dataSchema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic": {
+            "label": "在庫数",
+            "kind": "quantity",
+            "unit": "item",
+            "scale": 0
+          }
+        }
+      },
+      "intents": [
+        {
+          "intentId": "browse",
+          "goal": "browse",
+          "label": "一覧",
+          "filterable": {},
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "search",
+          "goal": "search",
+          "label": "検索",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "detail",
+          "goal": "detail",
+          "label": "詳細",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "compare",
+          "goal": "compare",
+          "label": "比較",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        }
+      ]
     }
   },
   "clarification": {

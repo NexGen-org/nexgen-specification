@@ -11,7 +11,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 128,
-      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"
     },
     "environment": {
       "enum": [
@@ -29,7 +29,7 @@
             "type": "string",
             "minLength": 3,
             "maxLength": 253,
-            "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+            "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?![\\s\\S])"
           },
           "enabled": {
             "type": "boolean"
@@ -37,19 +37,19 @@
           "origin": {
             "type": "string",
             "maxLength": 300,
-            "pattern": "^https://[a-z0-9][a-z0-9.-]*$"
+            "pattern": "^https://[a-z0-9][a-z0-9.-]*(?![\\s\\S])"
           },
           "manifestPath": {
             "type": "string",
             "maxLength": 256,
-            "pattern": "^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+$"
+            "pattern": "^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+(?![\\s\\S])"
           },
           "allowedOrigins": {
             "type": "array",
             "items": {
               "type": "string",
               "maxLength": 300,
-              "pattern": "^https://[a-z0-9][a-z0-9.-]*$"
+              "pattern": "^https://[a-z0-9][a-z0-9.-]*(?![\\s\\S])"
             },
             "minItems": 1,
             "maxItems": 1,
@@ -72,7 +72,7 @@
               "properties": {
                 "resourceId": {
                   "type": "string",
-                  "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                 },
                 "operation": {
                   "enum": [
@@ -86,7 +86,7 @@
                 "path": {
                   "type": "string",
                   "maxLength": 256,
-                  "pattern": "^/(?:[A-Za-z0-9._~-]+/)*(?:[A-Za-z0-9._~-]+|\\{id\\})$"
+                  "pattern": "^/(?:[A-Za-z0-9._~-]+/)*(?:[A-Za-z0-9._~-]+|\\{id\\})(?![\\s\\S])"
                 }
               },
               "required": [
