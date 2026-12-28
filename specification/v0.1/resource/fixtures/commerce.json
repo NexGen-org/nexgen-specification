@@ -1,0 +1,196 @@
+{
+  "manifest": {
+    "specVersion": "0.1.0",
+    "domainId": "shop.example.com",
+    "revision": "rev-resource-001",
+    "defaultIntent": "browse",
+    "resources": [
+      {
+        "id": "products",
+        "type": "product",
+        "schemaId": "product",
+        "semanticsId": "product",
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ]
+      }
+    ],
+    "schemas": {
+      "product": {
+        "version": "0.1.0",
+        "definition": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "price": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stock": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name",
+            "price",
+            "stock"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "semantics": {
+      "product": {
+        "revision": "sem-001",
+        "definition": {
+          "fields": {
+            "name": {
+              "label": "商品名",
+              "kind": "text",
+              "role": "primary-label"
+            },
+            "price": {
+              "label": "商品価格",
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            },
+            "stock": {
+              "label": "在庫数",
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          },
+          "query": {
+            "filterable": {
+              "name": [
+                "contains",
+                "eq"
+              ],
+              "price": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "stock": [
+                "gte"
+              ]
+            },
+            "sortable": [
+              "price",
+              "stock"
+            ]
+          }
+        }
+      }
+    },
+    "capabilities": [
+      "resource.query",
+      "resource.get"
+    ],
+    "intents": [
+      {
+        "id": "browse",
+        "resourceId": "products",
+        "operation": "resource.query",
+        "definition": {}
+      }
+    ],
+    "policy": {
+      "visibility": "public",
+      "reuse": {
+        "allowed": false
+      }
+    }
+  },
+  "query": {
+    "domainId": "shop.example.com",
+    "resourceId": "products",
+    "filters": [
+      {
+        "field": "price",
+        "operator": "lte",
+        "value": 100000
+      }
+    ],
+    "sort": [
+      {
+        "field": "price",
+        "direction": "asc"
+      }
+    ],
+    "pagination": {
+      "limit": 20,
+      "offset": 0
+    }
+  },
+  "queryResult": {
+    "specVersion": "0.1.0",
+    "domainId": "shop.example.com",
+    "resourceId": "products",
+    "type": "product",
+    "manifestRevision": "rev-resource-001",
+    "schemaId": "product",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "product",
+    "semanticRevision": "sem-001",
+    "visibility": "public",
+    "collectionRevision": "collection-001",
+    "items": [
+      {
+        "id": "record-001",
+        "revision": "d1",
+        "data": {
+          "name": "Laptop 14",
+          "price": 89800,
+          "stock": 10
+        }
+      },
+      {
+        "id": "record-002",
+        "revision": "d2",
+        "data": {
+          "name": "Laptop 15",
+          "price": 98000,
+          "stock": 5
+        }
+      }
+    ],
+    "page": {
+      "limit": 20,
+      "offset": 0,
+      "hasMore": false
+    }
+  },
+  "get": {
+    "domainId": "shop.example.com",
+    "resourceId": "products",
+    "id": "record-001"
+  },
+  "result": {
+    "specVersion": "0.1.0",
+    "domainId": "shop.example.com",
+    "resourceId": "products",
+    "type": "product",
+    "manifestRevision": "rev-resource-001",
+    "schemaId": "product",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "product",
+    "semanticRevision": "sem-001",
+    "visibility": "public",
+    "id": "record-001",
+    "revision": "d1",
+    "data": {
+      "name": "Laptop 14",
+      "price": 89800,
+      "stock": 10
+    }
+  }
+}
