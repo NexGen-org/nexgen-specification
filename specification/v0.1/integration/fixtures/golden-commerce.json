@@ -1,0 +1,1048 @@
+{
+  "fixture": {
+    "intent": {
+      "specVersion": "0.1.0",
+      "source": "explicit",
+      "revision": "intent-001",
+      "context": {
+        "registryRevision": "registry-001",
+        "manifestRevision": "rev-intent-001",
+        "snapshotDigest": "8d6d152e8eeba4057c74b7e8df8d61f27f0cff8435a993d396d9a42795e6b90c",
+        "schemaId": "product",
+        "schemaVersion": "0.1.0",
+        "semanticsId": "product",
+        "semanticRevision": "sem-001",
+        "policyRevision": "policy-001"
+      },
+      "domainId": "shop.example.com",
+      "intentId": "search",
+      "resourceId": "products",
+      "goal": "search",
+      "recordIds": [],
+      "constraints": [
+        {
+          "field": "price",
+          "operator": "lte",
+          "value": 100000,
+          "semantic": {
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        }
+      ],
+      "requirements": {
+        "sort": []
+      },
+      "preferences": {
+        "sort": [
+          {
+            "field": "price",
+            "direction": "asc"
+          }
+        ]
+      },
+      "unappliedPreferences": []
+    },
+    "manifest": {
+      "specVersion": "0.1.0",
+      "domainId": "shop.example.com",
+      "revision": "rev-intent-001",
+      "defaultIntent": "browse",
+      "resources": [
+        {
+          "id": "products",
+          "type": "product",
+          "schemaId": "product",
+          "semanticsId": "product",
+          "capabilities": [
+            "resource.query",
+            "resource.get"
+          ]
+        }
+      ],
+      "schemas": {
+        "product": {
+          "version": "0.1.0",
+          "definition": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "price": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stock": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "name",
+              "price",
+              "stock"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "semantics": {
+        "product": {
+          "revision": "sem-001",
+          "definition": {
+            "fields": {
+              "name": {
+                "label": "商品名",
+                "kind": "text",
+                "role": "primary-label"
+              },
+              "price": {
+                "label": "商品価格",
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              },
+              "stock": {
+                "label": "在庫数",
+                "kind": "quantity",
+                "unit": "item",
+                "scale": 0
+              }
+            },
+            "query": {
+              "filterable": {
+                "name": [
+                  "contains",
+                  "eq"
+                ],
+                "price": [
+                  "eq",
+                  "lte",
+                  "gte"
+                ],
+                "stock": [
+                  "gte"
+                ]
+              },
+              "sortable": [
+                "price",
+                "stock"
+              ]
+            }
+          }
+        }
+      },
+      "capabilities": [
+        "resource.query",
+        "resource.get"
+      ],
+      "intents": [
+        {
+          "id": "browse",
+          "resourceId": "products",
+          "operation": "resource.query",
+          "definition": {
+            "goal": "browse",
+            "label": "一覧",
+            "allowedFilters": {},
+            "allowedSort": [
+              "price",
+              "stock"
+            ],
+            "defaultSort": [],
+            "defaultLimit": 20
+          }
+        },
+        {
+          "id": "search",
+          "resourceId": "products",
+          "operation": "resource.query",
+          "definition": {
+            "goal": "search",
+            "label": "検索",
+            "allowedFilters": {
+              "name": [
+                "contains",
+                "eq"
+              ],
+              "price": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "stock": [
+                "gte"
+              ]
+            },
+            "allowedSort": [
+              "price",
+              "stock"
+            ],
+            "defaultSort": [],
+            "defaultLimit": 20
+          }
+        },
+        {
+          "id": "detail",
+          "resourceId": "products",
+          "operation": "resource.get",
+          "definition": {
+            "goal": "detail",
+            "label": "詳細",
+            "allowedFilters": {
+              "name": [
+                "contains",
+                "eq"
+              ],
+              "price": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "stock": [
+                "gte"
+              ]
+            },
+            "allowedSort": [
+              "price",
+              "stock"
+            ]
+          }
+        },
+        {
+          "id": "compare",
+          "resourceId": "products",
+          "operation": "resource.get",
+          "definition": {
+            "goal": "compare",
+            "label": "比較",
+            "allowedFilters": {
+              "name": [
+                "contains",
+                "eq"
+              ],
+              "price": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "stock": [
+                "gte"
+              ]
+            },
+            "allowedSort": [
+              "price",
+              "stock"
+            ]
+          }
+        }
+      ],
+      "policy": {
+        "visibility": "public",
+        "reuse": {
+          "allowed": false
+        }
+      }
+    },
+    "effective": {
+      "operations": [
+        "resource.query",
+        "resource.get"
+      ],
+      "filterable": {
+        "name": [
+          "contains",
+          "eq"
+        ],
+        "price": [
+          "eq",
+          "lte",
+          "gte"
+        ],
+        "stock": [
+          "gte"
+        ]
+      },
+      "sortable": [
+        "price",
+        "stock"
+      ]
+    },
+    "context": {
+      "registryRevision": "registry-001",
+      "manifestRevision": "rev-intent-001",
+      "snapshotDigest": "8d6d152e8eeba4057c74b7e8df8d61f27f0cff8435a993d396d9a42795e6b90c",
+      "schemaId": "product",
+      "schemaVersion": "0.1.0",
+      "semanticsId": "product",
+      "semanticRevision": "sem-001",
+      "policyRevision": "policy-001"
+    },
+    "intentDigest": "245341c06d2e877dd7a04e45e71934ed76d50059ab26b036651d5b3032f1ea59",
+    "executionId": "execution-001",
+    "budgetPolicy": {
+      "budgetId": "budget-001",
+      "policyRevision": "policy-001",
+      "maxOperations": 5,
+      "maxConcurrent": 1,
+      "requestDeadlineMs": 15000,
+      "manifestTimeoutMs": 2000,
+      "resourceTimeoutMs": 2000,
+      "maxManifestCalls": 1,
+      "maxAiCalls": 1,
+      "maxAiInputTokens": 4096,
+      "maxAiOutputTokens": 2048,
+      "maxResourceResponseBytes": 262144,
+      "maxAggregateResourceBytes": 1048576,
+      "maxRetries": 0,
+      "maxReplans": 0
+    },
+    "candidate": {
+      "operations": [
+        {
+          "id": "op-001",
+          "type": "resource.query",
+          "request": {
+            "domainId": "shop.example.com",
+            "resourceId": "products",
+            "filters": [
+              {
+                "field": "price",
+                "operator": "lte",
+                "value": 100000
+              }
+            ],
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ],
+            "pagination": {
+              "limit": 20,
+              "offset": 0
+            }
+          }
+        }
+      ]
+    },
+    "validatedPlan": {
+      "specVersion": "0.1.0",
+      "executionId": "execution-001",
+      "planId": "plan-001",
+      "intentRevision": "intent-001",
+      "intentDigest": "245341c06d2e877dd7a04e45e71934ed76d50059ab26b036651d5b3032f1ea59",
+      "context": {
+        "registryRevision": "registry-001",
+        "manifestRevision": "rev-intent-001",
+        "snapshotDigest": "8d6d152e8eeba4057c74b7e8df8d61f27f0cff8435a993d396d9a42795e6b90c",
+        "schemaId": "product",
+        "schemaVersion": "0.1.0",
+        "semanticsId": "product",
+        "semanticRevision": "sem-001",
+        "policyRevision": "policy-001"
+      },
+      "budgetId": "budget-001",
+      "operations": [
+        {
+          "id": "op-001",
+          "type": "resource.query",
+          "request": {
+            "domainId": "shop.example.com",
+            "resourceId": "products",
+            "filters": [
+              {
+                "field": "price",
+                "operator": "lte",
+                "value": 100000
+              }
+            ],
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ],
+            "pagination": {
+              "limit": 20,
+              "offset": 0
+            }
+          }
+        }
+      ]
+    },
+    "executionResponses": {
+      "executionId": "execution-001",
+      "planId": "plan-001",
+      "results": [
+        {
+          "operationId": "op-001",
+          "type": "resource.query",
+          "response": {
+            "specVersion": "0.1.0",
+            "domainId": "shop.example.com",
+            "resourceId": "products",
+            "type": "product",
+            "manifestRevision": "rev-intent-001",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "visibility": "public",
+            "collectionRevision": "collection-001",
+            "items": [
+              {
+                "id": "record-001",
+                "revision": "d1",
+                "data": {
+                  "name": "Laptop 14",
+                  "price": 89800,
+                  "stock": 10
+                }
+              },
+              {
+                "id": "record-002",
+                "revision": "d2",
+                "data": {
+                  "name": "Laptop 15",
+                  "price": 98000,
+                  "stock": 5
+                }
+              }
+            ],
+            "page": {
+              "limit": 20,
+              "offset": 0,
+              "hasMore": false
+            }
+          }
+        }
+      ]
+    },
+    "validatedResult": {
+      "specVersion": "0.1.0",
+      "executionId": "execution-001",
+      "planId": "plan-001",
+      "intentRevision": "intent-001",
+      "intentDigest": "245341c06d2e877dd7a04e45e71934ed76d50059ab26b036651d5b3032f1ea59",
+      "context": {
+        "registryRevision": "registry-001",
+        "manifestRevision": "rev-intent-001",
+        "snapshotDigest": "8d6d152e8eeba4057c74b7e8df8d61f27f0cff8435a993d396d9a42795e6b90c",
+        "schemaId": "product",
+        "schemaVersion": "0.1.0",
+        "semanticsId": "product",
+        "semanticRevision": "sem-001",
+        "policyRevision": "policy-001"
+      },
+      "budgetId": "budget-001",
+      "records": [
+        {
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "type": "product",
+          "manifestRevision": "rev-intent-001",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "visibility": "public",
+          "id": "record-001",
+          "revision": "d1",
+          "data": {
+            "name": "Laptop 14",
+            "price": 89800,
+            "stock": 10
+          }
+        },
+        {
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "type": "product",
+          "manifestRevision": "rev-intent-001",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "visibility": "public",
+          "id": "record-002",
+          "revision": "d2",
+          "data": {
+            "name": "Laptop 15",
+            "price": 98000,
+            "stock": 5
+          }
+        }
+      ],
+      "scope": {
+        "kind": "page",
+        "limit": 20,
+        "offset": 0,
+        "hasMore": false,
+        "collectionRevision": "collection-001",
+        "continuationAllowed": false,
+        "stopReason": "end-of-collection"
+      },
+      "unappliedPreferences": []
+    },
+    "firstGetResult": {
+      "specVersion": "0.1.0",
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "type": "product",
+      "manifestRevision": "rev-intent-001",
+      "schemaId": "product",
+      "schemaVersion": "0.1.0",
+      "semanticsId": "product",
+      "semanticRevision": "sem-001",
+      "visibility": "public",
+      "id": "record-001",
+      "revision": "d1",
+      "data": {
+        "name": "Laptop 14",
+        "price": 89800,
+        "stock": 10
+      }
+    }
+  },
+  "event": {
+    "specVersion": "0.1.0",
+    "eventVersion": "0.1.0",
+    "clientProfile": {
+      "profileId": "nexgen-web-read-0.1.0",
+      "protocol": "a2ui",
+      "protocolVersion": "1.0",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "themeId": "nexgen-basic",
+      "themeVersion": "0.1.0"
+    },
+    "eventId": "event_0123456789abcdefghi",
+    "type": "intent.submit",
+    "binding": {
+      "kind": "start",
+      "viewId": "view_0123456789abcdefghij"
+    },
+    "payload": {
+      "kind": "structured",
+      "proposal": {
+        "domainId": "shop.example.com",
+        "resourceId": "products",
+        "intentId": "search",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": [
+            {
+              "field": "price",
+              "direction": "asc"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "expectedPresentation": {
+    "specVersion": "0.1.0",
+    "binding": {
+      "specVersion": "0.1.0",
+      "executionId": "execution-001",
+      "planId": "plan-001",
+      "intentRevision": "intent-001",
+      "intentDigest": "245341c06d2e877dd7a04e45e71934ed76d50059ab26b036651d5b3032f1ea59",
+      "context": {
+        "registryRevision": "registry-001",
+        "manifestRevision": "rev-intent-001",
+        "snapshotDigest": "8d6d152e8eeba4057c74b7e8df8d61f27f0cff8435a993d396d9a42795e6b90c",
+        "schemaId": "product",
+        "schemaVersion": "0.1.0",
+        "semanticsId": "product",
+        "semanticRevision": "sem-001",
+        "policyRevision": "policy-001"
+      },
+      "budgetId": "budget-001"
+    },
+    "ir": {
+      "id": "presentation-001",
+      "specVersion": "0.1.0",
+      "purpose": "list",
+      "dataRef": "data-001",
+      "fields": [
+        "name",
+        "price",
+        "stock"
+      ],
+      "hints": {
+        "layout": "stack",
+        "density": "comfortable"
+      }
+    },
+    "dataModel": {
+      "id": "data-001",
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "fields": {
+        "name": {
+          "label": "商品名",
+          "kind": "text",
+          "role": "primary-label"
+        },
+        "price": {
+          "label": "商品価格",
+          "kind": "money",
+          "currency": "JPY",
+          "scale": 0,
+          "basis": "one-time"
+        },
+        "stock": {
+          "label": "在庫数",
+          "kind": "quantity",
+          "unit": "item",
+          "scale": 0
+        }
+      },
+      "records": [
+        {
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "type": "product",
+          "manifestRevision": "rev-intent-001",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "visibility": "public",
+          "id": "record-001",
+          "revision": "d1",
+          "data": {
+            "name": "Laptop 14",
+            "price": 89800,
+            "stock": 10
+          }
+        },
+        {
+          "specVersion": "0.1.0",
+          "domainId": "shop.example.com",
+          "resourceId": "products",
+          "type": "product",
+          "manifestRevision": "rev-intent-001",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "visibility": "public",
+          "id": "record-002",
+          "revision": "d2",
+          "data": {
+            "name": "Laptop 15",
+            "price": 98000,
+            "stock": 5
+          }
+        }
+      ],
+      "scope": {
+        "kind": "page",
+        "limit": 20,
+        "offset": 0,
+        "hasMore": false,
+        "collectionRevision": "collection-001",
+        "continuationAllowed": false,
+        "stopReason": "end-of-collection"
+      },
+      "constraints": [
+        {
+          "field": "price",
+          "operator": "lte",
+          "value": 100000,
+          "semantic": {
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        }
+      ],
+      "requirements": {
+        "sort": []
+      },
+      "preferences": {
+        "sort": [
+          {
+            "field": "price",
+            "direction": "asc"
+          }
+        ]
+      },
+      "unappliedPreferences": [],
+      "effectiveSort": [
+        {
+          "field": "price",
+          "direction": "asc"
+        }
+      ]
+    }
+  },
+  "expectedResponse": {
+    "specVersion": "0.1.0",
+    "eventVersion": "0.1.0",
+    "eventId": "event_0123456789abcdefghi",
+    "requestId": "request-001",
+    "state": {
+      "stateRef": "state_0123456789abcdefghi",
+      "revision": "s3",
+      "expiresAt": 1900
+    },
+    "clientProfile": {
+      "profileId": "nexgen-web-read-0.1.0",
+      "protocol": "a2ui",
+      "protocolVersion": "1.0",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "themeId": "nexgen-basic",
+      "themeVersion": "0.1.0"
+    },
+    "outcome": "presentation",
+    "presentationId": "presentation-002",
+    "intentRevision": "intent-001",
+    "intent": {
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "intentId": "search",
+      "goal": "search",
+      "recordIds": [],
+      "constraints": [
+        {
+          "field": "price",
+          "operator": "lte",
+          "value": 100000,
+          "semantic": {
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        }
+      ],
+      "requirements": {
+        "sort": []
+      },
+      "preferences": {
+        "sort": [
+          {
+            "field": "price",
+            "direction": "asc"
+          }
+        ]
+      }
+    },
+    "controls": {
+      "recordIds": [
+        "record-001",
+        "record-002"
+      ],
+      "navigation": [
+        {
+          "goal": "detail",
+          "intentId": "detail",
+          "label": "詳細"
+        },
+        {
+          "goal": "compare",
+          "intentId": "compare",
+          "label": "比較"
+        }
+      ],
+      "continuationAllowed": false
+    },
+    "surface": {
+      "version": "1.0",
+      "createSurface": {
+        "surfaceId": "surface-002",
+        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "text-001",
+              "text-002",
+              "text-003",
+              "text-004",
+              "text-005",
+              "text-006",
+              "text-007",
+              "text-008",
+              "text-009",
+              "text-010",
+              "text-011",
+              "text-012",
+              "text-013",
+              "text-014"
+            ]
+          },
+          {
+            "id": "text-001",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s001"
+            }
+          },
+          {
+            "id": "text-002",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s002"
+            }
+          },
+          {
+            "id": "text-003",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s003"
+            }
+          },
+          {
+            "id": "text-004",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s004"
+            }
+          },
+          {
+            "id": "text-005",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s005"
+            }
+          },
+          {
+            "id": "text-006",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s006"
+            }
+          },
+          {
+            "id": "text-007",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s007"
+            }
+          },
+          {
+            "id": "text-008",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s008"
+            }
+          },
+          {
+            "id": "text-009",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s009"
+            }
+          },
+          {
+            "id": "text-010",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s010"
+            }
+          },
+          {
+            "id": "text-011",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s011"
+            }
+          },
+          {
+            "id": "text-012",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s012"
+            }
+          },
+          {
+            "id": "text-013",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s013"
+            }
+          },
+          {
+            "id": "text-014",
+            "component": "Text",
+            "text": {
+              "@path": "/slots/s014"
+            }
+          }
+        ],
+        "dataModel": {
+          "slots": {
+            "s001": "constraints: [{\"field\": \"price\", \"operator\": \"lte\", \"semantic\": {\"basis\": \"one-time\", \"currency\": \"JPY\", \"kind\": \"money\", \"scale\": 0}, \"value\": 100000}]",
+            "s002": "requirements: {\"sort\": []}",
+            "s003": "preferences: {\"sort\": [{\"direction\": \"asc\", \"field\": \"price\"}]}",
+            "s004": "unappliedPreferences: []",
+            "s005": "effectiveSort: [{\"direction\": \"asc\", \"field\": \"price\"}]",
+            "s006": "scope: {\"collectionRevision\": \"collection-001\", \"continuationAllowed\": false, \"hasMore\": false, \"kind\": \"page\", \"limit\": 20, \"offset\": 0, \"stopReason\": \"end-of-collection\"}",
+            "s007": "record-001",
+            "s008": "商品名: Laptop 14",
+            "s009": "商品価格: 89800 JPY one-time",
+            "s010": "在庫数: 10 item",
+            "s011": "record-002",
+            "s012": "商品名: Laptop 15",
+            "s013": "商品価格: 98000 JPY one-time",
+            "s014": "在庫数: 5 item"
+          }
+        }
+      }
+    },
+    "interaction": {
+      "domainId": "shop.example.com",
+      "resourceId": "products",
+      "fields": {
+        "name": {
+          "dataSchema": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "semantic": {
+            "label": "商品名",
+            "kind": "text",
+            "role": "primary-label"
+          }
+        },
+        "price": {
+          "dataSchema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic": {
+            "label": "商品価格",
+            "kind": "money",
+            "currency": "JPY",
+            "scale": 0,
+            "basis": "one-time"
+          }
+        },
+        "stock": {
+          "dataSchema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic": {
+            "label": "在庫数",
+            "kind": "quantity",
+            "unit": "item",
+            "scale": 0
+          }
+        }
+      },
+      "intents": [
+        {
+          "intentId": "browse",
+          "goal": "browse",
+          "label": "一覧",
+          "filterable": {},
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "search",
+          "goal": "search",
+          "label": "検索",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "detail",
+          "goal": "detail",
+          "label": "詳細",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        },
+        {
+          "intentId": "compare",
+          "goal": "compare",
+          "label": "比較",
+          "filterable": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "sortable": [
+            "price",
+            "stock"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -3,7 +3,8 @@ import copy, json, runpy
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
-from typed_json import equal, contains, count, index, matches
+from typed_json import equal, contains, count, index, matches, normalize
+from resource_data import validate_data
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 
@@ -61,8 +62,7 @@ def check(f,sort,x,profile):
     need(equal(m["effectiveSort"],sort),"effective sort changed")
     data_schema=f["manifest"]["schemas"][i["context"]["schemaId"]]["definition"]
     for row in m["records"]:
-        Draft202012Validator(data_schema).validate(row["data"])
-        for key in primary:need(type(row["data"][key]) is str and bool(row["data"][key].strip()),"empty primary label")
+        validate_data(row["data"],data_schema,fields)
     purpose=g["purpose"]
     need(purpose=={"browse":"list","search":"list","detail":"detail","compare":"compare"}[i["goal"]],"wrong purpose")
     n=len(m["records"]);k=m["scope"]["kind"]
@@ -72,6 +72,7 @@ def check(f,sort,x,profile):
     need(len(json.dumps(g,ensure_ascii=False).encode())<=16384 and len(json.dumps({"binding":x["binding"],"dataModel":m},ensure_ascii=False).encode())<=2097152,"size")
     return h
 def render_value(value,s):
+    value=normalize(value)
     # Test the exact formatting rule independently of UI protocol.
     if s["kind"] in ("quantity","money"):
         scale=s["scale"]; sign="-" if value<0 else ""; digits=str(abs(value)).zfill(scale+1)

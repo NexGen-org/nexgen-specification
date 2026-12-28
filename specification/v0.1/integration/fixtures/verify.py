@@ -1,5 +1,5 @@
 """Offline end-to-end contract composition, not an HTTP server or A2UI renderer."""
-import contextlib, io, runpy, copy, json
+import contextlib, io, runpy, copy, json, re, hashlib
 from pathlib import Path
 from urllib.parse import urlencode, quote, parse_qs, urlsplit
 from jsonschema import Draft202012Validator
@@ -29,15 +29,20 @@ def project(f):
 def validate_interaction(f,x):
     E['validate']('interaction',x)
     if not equal(project(f),x):raise ValueError('interaction projection mismatch')
-def registry(f):
-    i=f['intent'];r=read('domain/fixtures/valid/registry.json');d=r['domains'][0]
-    d.update(domainId=i['domainId'],origin='https://'+i['domainId'],allowedOrigins=['https://'+i['domainId']])
-    for op in d['allowedOperations']:
-        op['resourceId']=i['resourceId'];op['path']='/nexgen/'+i['resourceId']+('/{id}' if op['operation']=='resource.get' else '')
+def registry(f,configured=None):
+    i=f['intent'];r=configured if configured is not None else read('integration/fixtures/registry.json')
     Draft202012Validator(read('domain/schemas/registry.schema.json')).validate(r)
-    assert r['revision']==i['context']['registryRevision'] and d['enabled']
+    assert r['revision']==i['context']['registryRevision']
+    assert len({d['domainId'] for d in r['domains']})==len(r['domains'])
+    d=next((d for d in r['domains'] if d['domainId']==i['domainId'] and d['enabled']),None)
+    if d is None:raise ValueError('DOMAIN_NOT_ALLOWED')
+    assert f['manifest']['domainId']==d['domainId']
+    assert d['origin']=='https://'+d['domainId'] and d['origin'] in d['allowedOrigins']
     assert len({(x['resourceId'],x['operation']) for x in d['allowedOperations']})==len(d['allowedOperations'])
     assert set(f['effective']['operations'])<={x['operation'] for x in d['allowedOperations'] if x['resourceId']==i['resourceId']}
+    for x in d['allowedOperations']:
+        assert all(seg not in ('.','..') for seg in x['path'].split('/'))
+        assert x['path'].endswith('/{id}')==(x['operation']=='resource.get')
     return d
 def rest(d,op):
     q=op['request']
@@ -46,8 +51,8 @@ def rest(d,op):
     assert grant['method']=='GET' and d['origin'] in d['allowedOrigins']
     path=grant['path']
     if op['type']=='resource.get':
+        assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,127}',q['id'])
         path=path.replace('{id}',quote(q['id'],safe=''))
-        assert '/' not in q['id'] and q['id'] not in ('.','..')
         return d['origin']+path
     # Canonical parameter values preserve JSON type and ordered arrays.
     payload={k:q[k] for k in ('filters','sort','pagination')}
@@ -71,8 +76,8 @@ def surface(p):
     keys=['s'+str(i+1).zfill(3) for i in range(len(slots))]
     ids=['text-'+str(i+1).zfill(3) for i in range(len(slots))]
     return {'version':'1.0','createSurface':{'surfaceId':'surface-002','catalogId':profile['catalogId'],'components':[{'id':'root','component':'Column','children':ids}]+[{'id':id,'component':'Text','text':{'@path':'/slots/'+k}} for id,k in zip(ids,keys)],'dataModel':{'slots':dict(zip(keys,slots))}}}
-def verify(f, event=None,previous=None):
-    i=f['intent'];d=registry(f);R['validate_definition'](f['manifest'])
+def verify(f, event=None,previous=None, configured=None):
+    i=f['intent'];d=registry(f,configured);R['validate_definition'](f['manifest'])
     assert I['run'](dict(manifest=f['manifest'],effective=f['effective'],context=f['context'],proposal=proposal(i),resolved=i))[0]=='accept'
     assert P['prior']['run'](f)[0]=='accept',P['prior']['run'](f)
     ds,sort=P['prior']['validate_plan'](f)
@@ -84,11 +89,14 @@ def verify(f, event=None,previous=None):
     response['surface']=surface(p)
     if event:
         E['validate']('event',event);response['eventId']=event['eventId']
+        if event['type']=='intent.submit':assert equal(event['payload']['proposal'],proposal(i))
+        if event['type']=='intent.default':assert event['payload']['domainId']==i['domainId'] and i['source']=='default'
+        if event['type']=='resource.navigate':assert event['payload']['recordIds']==i['recordIds'] and event['payload']['intentId']==i['intentId']
         if previous is not None:
-            s=E['state']();s.update(visible=set(previous['controls']['recordIds']),continuation=previous['controls']['continuationAllowed'],intentRev=previous['intentRevision'],presentation=previous['presentationId'],rev=previous['state']['revision'])
-            event['binding'].update(presentationId=s['presentation'],baseRevision=s['rev'])
-            fence=E['reserve'](s,event,1000);E['finalize'](s,event,fence,1001)
-            assert s['phase']=='ready'
+            s=E['state']();s.update(visible=set(previous['controls']['recordIds']),continuation=previous['controls']['continuationAllowed'],intentRev=previous['intentRevision'],presentation=previous['presentationId'],rev=previous['state']['revision'],used={previous['eventId']},fence=int(previous['state']['revision'].split('-')[-1]) if previous['state']['revision'].startswith('final-') else 0)
+            assert event['binding']['stateRef']==previous['state']['stateRef']
+            fence=E['reserve'](s,event,1000);E['finalize'](s,event,fence,1001,target_context=True,accepted_intent_revision=i['revision'])
+            assert s['phase']=='ready' and s['intentRev']==i['revision'] and s['rev']!=previous['state']['revision'] and s['presentation']!=previous['presentationId']
             response['state']['revision']=s['rev'];response['presentationId']=s['presentation']
             if event['type']=='page.next':assert i['revision']==previous['intentRevision']
             else:assert i['revision']!=previous['intentRevision']
@@ -96,6 +104,10 @@ def verify(f, event=None,previous=None):
     validate_interaction(f,response['interaction']);assert equal(response['intent'],proposal(i))
     assert response['controls']['recordIds']==[r['id'] for r in f['validatedResult']['records']]
     return response
+def bind(e,previous):
+    e['binding']={'kind':'active','stateRef':previous['state']['stateRef'],'baseRevision':previous['state']['revision'],'presentationId':previous['presentationId']}
+    e['eventId']='event_'+hashlib.sha256((previous['eventId']+e['type']+json.dumps(e['payload'],sort_keys=True)).encode()).hexdigest()[:24]
+    return e
 def evt(name):return copy.deepcopy(cases['bases'][name])
 def revision(f,rev):
     f['intent']['revision']=rev
@@ -110,26 +122,26 @@ def browse(f):
 for name in ('commerce','real-estate'):
     f,sort=P['source'](name);b=browse(f);e=evt('default');e['payload']['domainId']=b['intent']['domainId']
     initial=verify(b,e);print(name,'default browse accept')
-    revision(f,'intent-002');se=search_event(f);se['binding']={'kind':'active','stateRef':initial['state']['stateRef'],'baseRevision':initial['state']['revision'],'presentationId':initial['presentationId']};response=verify(f,se,initial);assert f['intent']['source']=='explicit';print(name,'explicit search after browse accept')
+    revision(f,'intent-002');se=search_event(f);bind(se,initial);response=verify(f,se,initial);assert f['intent']['source']=='explicit';print(name,'explicit search after browse accept')
     up=copy.deepcopy(f);revision(up,'intent-003')
     patch={'baseRevision':f['intent']['revision'],'change':{'op':'replace','before':copy.deepcopy(f['intent']['constraints'][0]),'after':copy.deepcopy(f['intent']['constraints'][0])}}
     patch['change']['after']['value']=99000;up['intent']['constraints'][0]['value']=99000
     for k in ('candidate','validatedPlan'):up[k]['operations'][0]['request']['filters'][0]['value']=99000
     I['update_case'](f['intent'],patch,up['intent']);e=evt('update');e['payload']=patch
-    response=verify(up,e,response);print(name,'condition update accept')
+    bind(e,response);response=verify(up,e,response);print(name,'condition update accept')
 for name in ('compare','detail','zero-results','verified-continuation'):
     f,_=P['source'](name)
     if name in ('compare','detail'):
         prior,_=P['source']('commerce');prior['intent']['requirements']=copy.deepcopy(f['intent']['requirements']);prior['intent']['preferences']=copy.deepcopy(f['intent']['preferences']);previous=verify(prior,search_event(prior));revision(f,'intent-002');assert equal(prior['intent']['constraints'],f['intent']['constraints']) and equal(prior['intent']['requirements'],f['intent']['requirements']) and equal(prior['intent']['preferences'],f['intent']['preferences'])
         e=evt('navigate');e['payload']={'target':f['intent']['goal'],'intentId':f['intent']['intentId'],'recordIds':f['intent']['recordIds']}
-        verify(f,e,previous)
+        bind(e,previous);verify(f,e,previous)
     elif name=='verified-continuation':
         prior=copy.deepcopy(f);cont=prior.pop('continuation')
         for k in ('candidate','validatedPlan'):prior[k]['operations'][0]['request']=copy.deepcopy(cont['previousRequest'])
         base=read('plan/fixtures/commerce.json')
         prior['executionResponses']=base['executionResponses'];raw=prior['executionResponses']['results'][0]['response'];raw['page']=cont['previousPage'];raw['collectionRevision']=cont['collectionRevision']
         prior['validatedResult']=base['validatedResult'];prior['validatedResult']['scope']={'kind':'page',**cont['previousPage'],'collectionRevision':cont['collectionRevision'],'continuationAllowed':True}
-        previous=verify(prior,search_event(prior));verify(f,evt('next'),previous)
+        previous=verify(prior,search_event(prior));e=evt('next');bind(e,previous);verify(f,e,previous)
     else:verify(f,search_event(f))
     print(name,'integrated accept')
 mapping=read('event/error-mapping.json')

@@ -39,3 +39,6 @@
 
 ## M0横断レビュー disposition
 [M0-R01〜R08](reviews/v0.1-m0-contract-review-2026-12-28.md)を採用。M0は改訂契約ベースライン、M1は実SDK lock/renderer/状態/REST、M2は独立Domain接続前のDNS/egress・事前登録AI評価、M3は比較条件/キャッシュ鮮度・安全性/性能評価を必須ゲートとする。数値目標は測定前に合意し、実測結果は未確認。
+
+### M0完了判定
+[M0独立レビュー最終処置](reviews/v0.1-m0-completion-2026-12-28.md)によりM0設計完了。M1は新規Local単一プロセス・同一originの状態管理、1モックDomain、決定的Default/Structured Intent→Plan→REST→Result→Presentation/Eventから開始。M0R-006/007/008はM1受入条件（未検証）。本番運用、実AI、性能は未検証。

@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
-from typed_json import equal, contains, count, index, matches
+from typed_json import equal, contains, count, index, matches, normalize
+from resource_data import validate_data
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry, Resource
 
@@ -29,13 +30,13 @@ def semantic_binding(s):
 def canonical_filters(filters):
     normalized=[]
     for f in filters:
-        v=dict(f)
+        v=normalize(f)
         if v["operator"]=="in":v["value"]=sorted(v["value"],key=lambda x:json.dumps(x,sort_keys=True))
         normalized.append(json.dumps(v,sort_keys=True,ensure_ascii=False,separators=(",",":")))
     return sorted(normalized)
 def field_allowed(f,i,d,schema,semantic):
     k=f["field"];op=f["operator"]
-    need(f["semantic"]==semantic_binding(semantic["fields"][k]),"semantic binding mismatch")
+    need(equal(f["semantic"],semantic_binding(semantic["fields"][k])),"semantic binding mismatch")
     need(op in d["allowedFilters"].get(k,[]) and op in semantic["query"]["filterable"].get(k,[]),"undeclared predicate")
     prop=schema["properties"][k]
     for v in f["value"] if op=="in" else [f["value"]]:
@@ -147,10 +148,8 @@ def validate_results(f,data_schema,sort):
             need(response["id"]==q["id"],"wrong get ID")
             records.append(response)
     for row in records:
-        Draft202012Validator(data_schema).validate(row["data"])
         sem=m["semantics"][r["semanticsId"]]["definition"]["fields"]
-        for key,meta in sem.items():
-            if meta.get("role")=="primary-label":need(type(row["data"][key]) is str and bool(row["data"][key].strip()),"empty primary label")
+        validate_data(row["data"],data_schema,sem)
         for c in i["constraints"]:need(matches(row["data"][c["field"]],c["operator"],c["value"]),"Intent predicate violated")
     if i["goal"] in ("detail","compare"):
         need(len({r["id"] for r in records})==len(records),"duplicate selection")
@@ -184,7 +183,7 @@ def cache_check(x):
     cur=x["current"];entry=x["entry"]
     need(x["stage"]=="M3" and cur["visibility"]=="public" and cur["reuseAllowed"] and cur["contextFresh"],"reuse disabled")
     need(cur["classification"]=="public-reusable" and not cur["continuation"],"ineligible scope")
-    need(entry["dependencies"]==cur["dependencies"],"dependency mismatch")
+    need(equal(entry["dependencies"],cur["dependencies"]),"dependency mismatch")
     age=cur["nowSeconds"]-entry["createdSeconds"]
     need(0<=age<min(cur["maxAgeSeconds"],cur["engineMaxAgeSeconds"]),"expired")
     key=cur["intentKey"]

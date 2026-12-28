@@ -32,3 +32,6 @@ Manifest existing limits also apply to inline definitions and external reference
 
 
 M0-R02: compare typed JSON recursively at every snapshot, predicate, result and display boundary, with boolean distinct from integer. Validate actual data against selected data Schema even if copied from a purported validated result. M0-R04: [outward Error mapping](../event/error-mapping.json) is adopted.
+
+
+M0R-002: anchored JSON Schema patterns must match absolute string end (not JS/Python dollar before terminal newline). Independently validate Record ID with ASCII full-length match before interpolation into Registry path; reject control/non-ASCII characters and dot segments, no coercion or trimming. M1 TypeScript implementation MUST use same vectors as Python oracle and test no HTTP request for invalid IDs. See [M0 completion](../../../docs/reviews/v0.1-m0-completion-2026-12-28.md).

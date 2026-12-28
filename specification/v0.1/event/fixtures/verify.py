@@ -74,14 +74,19 @@ def reserve(s,x,now):
     need(typ in ("intent.submit","intent.resolve") or s["context"],"context changed")
     s["used"].add(x["eventId"]);s["events"]+=1;s["fence"]+=1;s["busy"]=True;s["phase"]="processing";s["presentation"]=None;s["clarification"]=None
     s["rev"]="reserved-"+str(s["fence"]);s["leaseUntil"]=now+15;return s["fence"]
-def finalize(s,x,fence,now,success=True,clarify=False):
-    need(s["busy"] and fence==s["fence"] and now<min(s["idle"],s["absolute"],s["leaseUntil"]) and s["context"],"stale fence/expiry")
+def finalize(s,x,fence,now,success=True,clarify=False,target_context=None,accepted_intent_revision=None):
+    need(s["busy"] and fence==s["fence"] and now<min(s["idle"],s["absolute"],s["leaseUntil"]),"stale fence/expiry")
+    independent=x["type"] in ("intent.submit","intent.resolve")
+    if success:need(target_context is True if independent else s["context"],"target context not validated" if independent else "context changed")
+    revision=accepted_intent_revision or "new-intent-"+str(fence)
+    if success and not clarify and x["type"]!="page.next":need(revision!=s["intentRev"],"unchanged intent revision")
+    if success and independent:s["context"]=True
     s["busy"]=False;s["rev"]="final-"+str(fence)
     if not success:s["phase"]="needs-resync";return
     s["idle"]=min(now+900,s["absolute"])
     if clarify:s["phase"]="pending";s["clarification"]="new-clarification";return
-    s["phase"]="ready";s["presentation"]="new-presentation"
-    if x["type"]!="page.next":s["intentRev"]="new-intent-"+str(fence)
+    s["phase"]="ready";s["presentation"]="new-presentation-"+str(fence)
+    if x["type"]!="page.next":s["intentRev"]=revision
     if x["type"]=="state.resync":s["seen"]=0
 for name,base,phase,expected,mods in f["stateCases"]:
     s=state(phase);x=copy.deepcopy(f["bases"][base]);now=mods.get("now",1000)

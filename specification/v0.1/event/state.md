@@ -17,3 +17,6 @@ Source/revision amendment (M0-R03): material intent.update assigns explicit even
 
 
 M1 acceptance: data continuation eligibility is distinct from next-event feasibility. State reservation cap/expiry/unknown transport outcome may invalidate all controls even with more data; trusted shell shows explicit restart/resync, no auto replay or stale continuation. Independent explicit submit/resolve reservation checks current owner/binding/expiry and separately resolves new target Context/policy, without requiring old Context equality. Old-context-dependent update/navigate/page/confirm/resync still require equality.
+
+
+Independent review M0R-004: old-context-independent active/pending submit/resolve consumes a reservation subject to owner/binding/expiry/fence; success requires explicit independently validated new target Context signal before finalization. Unregistered or disabled target fails before Resource I/O, consumes the reservation and cannot publish presentation. Old-context-dependent operations fail on mismatch; never amend stale client binding in the Engine. M1 must implement single-process same-origin Local state store and test actual atomicity before any distributed claim.

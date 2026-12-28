@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent.parent/"integration"/"fixtures"))
-from typed_json import equal, contains, count, index, matches
+from typed_json import equal, contains, count, index, matches, normalize
+from resource_data import validate_data
 from jsonschema import Draft202012Validator, ValidationError
 
 root = Path(__file__).resolve().parent
@@ -90,14 +91,7 @@ def validate_result(f,r,d,s):
     ids=[v["id"] for v in rows]
     need(len(set(ids))==len(ids),"duplicate record")
     for row in [rr]+rows:
-        Draft202012Validator(d).validate(row["data"])
-        for key,value in row["data"].items():
-            if isinstance(value,str): need(len(value.encode("utf-8"))<=8192,"string byte size")
-            if isinstance(value,(int,float)) and not isinstance(value,bool):
-                need(abs(value)<=9007199254740991,"unsafe integer")
-        for key,value in s["fields"].items():
-            if value.get("role")=="primary-label":
-                need(isinstance(row["data"][key],str) and bool(row["data"][key].strip()),"empty primary label")
+        validate_data(row["data"],d,s["fields"])
     for row in rows:
         for fil in q["filters"]:
             need(matches(row["data"][fil["field"]],fil["operator"],fil["value"]),"filter violation")

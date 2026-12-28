@@ -9,6 +9,6 @@
 - [Execution Plan / Validation](plan/README.md): 初期読み取り契約採用済み（Plan・Validator・Result・予算・M3再利用境界、offline fixture確認済み）。実行時・実AI・相互運用・Cacheは未検証。
 - [Presentation IR / Presentation Generator](presentation/README.md): 初期読み取り契約採用済み（IR/Data Model、意味検証、固定A2UI 1.0 Profile、fallback、offline fixture）。実SDK・Renderer・相互運用は未検証。
 - [Event / Error Profile・State Synchronization](event/README.md): 初期読み取り契約採用済み（Semantic Event、HTTP、状態予約/Revision/有効期限、RFC 9457、固定Profile、offline fixture）。実HTTP・状態ストア・認可/競合・Renderer未検証。
-- [M0横断レビュー対応](../../docs/reviews/v0.1-m0-contract-review-2026-12-28.md): P0修正済み、[統合Fixture](integration/README.md)・REST mapping・Interaction Model・Error mapping採用。M1準備・P1受入条件を遵守。別途追加された[独立レビュー](../../docs/reviews/v0.1-m0-independent-review-2026-12-28.md)の最終判定は未完了。設計ベースラインは実装試験完了を意味しない。
+- [M0横断レビュー対応](../../docs/reviews/v0.1-m0-contract-review-2026-12-28.md): P0修正済み、[統合Fixture](integration/README.md)・REST mapping・Interaction Model・Error mapping採用。[独立レビューの採否・M0完了判定](../../docs/reviews/v0.1-m0-completion-2026-12-28.md): P0解決済み、M0詳細契約完了。次はM1 Local縦切り実装。P1は受入ゲートとして未検証。設計ベースラインは実装試験完了を意味しない。
 
 [横断レビュー](../../docs/reviews/v0.1-architecture-review.md)と[最小PoC計画](https://github.com/NexGen-org/nexgen/blob/main/docs/poc/plan.md)に従う。公開モックデータ、既知ドメイン、REST、固定のA2UI互換プロファイルのみ。
