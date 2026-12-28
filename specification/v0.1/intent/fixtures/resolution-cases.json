@@ -1,0 +1,982 @@
+{
+  "natural": [
+    {
+      "name": "annotated-two-hard-constraints",
+      "text": "10万円以下で在庫数1以上の商品を探して",
+      "expectedProposal": {
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        }
+      },
+      "candidate": {
+        "proposal": {
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            },
+            {
+              "field": "stock",
+              "operator": "gte",
+              "value": 1,
+              "semantic": {
+                "kind": "quantity",
+                "unit": "item",
+                "scale": 0
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": []
+          }
+        },
+        "evidence": [
+          {
+            "target": "constraint",
+            "index": 0,
+            "start": 0,
+            "end": 6
+          },
+          {
+            "target": "constraint",
+            "index": 1,
+            "start": 7,
+            "end": 13
+          },
+          {
+            "target": "goal",
+            "index": 0,
+            "start": 14,
+            "end": 20
+          }
+        ]
+      },
+      "expected": "accept"
+    },
+    {
+      "name": "ai-omitted-stock",
+      "text": "10万円以下で在庫数1以上の商品を探して",
+      "expectedProposal": {
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        }
+      },
+      "candidate": {
+        "proposal": {
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": []
+          }
+        },
+        "evidence": [
+          {
+            "target": "constraint",
+            "index": 0,
+            "start": 0,
+            "end": 6
+          },
+          {
+            "target": "goal",
+            "index": 0,
+            "start": 14,
+            "end": 20
+          }
+        ]
+      },
+      "expected": "reject"
+    },
+    {
+      "name": "evidence-out-of-range",
+      "text": "10万円以下で在庫数1以上の商品を探して",
+      "expectedProposal": {
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        }
+      },
+      "candidate": {
+        "proposal": {
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            },
+            {
+              "field": "stock",
+              "operator": "gte",
+              "value": 1,
+              "semantic": {
+                "kind": "quantity",
+                "unit": "item",
+                "scale": 0
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": []
+          }
+        },
+        "evidence": [
+          {
+            "target": "constraint",
+            "index": 0,
+            "start": 0,
+            "end": 2000
+          },
+          {
+            "target": "constraint",
+            "index": 1,
+            "start": 7,
+            "end": 13
+          },
+          {
+            "target": "goal",
+            "index": 0,
+            "start": 14,
+            "end": 20
+          }
+        ]
+      },
+      "expected": "reject"
+    }
+  ],
+  "updates": [
+    {
+      "name": "explicit-price-change-retains-stock",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace",
+          "before": {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          "after": {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-002",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "accept"
+    },
+    {
+      "name": "update-drops-stock",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace",
+          "before": {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          "after": {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-002",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "reject"
+    },
+    {
+      "name": "stale-update",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "stale",
+        "change": {
+          "op": "replace",
+          "before": {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          "after": {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-002",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 80000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "reject"
+    },
+    {
+      "name": "explicit-sort-retains-both-filters",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace-required-sort",
+          "before": [],
+          "after": [
+            {
+              "field": "price",
+              "direction": "asc"
+            }
+          ]
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-003",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": [
+            {
+              "field": "price",
+              "direction": "asc"
+            }
+          ]
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "accept"
+    },
+    {
+      "name": "sort-update-drops-hard-filter",
+      "previous": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-001",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          },
+          {
+            "field": "stock",
+            "operator": "gte",
+            "value": 1,
+            "semantic": {
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          }
+        ],
+        "requirements": {
+          "sort": []
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "patch": {
+        "baseRevision": "intent-001",
+        "change": {
+          "op": "replace-required-sort",
+          "before": [],
+          "after": [
+            {
+              "field": "price",
+              "direction": "asc"
+            }
+          ]
+        }
+      },
+      "next": {
+        "specVersion": "0.1.0",
+        "source": "explicit",
+        "revision": "intent-003",
+        "context": {
+          "registryRevision": "registry-001",
+          "manifestRevision": "rev-intent-001",
+          "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "schemaId": "product",
+          "schemaVersion": "0.1.0",
+          "semanticsId": "product",
+          "semanticRevision": "sem-001",
+          "policyRevision": "policy-001"
+        },
+        "domainId": "shop.example.com",
+        "intentId": "search",
+        "resourceId": "products",
+        "goal": "search",
+        "recordIds": [],
+        "constraints": [
+          {
+            "field": "price",
+            "operator": "lte",
+            "value": 100000,
+            "semantic": {
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            }
+          }
+        ],
+        "requirements": {
+          "sort": [
+            {
+              "field": "price",
+              "direction": "asc"
+            }
+          ]
+        },
+        "preferences": {
+          "sort": []
+        },
+        "unappliedPreferences": []
+      },
+      "expected": "reject"
+    }
+  ],
+  "outcomes": [
+    {
+      "name": "clarification-no-executable-intent",
+      "result": {
+        "status": "clarification_required",
+        "reason": "ambiguous-unit",
+        "clarificationId": "clarify-001"
+      }
+    },
+    {
+      "name": "unsupported-no-executable-intent",
+      "result": {
+        "status": "unsupported",
+        "reason": "unsupported-constraint"
+      }
+    },
+    {
+      "name": "rejected-no-executable-intent",
+      "result": {
+        "status": "rejected",
+        "reason": "stale-context"
+      }
+    },
+    {
+      "name": "resolved-outcome",
+      "result": {
+        "status": "resolved",
+        "intent": {
+          "specVersion": "0.1.0",
+          "source": "explicit",
+          "revision": "intent-001",
+          "context": {
+            "registryRevision": "registry-001",
+            "manifestRevision": "rev-intent-001",
+            "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "schemaId": "product",
+            "schemaVersion": "0.1.0",
+            "semanticsId": "product",
+            "semanticRevision": "sem-001",
+            "policyRevision": "policy-001"
+          },
+          "domainId": "shop.example.com",
+          "intentId": "search",
+          "resourceId": "products",
+          "goal": "search",
+          "recordIds": [],
+          "constraints": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ],
+          "requirements": {
+            "sort": []
+          },
+          "preferences": {
+            "sort": [
+              {
+                "field": "price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "unappliedPreferences": []
+        }
+      }
+    }
+  ]
+}
