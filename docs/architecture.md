@@ -95,6 +95,8 @@ Default / Explicit / Implicitを扱い、明示的な要求を暗黙推論より
 ```
 
 ## Intelligence / Execution
+
+M0の正式な[Execution Plan / Validation初期契約](../specification/v0.1/plan/README.md)を参照する。計画とPresentationの分離、Intent/Contextとの厳密一致、予算と結果検証を詳細化した。以下は非規範的概念例。
 Hybrid Plannerは原則、実データではなくメタデータとIntentからExecution Planを生成する。Validatorはスキーマ、許可された操作、対象、制約、認可を検証する。Executorが検索・集計・取得を実行し、意味分析・要約に限り認可済みの必要最小限のデータをAIに渡す。任意SQL・任意API・任意コード実行は許容しない。
 
 ```json
