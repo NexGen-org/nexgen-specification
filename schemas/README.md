@@ -1,3 +1,3 @@
 # Schemas
 
-正式なJSON Schemaは未定義。仕様例を適合性要件として扱わない。
+正式な部分契約は仕様バージョン配下に配置する。M0の[Manifest/Registry JSON Schema](../specification/v0.1/domain/README.md)を参照。構造Schemaのみで実行・意味適合性を保証しない。他の詳細Schemaは順次定義する。Architectureの概念例は適合性要件ではない。
