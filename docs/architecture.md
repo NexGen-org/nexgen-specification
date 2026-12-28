@@ -77,6 +77,8 @@ M0の正式な[Resource Contract / Semantics初期契約](../specification/v0.1/
 共通Resource Access Interfaceと検証済みAdapterを使用し、初期実装はRESTとする。ドメイン固有の意味定義と既存の意味体系への任意マッピングを許容する。詳細はADR-0019、0020を参照。
 
 ## Intent
+[Intent Contract / Intent Resolver初期契約](../specification/v0.1/intent/README.md)を参照する。以下は非規範的概念例であり、正式フィールドや実行時適合性を示さない。
+
 Default / Explicit / Implicitを扱い、明示的な要求を暗黙推論より優先する。自然言語は必須ではない。初回はDefault Intentの基本UIを提供し、AIが利用できない場合もフォールバック可能とする。Intent Resolverは目的・必須条件・選好・文脈を正規化し、ユーザーが訂正できるようにする。Intentは認可・同意ではない。
 
 ```json
