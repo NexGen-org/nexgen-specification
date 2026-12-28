@@ -1,0 +1,583 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NexGen Execution Plan M0 — select named contract",
+  "description": "Pinned trusted local schema references only; URNs MUST be registered from same version of resource and intent schema. No network or Domain-provided refs.",
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "type": {
+                    "const": "resource.query"
+                  },
+                  "request": {
+                    "$ref": "urn:nexgen:resource:0.1.0#/$defs/query"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "request"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "type": {
+                    "const": "resource.get"
+                  },
+                  "request": {
+                    "$ref": "urn:nexgen:resource:0.1.0#/$defs/get"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "request"
+                ]
+              }
+            ]
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "operations"
+      ]
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "resource.query"
+              },
+              "request": {
+                "$ref": "urn:nexgen:resource:0.1.0#/$defs/query"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "request"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "resource.get"
+              },
+              "request": {
+                "$ref": "urn:nexgen:resource:0.1.0#/$defs/get"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "request"
+            ]
+          }
+        ]
+      },
+      "maxItems": 5,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "budgetPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budgetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "policyRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "maxOperations": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "maxConcurrent": {
+          "const": 1
+        },
+        "requestDeadlineMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 15000
+        },
+        "manifestTimeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "resourceTimeoutMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "maxManifestCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxAiCalls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxAiInputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "maxAiOutputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2048
+        },
+        "maxResourceResponseBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 262144
+        },
+        "maxAggregateResourceBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "maxRetries": {
+          "const": 0
+        },
+        "maxReplans": {
+          "const": 0
+        }
+      },
+      "required": [
+        "budgetId",
+        "policyRevision",
+        "maxOperations",
+        "maxConcurrent",
+        "requestDeadlineMs",
+        "manifestTimeoutMs",
+        "resourceTimeoutMs",
+        "maxManifestCalls",
+        "maxAiCalls",
+        "maxAiInputTokens",
+        "maxAiOutputTokens",
+        "maxResourceResponseBytes",
+        "maxAggregateResourceBytes",
+        "maxRetries",
+        "maxReplans"
+      ]
+    },
+    "validatedPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "specVersion": {
+          "const": "0.1.0"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "planId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "intentRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "context": {
+          "$ref": "urn:nexgen:intent:0.1.0#/$defs/context"
+        },
+        "budgetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "operations": {
+          "$ref": "#/$defs/operations"
+        }
+      },
+      "required": [
+        "specVersion",
+        "executionId",
+        "planId",
+        "intentRevision",
+        "intentDigest",
+        "context",
+        "budgetId",
+        "operations"
+      ]
+    },
+    "executionResponses": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "planId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "type": {
+                    "const": "resource.query"
+                  },
+                  "response": {
+                    "$ref": "urn:nexgen:resource:0.1.0#/$defs/queryResult"
+                  }
+                },
+                "required": [
+                  "operationId",
+                  "type",
+                  "response"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  },
+                  "type": {
+                    "const": "resource.get"
+                  },
+                  "response": {
+                    "$ref": "urn:nexgen:resource:0.1.0#/$defs/result"
+                  }
+                },
+                "required": [
+                  "operationId",
+                  "type",
+                  "response"
+                ]
+              }
+            ]
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "executionId",
+        "planId",
+        "results"
+      ]
+    },
+    "validatedResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "specVersion": {
+          "const": "0.1.0"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "planId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "intentRevision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "intentDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "context": {
+          "$ref": "urn:nexgen:intent:0.1.0#/$defs/context"
+        },
+        "budgetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:nexgen:resource:0.1.0#/$defs/result"
+          },
+          "maxItems": 50,
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "scope": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "page"
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10000
+                },
+                "limit": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 50
+                },
+                "collectionRevision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128,
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+                },
+                "hasMore": {
+                  "type": "boolean"
+                },
+                "continuationAllowed": {
+                  "type": "boolean"
+                },
+                "stopReason": {
+                  "enum": [
+                    "intent-cap",
+                    "offset-cap",
+                    "end-of-collection"
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "offset",
+                "limit",
+                "collectionRevision",
+                "hasMore",
+                "continuationAllowed"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "selection"
+                },
+                "recordIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+                  },
+                  "maxItems": 5,
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "kind",
+                "recordIds"
+              ]
+            }
+          ]
+        },
+        "unappliedPreferences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "direction": {
+                "enum": [
+                  "asc",
+                  "desc"
+                ]
+              },
+              "reason": {
+                "enum": [
+                  "not-supported",
+                  "conflicts-with-required-sort",
+                  "sort-budget"
+                ]
+              }
+            },
+            "required": [
+              "field",
+              "direction",
+              "reason"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "specVersion",
+        "executionId",
+        "planId",
+        "intentRevision",
+        "intentDigest",
+        "context",
+        "budgetId",
+        "records",
+        "scope",
+        "unappliedPreferences"
+      ]
+    },
+    "resultScope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "page"
+            },
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            },
+            "collectionRevision": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "hasMore": {
+              "type": "boolean"
+            },
+            "continuationAllowed": {
+              "type": "boolean"
+            },
+            "stopReason": {
+              "enum": [
+                "intent-cap",
+                "offset-cap",
+                "end-of-collection"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "offset",
+            "limit",
+            "collectionRevision",
+            "hasMore",
+            "continuationAllowed"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "selection"
+            },
+            "recordIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+              },
+              "maxItems": 5,
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "kind",
+            "recordIds"
+          ]
+        }
+      ]
+    }
+  }
+}
