@@ -1,0 +1,1370 @@
+{
+  "cases": [
+    {
+      "name": "commerce",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "real-estate",
+      "base": "real-estate",
+      "stage": "result",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "compare",
+      "base": "compare",
+      "stage": "result",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "zero-results",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "accept",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [],
+                "page": {
+                  "limit": 20,
+                  "offset": 0,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "validatedResult",
+            "records"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "missing-hard-filter",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "weakened-price",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 120000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "strengthened-price",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 80000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "extra-filter",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  },
+                  {
+                    "field": "stock",
+                    "operator": "gte",
+                    "value": 1
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-sort",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "desc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-domain",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "other.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "model-supplied-budget",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "budgetId"
+          ],
+          "value": "fake"
+        }
+      ]
+    },
+    {
+      "name": "ui-component-in-plan",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              },
+              "component": "Card"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "action-operation",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "action.commit",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dynamic-dependency",
+      "base": "compare",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-002"
+              }
+            },
+            {
+              "id": "op-002",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-001"
+              },
+              "dependsOn": [
+                "op-001"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "duplicate-operation-id",
+      "base": "compare",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-002"
+              }
+            },
+            {
+              "id": "op-001",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-001"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "extra-selected-record",
+      "base": "compare",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-002"
+              }
+            },
+            {
+              "id": "op-002",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "unselected"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "omitted-selected-record",
+      "base": "compare",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.get",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "id": "record-002"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "denied-operation",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "effective",
+            "operations"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "denied-filter",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "effective",
+            "filterable",
+            "price"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "budget-too-small",
+      "base": "compare",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "budgetPolicy",
+            "maxOperations"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "hard-count-violated",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "intent",
+            "requirements",
+            "maxItems"
+          ],
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "untrusted-offset",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "candidate",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "price",
+                    "direction": "asc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 20,
+                  "collectionRevision": "fake"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stale-context",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "context",
+            "manifestRevision"
+          ],
+          "value": "new"
+        }
+      ]
+    },
+    {
+      "name": "validated-plan-changed",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "validatedPlan",
+            "operations"
+          ],
+          "value": [
+            {
+              "id": "op-001",
+              "type": "resource.query",
+              "request": {
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "filters": [
+                  {
+                    "field": "price",
+                    "operator": "lte",
+                    "value": 100000
+                  }
+                ],
+                "sort": [],
+                "pagination": {
+                  "limit": 20,
+                  "offset": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-intent-digest",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "validatedPlan",
+            "intentDigest"
+          ],
+          "value": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    {
+      "name": "wrong-budget-binding",
+      "base": "commerce",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "validatedPlan",
+            "budgetId"
+          ],
+          "value": "other"
+        }
+      ]
+    },
+    {
+      "name": "result-price-violation",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [
+                  {
+                    "id": "record-001",
+                    "revision": "d1",
+                    "data": {
+                      "name": "Laptop 14",
+                      "price": 120000,
+                      "stock": 10
+                    }
+                  },
+                  {
+                    "id": "record-002",
+                    "revision": "d2",
+                    "data": {
+                      "name": "Laptop 15",
+                      "price": 98000,
+                      "stock": 5
+                    }
+                  }
+                ],
+                "page": {
+                  "limit": 20,
+                  "offset": 0,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-get-violates-hard-filter",
+      "base": "compare",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.get",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "id": "record-002",
+                "revision": "d2",
+                "data": {
+                  "name": "Laptop 15",
+                  "price": 120000,
+                  "stock": 5
+                }
+              }
+            },
+            {
+              "operationId": "op-002",
+              "type": "resource.get",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "id": "record-001",
+                "revision": "d1",
+                "data": {
+                  "name": "Laptop 14",
+                  "price": 89800,
+                  "stock": 10
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-wrong-id",
+      "base": "compare",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.get",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "id": "wrong",
+                "revision": "d2",
+                "data": {
+                  "name": "Laptop 15",
+                  "price": 98000,
+                  "stock": 5
+                }
+              }
+            },
+            {
+              "operationId": "op-002",
+              "type": "resource.get",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "id": "record-001",
+                "revision": "d1",
+                "data": {
+                  "name": "Laptop 14",
+                  "price": 89800,
+                  "stock": 10
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-missing-operation",
+      "base": "compare",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.get",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "id": "record-002",
+                "revision": "d2",
+                "data": {
+                  "name": "Laptop 15",
+                  "price": 98000,
+                  "stock": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-wrong-revision",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "wrong",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [
+                  {
+                    "id": "record-001",
+                    "revision": "d1",
+                    "data": {
+                      "name": "Laptop 14",
+                      "price": 89800,
+                      "stock": 10
+                    }
+                  },
+                  {
+                    "id": "record-002",
+                    "revision": "d2",
+                    "data": {
+                      "name": "Laptop 15",
+                      "price": 98000,
+                      "stock": 5
+                    }
+                  }
+                ],
+                "page": {
+                  "limit": 20,
+                  "offset": 0,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-page-order",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [
+                  {
+                    "id": "record-002",
+                    "revision": "d2",
+                    "data": {
+                      "name": "Laptop 15",
+                      "price": 98000,
+                      "stock": 5
+                    }
+                  },
+                  {
+                    "id": "record-001",
+                    "revision": "d1",
+                    "data": {
+                      "name": "Laptop 14",
+                      "price": 89800,
+                      "stock": 10
+                    }
+                  }
+                ],
+                "page": {
+                  "limit": 20,
+                  "offset": 0,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-data-altered-after-validation",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "validatedResult",
+            "records"
+          ],
+          "value": [
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 1,
+                "stock": 10
+              }
+            },
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "result-wrong-comparison-order",
+      "base": "compare",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "validatedResult",
+            "records"
+          ],
+          "value": [
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            },
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "forged-continuation",
+      "base": "commerce",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "validatedResult",
+            "scope",
+            "stopReason"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "validatedResult",
+            "scope",
+            "continuationAllowed"
+          ],
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "verified-continuation",
+      "base": "continuation",
+      "stage": "result",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "continuation-over-hard-count",
+      "base": "continuation",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "intent",
+            "requirements",
+            "maxItems"
+          ],
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "stale-continuation",
+      "base": "continuation",
+      "stage": "plan",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "continuation",
+            "intentRevision"
+          ],
+          "value": "stale"
+        }
+      ]
+    },
+    {
+      "name": "continuation-duplicate-prior-record",
+      "base": "continuation",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [
+                  {
+                    "id": "record-002",
+                    "revision": "d3",
+                    "data": {
+                      "name": "Laptop 16",
+                      "price": 99000,
+                      "stock": 2
+                    }
+                  }
+                ],
+                "page": {
+                  "limit": 2,
+                  "offset": 2,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "continuation-cross-page-sort",
+      "base": "continuation",
+      "stage": "result",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "executionResponses",
+            "results"
+          ],
+          "value": [
+            {
+              "operationId": "op-001",
+              "type": "resource.query",
+              "response": {
+                "specVersion": "0.1.0",
+                "domainId": "shop.example.com",
+                "resourceId": "products",
+                "type": "product",
+                "manifestRevision": "rev-intent-001",
+                "schemaId": "product",
+                "schemaVersion": "0.1.0",
+                "semanticsId": "product",
+                "semanticRevision": "sem-001",
+                "visibility": "public",
+                "collectionRevision": "collection-001",
+                "items": [
+                  {
+                    "id": "record-003",
+                    "revision": "d3",
+                    "data": {
+                      "name": "Laptop 16",
+                      "price": 50000,
+                      "stock": 2
+                    }
+                  }
+                ],
+                "page": {
+                  "limit": 2,
+                  "offset": 2,
+                  "hasMore": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
