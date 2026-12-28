@@ -111,7 +111,7 @@ Hybrid Plannerは原則、実データではなくメタデータとIntentから
 ```
 
 ## Presentation
-Execution Planの実行操作とPresentation IRの表示目的は論理的に分離する。Planからクライアント固有コンポーネントへの必須依存を持たせない。表示目的はIntent・検証済み結果等に基づいて解決する。以下は別個の非規範的なPresentation IR概念例（正式なフィールドや型は未確定）。
+Execution Planの実行操作とPresentation IRの表示目的は論理的に分離する。Planからクライアント固有コンポーネントへの必須依存を持たせない。表示目的はIntent・検証済み結果等に基づいて解決する。正式な[Presentation IR / Presentation Generator初期契約](../specification/v0.1/presentation/README.md)を参照。以下は非規範的概念例であり、正式フィールドと混同しない。
 
 ```json
 {
@@ -120,7 +120,7 @@ Execution Planの実行操作とPresentation IRの表示目的は論理的に分
 }
 ```
 
-CoreはUIプロトコルから独立し、初期リファレンス実装はA2UI Adapterとする。表示計画とData Modelを分離し、Rendererがクライアントの共通CatalogとThemeを用いて描画する。ドメインは宣言的な組み合わせで拡張できるが、任意コードの配信は許可しない。未登録コンポーネント、循環参照、過剰なネスト、危険なURLを検証し、未対応時のフォールバックを用意する。独自拡張構文は今後定義する。
+CoreはUIプロトコルから独立し、初期リファレンス実装はA2UI Adapterとする。表示計画とData Modelを分離し、Rendererがクライアントの共通CatalogとThemeを用いて描画する。将来ドメインは宣言的な組み合わせで拡張できるが、M0は固定Catalog/Themeのみ、任意コードの配信は許可しない。未登録コンポーネント、循環参照、過剰なネスト、危険なURLを検証し、未対応時のフォールバックを用意する。独自拡張構文は今後定義する。
 
 ### Presentation / Client / Interaction
 表示目的と任意のレイアウトヒントを持つHybrid Presentation IRを使用する。クライアントは最低限の意味上の能力と追加能力の交渉を備える。操作はローカル処理、Intent更新・再解決、Resource移動、Action要求に分類する。詳細はADR-0021〜0023を参照。

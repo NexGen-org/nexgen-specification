@@ -1,0 +1,859 @@
+{
+  "profile": {
+    "profileId": "nexgen-web-read-0.1.0",
+    "protocol": "a2ui",
+    "protocolVersion": "1.0",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "themeId": "nexgen-basic",
+    "themeVersion": "0.1.0"
+  },
+  "cases": [
+    {
+      "name": "commerce",
+      "base": "commerce",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "real-estate",
+      "base": "real-estate",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "detail",
+      "base": "detail",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "compare",
+      "base": "compare",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "zero-results",
+      "base": "zero-results",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "verified-continuation",
+      "base": "verified-continuation",
+      "expected": "stack",
+      "changes": []
+    },
+    {
+      "name": "grid-list",
+      "base": "commerce",
+      "expected": "grid",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "grid"
+        }
+      ]
+    },
+    {
+      "name": "table-compare",
+      "base": "compare",
+      "expected": "table",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "table"
+        }
+      ]
+    },
+    {
+      "name": "grid-fallback",
+      "base": "commerce",
+      "expected": "stack",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "grid"
+        }
+      ],
+      "available": [
+        "stack"
+      ]
+    },
+    {
+      "name": "table-fallback",
+      "base": "compare",
+      "expected": "stack",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "table"
+        }
+      ],
+      "available": [
+        "stack"
+      ]
+    },
+    {
+      "name": "baseline-unavailable",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [],
+      "available": []
+    },
+    {
+      "name": "wrong-purpose",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "purpose"
+          ],
+          "op": "set",
+          "value": "detail"
+        }
+      ]
+    },
+    {
+      "name": "wrong-hint",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "table"
+        }
+      ]
+    },
+    {
+      "name": "invalid-hint",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "hints",
+            "layout"
+          ],
+          "op": "set",
+          "value": "html"
+        }
+      ]
+    },
+    {
+      "name": "external-ref",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "dataRef"
+          ],
+          "op": "set",
+          "value": "https://example.com"
+        }
+      ]
+    },
+    {
+      "name": "wrong-ref",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "dataRef"
+          ],
+          "op": "set",
+          "value": "data-other"
+        }
+      ]
+    },
+    {
+      "name": "same-id",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "id"
+          ],
+          "op": "set",
+          "value": "data-001"
+        }
+      ]
+    },
+    {
+      "name": "stale-intent",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "binding",
+            "intentRevision"
+          ],
+          "op": "set",
+          "value": "old"
+        }
+      ]
+    },
+    {
+      "name": "wrong-plan",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "binding",
+            "planId"
+          ],
+          "op": "set",
+          "value": "wrong"
+        }
+      ]
+    },
+    {
+      "name": "wrong-context",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "binding",
+            "context",
+            "policyRevision"
+          ],
+          "op": "set",
+          "value": "old"
+        }
+      ]
+    },
+    {
+      "name": "wrong-domain",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "domainId"
+          ],
+          "op": "set",
+          "value": "other.example.com"
+        }
+      ]
+    },
+    {
+      "name": "missing-field",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "fields"
+          ],
+          "op": "set",
+          "value": [
+            "name",
+            "stock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unknown-field",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "fields",
+            1
+          ],
+          "op": "set",
+          "value": "unknown"
+        }
+      ]
+    },
+    {
+      "name": "duplicate-field",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "fields",
+            1
+          ],
+          "op": "set",
+          "value": "name"
+        }
+      ]
+    },
+    {
+      "name": "changed-price",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "records",
+            0,
+            "data",
+            "price"
+          ],
+          "op": "set",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "removed-price",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "records",
+            0,
+            "data",
+            "price"
+          ],
+          "op": "remove"
+        }
+      ]
+    },
+    {
+      "name": "changed-revision",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "records",
+            0,
+            "revision"
+          ],
+          "op": "set",
+          "value": "changed"
+        }
+      ]
+    },
+    {
+      "name": "changed-unit",
+      "base": "real-estate",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "fields",
+            "area",
+            "unit"
+          ],
+          "op": "set",
+          "value": "kg"
+        }
+      ]
+    },
+    {
+      "name": "changed-basis",
+      "base": "real-estate",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "fields",
+            "rent",
+            "basis"
+          ],
+          "op": "set",
+          "value": "one-time"
+        }
+      ]
+    },
+    {
+      "name": "changed-currency",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "fields",
+            "price",
+            "currency"
+          ],
+          "op": "set",
+          "value": "USD"
+        }
+      ]
+    },
+    {
+      "name": "removed-predicate",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "constraints"
+          ],
+          "op": "set",
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "weakened-predicate",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "constraints",
+            0,
+            "value"
+          ],
+          "op": "set",
+          "value": 200000
+        }
+      ]
+    },
+    {
+      "name": "dropped-sort",
+      "base": "compare",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "requirements",
+            "sort"
+          ],
+          "op": "set",
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "incorrect-effective-sort",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "effectiveSort"
+          ],
+          "op": "set",
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "wrong-scope",
+      "base": "verified-continuation",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "scope",
+            "offset"
+          ],
+          "op": "set",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "fake-more",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "scope",
+            "hasMore"
+          ],
+          "op": "set",
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "fake-continuation",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "scope",
+            "continuationAllowed"
+          ],
+          "op": "set",
+          "value": true
+        }
+      ]
+    },
+    {
+      "name": "hide-stop",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "scope",
+            "stopReason"
+          ],
+          "op": "remove"
+        }
+      ]
+    },
+    {
+      "name": "wrong-selection",
+      "base": "compare",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "scope",
+            "recordIds"
+          ],
+          "op": "set",
+          "value": [
+            "record-001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dropped-row",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "records"
+          ],
+          "op": "set",
+          "value": [
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arbitrary-script",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "script"
+          ],
+          "op": "set",
+          "value": "alert(1)"
+        }
+      ]
+    },
+    {
+      "name": "action",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "ir",
+            "action"
+          ],
+          "op": "set",
+          "value": "purchase"
+        }
+      ]
+    },
+    {
+      "name": "incompatible-version",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "profile",
+          "path": [
+            "protocolVersion"
+          ],
+          "op": "set",
+          "value": "0.9.1"
+        }
+      ]
+    },
+    {
+      "name": "wrong-catalog",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "profile",
+          "path": [
+            "catalogId"
+          ],
+          "op": "set",
+          "value": "https://other.example.com"
+        }
+      ]
+    },
+    {
+      "name": "reordered-rows",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "path": [
+            "dataModel",
+            "records"
+          ],
+          "op": "set",
+          "value": [
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            },
+            {
+              "specVersion": "0.1.0",
+              "domainId": "shop.example.com",
+              "resourceId": "products",
+              "type": "product",
+              "manifestRevision": "rev-intent-001",
+              "schemaId": "product",
+              "schemaVersion": "0.1.0",
+              "semanticsId": "product",
+              "semanticRevision": "sem-001",
+              "visibility": "public",
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fake-unapplied-preference",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "op": "set",
+          "path": [
+            "dataModel",
+            "unappliedPreferences"
+          ],
+          "value": [
+            {
+              "field": "stock",
+              "direction": "asc",
+              "reason": "not-supported"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new-max-items",
+      "base": "commerce",
+      "expected": "reject",
+      "changes": [
+        {
+          "target": "presentation",
+          "op": "set",
+          "path": [
+            "dataModel",
+            "requirements",
+            "maxItems"
+          ],
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "formatCases": [
+    {
+      "name": "exact-money",
+      "value": 89800,
+      "semantic": {
+        "kind": "money",
+        "scale": 0,
+        "basis": "one-time"
+      },
+      "expected": "89800 JPY one-time"
+    },
+    {
+      "name": "monthly",
+      "value": 89800,
+      "semantic": {
+        "kind": "money",
+        "scale": 0,
+        "basis": "per-month"
+      },
+      "expected": "89800 JPY per-month"
+    },
+    {
+      "name": "scaled-area",
+      "value": 68325,
+      "semantic": {
+        "kind": "quantity",
+        "scale": 3,
+        "unit": "m2"
+      },
+      "expected": "68.325 m2"
+    },
+    {
+      "name": "negative-scaled",
+      "value": -1,
+      "semantic": {
+        "kind": "quantity",
+        "scale": 3,
+        "unit": "kg"
+      },
+      "expected": "-0.001 kg"
+    },
+    {
+      "name": "zero",
+      "value": 0,
+      "semantic": {
+        "kind": "quantity",
+        "scale": 2,
+        "unit": "g"
+      },
+      "expected": "0.00 g"
+    },
+    {
+      "name": "false",
+      "value": false,
+      "semantic": {
+        "kind": "boolean"
+      },
+      "expected": "false"
+    }
+  ]
+}
