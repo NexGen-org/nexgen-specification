@@ -35,6 +35,8 @@ flowchart TD
 ## Domain / Resource
 各ドメインが自身のデータ・機能・権限を独立管理する。内部DBや独自スキーマを規定しない。共通化するのはDiscovery、Schema、Semantics、Access。Domain ContextはIdentity、Resources、Schema、Semantics、Capabilities、Intent Definitions、Catalog、Theme、Policyを表す。Resourceは識別可能で意味的に解釈可能な情報単位であり、正本となる。ページ・UI・SEO用HTMLは派生情報として保持できる。
 
+M0の初期読み取りプロファイルの正式な外枠・Registry契約は [Domain Manifest / Registry](../specification/v0.1/domain/README.md) を参照。次の例は履歴的な概念例であり、正式フィールドと混同しない。
+
 Manifestの公開場所候補: `https://example.com/.well-known/nexgen.json`（未登録・暫定）。以下は概念例で、正式なワイヤ仕様ではない。
 
 ```json
@@ -150,7 +152,7 @@ Default Deny、Least Privilege、Domain Isolation、Untrusted AI Output、Truste
 Centralized、Domain Hosted、Client Hosted、Hybridを許容する。実行基盤、実装言語、運営主体を限定しない。どの配置でもドメインによるデータ管理と最終認可を維持する。
 
 ## 実装と仕様の区別
-27件のADRは採用済み。Manifest、JSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文は暫定で、正式な相互運用仕様や適合性試験は未確定。現行コードはv0.1準拠ではない。
+27件のADRは採用済み。Manifest/Registryの初期外枠は[詳細契約](../specification/v0.1/domain/README.md)で採用済み。他のJSONフィールド、公開API、エラー契約、バージョン交渉、拡張構文と全体の適合性試験は未確定。現行コードはv0.1準拠ではない。
 詳細な決定は [ADR一覧](adr/README.md)、横断レビュー・改善事項は [Architecture review](reviews/v0.1-architecture-review.md)、実装計画は [Roadmap](roadmap.md) を参照。
 
 ## References
