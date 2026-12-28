@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "specVersion": "0.1.0",
+    "domainId": "shop.example.com",
+    "revision": "rev-intent-001",
+    "defaultIntent": "browse",
+    "resources": [
+      {
+        "id": "products",
+        "type": "product",
+        "schemaId": "product",
+        "semanticsId": "product",
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ]
+      }
+    ],
+    "schemas": {
+      "product": {
+        "version": "0.1.0",
+        "definition": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "price": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stock": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name",
+            "price",
+            "stock"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "semantics": {
+      "product": {
+        "revision": "sem-001",
+        "definition": {
+          "fields": {
+            "name": {
+              "label": "商品名",
+              "kind": "text",
+              "role": "primary-label"
+            },
+            "price": {
+              "label": "商品価格",
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "one-time"
+            },
+            "stock": {
+              "label": "在庫数",
+              "kind": "quantity",
+              "unit": "item",
+              "scale": 0
+            }
+          },
+          "query": {
+            "filterable": {
+              "name": [
+                "contains",
+                "eq"
+              ],
+              "price": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "stock": [
+                "gte"
+              ]
+            },
+            "sortable": [
+              "price",
+              "stock"
+            ]
+          }
+        }
+      }
+    },
+    "capabilities": [
+      "resource.query",
+      "resource.get"
+    ],
+    "intents": [
+      {
+        "id": "browse",
+        "resourceId": "products",
+        "operation": "resource.query",
+        "definition": {
+          "goal": "browse",
+          "label": "一覧",
+          "allowedFilters": {},
+          "allowedSort": [
+            "price",
+            "stock"
+          ],
+          "defaultSort": [],
+          "defaultLimit": 20
+        }
+      },
+      {
+        "id": "search",
+        "resourceId": "products",
+        "operation": "resource.query",
+        "definition": {
+          "goal": "search",
+          "label": "検索",
+          "allowedFilters": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "price",
+            "stock"
+          ],
+          "defaultSort": [],
+          "defaultLimit": 20
+        }
+      },
+      {
+        "id": "detail",
+        "resourceId": "products",
+        "operation": "resource.get",
+        "definition": {
+          "goal": "detail",
+          "label": "詳細",
+          "allowedFilters": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "price",
+            "stock"
+          ]
+        }
+      },
+      {
+        "id": "compare",
+        "resourceId": "products",
+        "operation": "resource.get",
+        "definition": {
+          "goal": "compare",
+          "label": "比較",
+          "allowedFilters": {
+            "name": [
+              "contains",
+              "eq"
+            ],
+            "price": [
+              "eq",
+              "lte",
+              "gte"
+            ],
+            "stock": [
+              "gte"
+            ]
+          },
+          "allowedSort": [
+            "price",
+            "stock"
+          ]
+        }
+      }
+    ],
+    "policy": {
+      "visibility": "public",
+      "reuse": {
+        "allowed": false
+      }
+    }
+  },
+  "context": {
+    "registryRevision": "registry-001",
+    "manifestRevision": "rev-intent-001",
+    "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "schemaId": "product",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "product",
+    "semanticRevision": "sem-001",
+    "policyRevision": "policy-001"
+  },
+  "effective": {
+    "operations": [
+      "resource.query",
+      "resource.get"
+    ],
+    "filterable": {
+      "name": [
+        "contains",
+        "eq"
+      ],
+      "price": [
+        "eq",
+        "lte",
+        "gte"
+      ],
+      "stock": [
+        "gte"
+      ]
+    },
+    "sortable": [
+      "price",
+      "stock"
+    ]
+  },
+  "proposal": {
+    "domainId": "shop.example.com",
+    "intentId": "search",
+    "resourceId": "products",
+    "goal": "search",
+    "recordIds": [],
+    "constraints": [
+      {
+        "field": "price",
+        "operator": "lte",
+        "value": 100000,
+        "semantic": {
+          "kind": "money",
+          "currency": "JPY",
+          "scale": 0,
+          "basis": "one-time"
+        }
+      }
+    ],
+    "requirements": {
+      "sort": []
+    },
+    "preferences": {
+      "sort": [
+        {
+          "field": "price",
+          "direction": "asc"
+        }
+      ]
+    }
+  },
+  "resolved": {
+    "specVersion": "0.1.0",
+    "source": "explicit",
+    "revision": "intent-001",
+    "context": {
+      "registryRevision": "registry-001",
+      "manifestRevision": "rev-intent-001",
+      "snapshotDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "schemaId": "product",
+      "schemaVersion": "0.1.0",
+      "semanticsId": "product",
+      "semanticRevision": "sem-001",
+      "policyRevision": "policy-001"
+    },
+    "domainId": "shop.example.com",
+    "intentId": "search",
+    "resourceId": "products",
+    "goal": "search",
+    "recordIds": [],
+    "constraints": [
+      {
+        "field": "price",
+        "operator": "lte",
+        "value": 100000,
+        "semantic": {
+          "kind": "money",
+          "currency": "JPY",
+          "scale": 0,
+          "basis": "one-time"
+        }
+      }
+    ],
+    "requirements": {
+      "sort": []
+    },
+    "preferences": {
+      "sort": [
+        {
+          "field": "price",
+          "direction": "asc"
+        }
+      ]
+    },
+    "unappliedPreferences": []
+  }
+}
