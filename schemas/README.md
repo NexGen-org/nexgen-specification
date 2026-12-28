@@ -1,3 +1,5 @@
 # Schemas
 
 正式な部分契約は仕様バージョン配下に配置する。M0の[Manifest/Registry JSON Schema](../specification/v0.1/domain/README.md)を参照。構造Schemaのみで実行・意味適合性を保証しない。他の詳細Schemaは順次定義する。Architectureの概念例は適合性要件ではない。
+
+[Resource Contract / Semantics JSON Schema](../specification/v0.1/resource/schemas/resource.schema.json)を追加（名前付き契約の選択が必要、定義/結果の意味検証は別）。
