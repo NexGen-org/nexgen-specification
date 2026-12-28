@@ -6,6 +6,7 @@
 - [Domain Manifest / Registry](domain/README.md): 初期読み取りプロファイル採用済み（2026-12-28 JST）。構造Schema・fixture・信頼境界・制限を定義済み。Intentのinline payloadも詳細化済み。実装試験は未完了。
 - [Resource Contract / Semantics](resource/README.md): 初期読み取り契約採用済み（構造・意味・Query/Get・Result・Offset paginationの契約、EC/不動産fixture確認済み）。実装・相互運用・Intent制約の検証は未完了。
 - [Intent Contract / Intent Resolver](intent/README.md): 初期契約採用済み（Domain Intent定義・意味制約・候補/解決結果・Revision更新・offline fixture）。実AI・実装/適合性は未検証。
-- 次: Execution Plan / Validation、続いてPresentation/Event/Error。
+- [Execution Plan / Validation](plan/README.md): 初期読み取り契約採用済み（Plan・Validator・Result・予算・M3再利用境界、offline fixture確認済み）。実行時・実AI・相互運用・Cacheは未検証。
+- 次: Presentation IR、続いてEvent/Error。
 
 [横断レビュー](../../docs/reviews/v0.1-architecture-review.md)と[最小PoC計画](https://github.com/NexGen-org/nexgen/blob/main/docs/poc/plan.md)に従う。公開モックデータ、既知ドメイン、REST、固定のA2UI互換プロファイルのみ。
