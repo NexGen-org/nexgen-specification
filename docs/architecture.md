@@ -72,6 +72,8 @@ Resource例:
 ```
 
 ### Resource Access / Semantics
+
+M0の正式な[Resource Contract / Semantics初期契約](../specification/v0.1/resource/README.md)を参照する。上記Resource例は概念例であり、実行時適合性は未検証。
 共通Resource Access Interfaceと検証済みAdapterを使用し、初期実装はRESTとする。ドメイン固有の意味定義と既存の意味体系への任意マッピングを許容する。詳細はADR-0019、0020を参照。
 
 ## Intent
