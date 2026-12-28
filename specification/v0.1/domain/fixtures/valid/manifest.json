@@ -1,0 +1,55 @@
+{
+  "specVersion": "0.1.0",
+  "domainId": "shop.example.com",
+  "revision": "rev-001",
+  "defaultIntent": "browse_products",
+  "resources": [
+    {
+      "id": "products",
+      "type": "product",
+      "schemaId": "product",
+      "semanticsId": "product",
+      "capabilities": [
+        "resource.query",
+        "resource.get"
+      ]
+    }
+  ],
+  "schemas": {
+    "product": {
+      "version": "0.1.0",
+      "definition": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "semantics": {
+    "product": {
+      "revision": "sem-001",
+      "definition": {}
+    }
+  },
+  "capabilities": [
+    "resource.query",
+    "resource.get"
+  ],
+  "intents": [
+    {
+      "id": "browse_products",
+      "resourceId": "products",
+      "operation": "resource.query",
+      "definition": {}
+    }
+  ],
+  "policy": {
+    "visibility": "public",
+    "reuse": {
+      "allowed": false
+    }
+  }
+}
