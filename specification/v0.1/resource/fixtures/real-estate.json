@@ -1,0 +1,196 @@
+{
+  "manifest": {
+    "specVersion": "0.1.0",
+    "domainId": "realestate.example.com",
+    "revision": "rev-resource-001",
+    "defaultIntent": "browse",
+    "resources": [
+      {
+        "id": "properties",
+        "type": "property",
+        "schemaId": "property",
+        "semanticsId": "property",
+        "capabilities": [
+          "resource.query",
+          "resource.get"
+        ]
+      }
+    ],
+    "schemas": {
+      "property": {
+        "version": "0.1.0",
+        "definition": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "rent": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "area": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "title",
+            "rent",
+            "area"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "semantics": {
+      "property": {
+        "revision": "sem-001",
+        "definition": {
+          "fields": {
+            "title": {
+              "label": "物件名",
+              "kind": "text",
+              "role": "primary-label"
+            },
+            "rent": {
+              "label": "月額賃料",
+              "kind": "money",
+              "currency": "JPY",
+              "scale": 0,
+              "basis": "per-month"
+            },
+            "area": {
+              "label": "面積",
+              "kind": "quantity",
+              "unit": "m2",
+              "scale": 0
+            }
+          },
+          "query": {
+            "filterable": {
+              "title": [
+                "contains",
+                "eq"
+              ],
+              "rent": [
+                "eq",
+                "lte",
+                "gte"
+              ],
+              "area": [
+                "gte"
+              ]
+            },
+            "sortable": [
+              "rent",
+              "area"
+            ]
+          }
+        }
+      }
+    },
+    "capabilities": [
+      "resource.query",
+      "resource.get"
+    ],
+    "intents": [
+      {
+        "id": "browse",
+        "resourceId": "properties",
+        "operation": "resource.query",
+        "definition": {}
+      }
+    ],
+    "policy": {
+      "visibility": "public",
+      "reuse": {
+        "allowed": false
+      }
+    }
+  },
+  "query": {
+    "domainId": "realestate.example.com",
+    "resourceId": "properties",
+    "filters": [
+      {
+        "field": "rent",
+        "operator": "lte",
+        "value": 100000
+      }
+    ],
+    "sort": [
+      {
+        "field": "rent",
+        "direction": "asc"
+      }
+    ],
+    "pagination": {
+      "limit": 20,
+      "offset": 0
+    }
+  },
+  "queryResult": {
+    "specVersion": "0.1.0",
+    "domainId": "realestate.example.com",
+    "resourceId": "properties",
+    "type": "property",
+    "manifestRevision": "rev-resource-001",
+    "schemaId": "property",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "property",
+    "semanticRevision": "sem-001",
+    "visibility": "public",
+    "collectionRevision": "collection-001",
+    "items": [
+      {
+        "id": "record-001",
+        "revision": "d1",
+        "data": {
+          "title": "Apartment A",
+          "rent": 89800,
+          "area": 68
+        }
+      },
+      {
+        "id": "record-002",
+        "revision": "d2",
+        "data": {
+          "title": "Apartment B",
+          "rent": 98000,
+          "area": 72
+        }
+      }
+    ],
+    "page": {
+      "limit": 20,
+      "offset": 0,
+      "hasMore": false
+    }
+  },
+  "get": {
+    "domainId": "realestate.example.com",
+    "resourceId": "properties",
+    "id": "record-001"
+  },
+  "result": {
+    "specVersion": "0.1.0",
+    "domainId": "realestate.example.com",
+    "resourceId": "properties",
+    "type": "property",
+    "manifestRevision": "rev-resource-001",
+    "schemaId": "property",
+    "schemaVersion": "0.1.0",
+    "semanticsId": "property",
+    "semanticRevision": "sem-001",
+    "visibility": "public",
+    "id": "record-001",
+    "revision": "d1",
+    "data": {
+      "title": "Apartment A",
+      "rent": 89800,
+      "area": 68
+    }
+  }
+}
