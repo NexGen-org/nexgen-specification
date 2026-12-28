@@ -13,7 +13,7 @@
 
 横断レビューと[独立レビュー](reviews/v0.1-independent-review-2026-12-28.md)は完了。IR-001〜005をすべて採用し、[既存改善バックログ](reviews/v0.1-architecture-review.md)に統合する。既存の共通ADR 27件・インフラADR 9件のDecisionは維持。基本設計レビュー工程を終了し、M0の詳細契約設計へ進む（指摘の実装・検証は未完了）。
 
-- M0：[Domain Manifest/Registry初期契約](../specification/v0.1/domain/README.md)採用済み（構造Schema・fixture確認済み、実装検証未完了）。次にResource/Semanticsを詳細化。未信頼Domain入力、Intent必須制約の維持、再利用条件、Planと結果の検証、Presentation/Event/Error契約を具体化する。
+- M0：[Domain Manifest/Registry初期契約](../specification/v0.1/domain/README.md)採用済み（構造Schema・fixture確認済み、実装検証未完了）。[Resource Contract / Semantics初期契約](../specification/v0.1/resource/README.md)採用済み（EC/不動産offline fixture確認、実装試験未完了）。次にIntent Contractを詳細化。未信頼Domain入力、Intent必須制約の維持、再利用条件、Planと結果の検証、Presentation/Event/Error契約を具体化する。
 - M1/M2：最小読み取り縦切りと実AI・独立2ドメインで意味適合性、異常入力拒否、Domain追加工数とCore/Adapter/設定の変更範囲を検証。
 - M3：固定テンプレート＋RESTを含む比較評価、公開かつ再利用許可済みContext/Plan Cache、安全な失効時再検証、Stagingのアクセス・費用制限を検証。Resource/Presentation CacheはM4の必要性評価以降。
 - 旧環境の廃止と資格情報の失効確認は別の運用作業とし、新規構築の前提に旧環境を置かない。
