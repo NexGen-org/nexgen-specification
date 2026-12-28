@@ -2,7 +2,7 @@
 
 Intent-Driven Web Architecture — Webはページではなく、ユーザーの意図によって駆動されるべきである。
 
-このリポジトリはNexGenの仕様の正本です。v0.1.0の27件の設計判断は採用済みですが、M0のDomain Manifest / RegistryおよびResource Contract / Semantics、Intent Contract / Intent Resolver初期契約を採用済みです。他のワイヤ仕様と実装適合性は未確定です。
+このリポジトリはNexGenの仕様の正本です。v0.1.0の27件の設計判断は採用済みですが、M0のDomain Manifest / RegistryおよびResource Contract / Semantics、Intent Contract / Intent Resolver、Execution Plan / Validation初期契約を採用済みです。他のワイヤ仕様と実装適合性は未確定です。
 
 - [Architecture v0.1](docs/architecture.md)
 - [Philosophy](docs/philosophy.md)
