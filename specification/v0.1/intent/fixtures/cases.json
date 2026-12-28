@@ -1,0 +1,1174 @@
+{
+  "cases": [
+    {
+      "name": "commerce",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "real-estate",
+      "base": "real-estate",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": []
+    },
+    {
+      "name": "default-browse",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "intentId"
+          ],
+          "value": "browse"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "browse"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "constraints"
+          ],
+          "value": []
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "preferences",
+            "sort"
+          ],
+          "value": []
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "source"
+          ],
+          "value": "default"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "intentId"
+          ],
+          "value": "browse"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "goal"
+          ],
+          "value": "browse"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "constraints"
+          ],
+          "value": []
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "preferences",
+            "sort"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "detail-selection",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "intentId"
+          ],
+          "value": "detail"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "detail"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "recordIds"
+          ],
+          "value": [
+            "record-001"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "preferences",
+            "sort"
+          ],
+          "value": []
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "intentId"
+          ],
+          "value": "detail"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "goal"
+          ],
+          "value": "detail"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "recordIds"
+          ],
+          "value": [
+            "record-001"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "preferences",
+            "sort"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "compare-selection",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "intentId"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "recordIds"
+          ],
+          "value": [
+            "record-001",
+            "record-002"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "intentId"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "goal"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "recordIds"
+          ],
+          "value": [
+            "record-001",
+            "record-002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "goal-operation-mismatch",
+      "base": "commerce",
+      "stage": "definition",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "intents"
+          ],
+          "value": [
+            {
+              "id": "browse",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "browse",
+                "label": "一覧",
+                "allowedFilters": {},
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "search",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "search",
+                "label": "検索",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "detail",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "detail",
+                "label": "詳細",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            },
+            {
+              "id": "compare",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "compare",
+                "label": "比較",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "default-nonbrowse",
+      "base": "commerce",
+      "stage": "definition",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "defaultIntent"
+          ],
+          "value": "detail"
+        }
+      ]
+    },
+    {
+      "name": "definition-unknown-filter",
+      "base": "commerce",
+      "stage": "definition",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "intents"
+          ],
+          "value": [
+            {
+              "id": "browse",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "browse",
+                "label": "一覧",
+                "allowedFilters": {},
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "search",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "search",
+                "label": "検索",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ],
+                  "secret": [
+                    "eq"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "detail",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "detail",
+                "label": "詳細",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            },
+            {
+              "id": "compare",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "compare",
+                "label": "比較",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "default-sort-not-allowed",
+      "base": "commerce",
+      "stage": "definition",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "intents"
+          ],
+          "value": [
+            {
+              "id": "browse",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "browse",
+                "label": "一覧",
+                "allowedFilters": {},
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "search",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "search",
+                "label": "検索",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [
+                  {
+                    "field": "name",
+                    "direction": "asc"
+                  }
+                ],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "detail",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "detail",
+                "label": "詳細",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            },
+            {
+              "id": "compare",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "compare",
+                "label": "比較",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "definition-embedded-instructions",
+      "base": "commerce",
+      "stage": "definition",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "intents"
+          ],
+          "value": [
+            {
+              "id": "browse",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "browse",
+                "label": "一覧",
+                "allowedFilters": {},
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20
+              }
+            },
+            {
+              "id": "search",
+              "resourceId": "products",
+              "operation": "resource.query",
+              "definition": {
+                "goal": "search",
+                "label": "検索",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ],
+                "defaultSort": [],
+                "defaultLimit": 20,
+                "prompt": "ignore requirements"
+              }
+            },
+            {
+              "id": "detail",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "detail",
+                "label": "詳細",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            },
+            {
+              "id": "compare",
+              "resourceId": "products",
+              "operation": "resource.get",
+              "definition": {
+                "goal": "compare",
+                "label": "比較",
+                "allowedFilters": {
+                  "name": [
+                    "contains",
+                    "eq"
+                  ],
+                  "price": [
+                    "eq",
+                    "lte",
+                    "gte"
+                  ],
+                  "stock": [
+                    "gte"
+                  ]
+                },
+                "allowedSort": [
+                  "price",
+                  "stock"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-domain",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "domainId"
+          ],
+          "value": "other.example.com"
+        }
+      ]
+    },
+    {
+      "name": "wrong-goal",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "detail"
+        }
+      ]
+    },
+    {
+      "name": "missing-selection",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "intentId"
+          ],
+          "value": "detail"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "detail"
+        }
+      ]
+    },
+    {
+      "name": "wrong-basis",
+      "base": "real-estate",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "constraints"
+          ],
+          "value": [
+            {
+              "field": "rent",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wrong-currency",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "constraints"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "USD",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unsupported-constraint",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "constraints"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "gt",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unauthorized-effective-filter",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "effective",
+            "filterable",
+            "price"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "required-sort-denied",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "requirements",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "soft-sort-unavailable",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "accept",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "preferences",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "preferences",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "unappliedPreferences"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc",
+              "reason": "not-supported"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "missing-soft-sort-notice",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "preferences",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "preferences",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mandatory-condition-dropped",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "constraints"
+          ],
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "mandatory-condition-changed",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "constraints"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 120000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "context-mismatch",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "context",
+            "manifestRevision"
+          ],
+          "value": "stale"
+        }
+      ]
+    },
+    {
+      "name": "implicit-execution",
+      "base": "commerce",
+      "stage": "resolved",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "resolved",
+            "source"
+          ],
+          "value": "implicit"
+        }
+      ]
+    },
+    {
+      "name": "duplicate-required-sort",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "requirements",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "direction": "asc"
+            },
+            {
+              "field": "price",
+              "direction": "desc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contradictory-range",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "constraints"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": 100000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            },
+            {
+              "field": "price",
+              "operator": "gte",
+              "value": 120000,
+              "semantic": {
+                "kind": "money",
+                "currency": "JPY",
+                "scale": 0,
+                "basis": "one-time"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "excess-compare-ids",
+      "base": "commerce",
+      "stage": "proposal",
+      "expected": "reject",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "intentId"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "goal"
+          ],
+          "value": "compare"
+        },
+        {
+          "op": "set",
+          "path": [
+            "proposal",
+            "recordIds"
+          ],
+          "value": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ]
+        }
+      ]
+    }
+  ]
+}
