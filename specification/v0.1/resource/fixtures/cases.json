@@ -1,0 +1,631 @@
+{
+  "cases": [
+    {
+      "name": "commerce",
+      "base": "commerce",
+      "changes": [],
+      "expected": "accept",
+      "stage": "all"
+    },
+    {
+      "name": "real-estate",
+      "base": "real-estate",
+      "changes": [],
+      "expected": "accept",
+      "stage": "all"
+    },
+    {
+      "name": "empty-results-normal",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "items"
+          ],
+          "value": []
+        }
+      ],
+      "expected": "accept",
+      "stage": "all"
+    },
+    {
+      "name": "price-over-limit",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "items"
+          ],
+          "value": [
+            {
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 120000,
+                "stock": 10
+              }
+            },
+            {
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "unexpected-data-field",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "items"
+          ],
+          "value": [
+            {
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10,
+                "secret": "x"
+              }
+            },
+            {
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "wrong-domain",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "domainId"
+          ],
+          "value": "other.example.com"
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "wrong-semantic-revision",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "semanticRevision"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "wrong-record",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "result",
+            "id"
+          ],
+          "value": "other-record"
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "duplicate-record-id",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "items"
+          ],
+          "value": [
+            {
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10
+              }
+            },
+            {
+              "id": "record-001",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "sort-violation",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "items"
+          ],
+          "value": [
+            {
+              "id": "record-002",
+              "revision": "d2",
+              "data": {
+                "name": "Laptop 15",
+                "price": 98000,
+                "stock": 5
+              }
+            },
+            {
+              "id": "record-001",
+              "revision": "d1",
+              "data": {
+                "name": "Laptop 14",
+                "price": 89800,
+                "stock": 10
+              }
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "unknown-filter",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "filters"
+          ],
+          "value": [
+            {
+              "field": "unapproved",
+              "operator": "lte",
+              "value": 100000
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "type-mismatch",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "filters"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "lte",
+              "value": "100000"
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "unsupported-query-operator",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "filters"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "operator": "gt",
+              "value": 100000
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "oversize-page",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "pagination",
+            "limit"
+          ],
+          "value": 51
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "no-revision-on-continuation",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "pagination",
+            "offset"
+          ],
+          "value": 20
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "collection-changed",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "pagination",
+            "offset"
+          ],
+          "value": 20
+        },
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "pagination",
+            "collectionRevision"
+          ],
+          "value": "previous"
+        },
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "page",
+            "offset"
+          ],
+          "value": 20
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "has-more-undersized-page",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "queryResult",
+            "page",
+            "hasMore"
+          ],
+          "value": true
+        }
+      ],
+      "expected": "reject",
+      "stage": "result"
+    },
+    {
+      "name": "unsafe-get-id",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "get",
+            "id"
+          ],
+          "value": "../secret"
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "unsupported-schema-keyword",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "schemas",
+            "product",
+            "definition",
+            "properties",
+            "name",
+            "pattern"
+          ],
+          "value": ".*"
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "remote-reference",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "schemas",
+            "product",
+            "definition",
+            "properties",
+            "name",
+            "type"
+          ]
+        },
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "schemas",
+            "product",
+            "definition",
+            "properties",
+            "name",
+            "maxLength"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "schemas",
+            "product",
+            "definition",
+            "properties",
+            "name",
+            "$ref"
+          ],
+          "value": "https://other.example.com/schema"
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "missing-semantics-field",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price"
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "incompatible-semantic-kind",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "currency"
+          ]
+        },
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "scale"
+          ]
+        },
+        {
+          "op": "remove",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "basis"
+          ]
+        },
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "label"
+          ],
+          "value": "価格"
+        },
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "kind"
+          ],
+          "value": "text"
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "invalid-currency",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "semantics",
+            "product",
+            "definition",
+            "fields",
+            "price",
+            "currency"
+          ],
+          "value": "USD"
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "wrong-query-key",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "url"
+          ],
+          "value": "https://other.example.com"
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    },
+    {
+      "name": "numeric-enum-outside-bounds",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "manifest",
+            "schemas",
+            "product",
+            "definition",
+            "properties",
+            "price",
+            "enum"
+          ],
+          "value": [
+            -1
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "definition"
+    },
+    {
+      "name": "duplicate-sort-field",
+      "base": "commerce",
+      "changes": [
+        {
+          "op": "set",
+          "path": [
+            "query",
+            "sort"
+          ],
+          "value": [
+            {
+              "field": "price",
+              "direction": "asc"
+            },
+            {
+              "field": "price",
+              "direction": "desc"
+            }
+          ]
+        }
+      ],
+      "expected": "reject",
+      "stage": "query"
+    }
+  ]
+}
