@@ -1098,11 +1098,11 @@
             "id": "root",
             "component": "Column",
             "children": [
-              "text-001"
+              "text_001"
             ]
           },
           {
-            "id": "text-001",
+            "id": "text_001",
             "component": "Text",
             "text": {
               "@path": "/slots/s001"

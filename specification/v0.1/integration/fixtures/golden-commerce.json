@@ -786,115 +786,115 @@
             "id": "root",
             "component": "Column",
             "children": [
-              "text-001",
-              "text-002",
-              "text-003",
-              "text-004",
-              "text-005",
-              "text-006",
-              "text-007",
-              "text-008",
-              "text-009",
-              "text-010",
-              "text-011",
-              "text-012",
-              "text-013",
-              "text-014"
+              "text_001",
+              "text_002",
+              "text_003",
+              "text_004",
+              "text_005",
+              "text_006",
+              "text_007",
+              "text_008",
+              "text_009",
+              "text_010",
+              "text_011",
+              "text_012",
+              "text_013",
+              "text_014"
             ]
           },
           {
-            "id": "text-001",
+            "id": "text_001",
             "component": "Text",
             "text": {
               "@path": "/slots/s001"
             }
           },
           {
-            "id": "text-002",
+            "id": "text_002",
             "component": "Text",
             "text": {
               "@path": "/slots/s002"
             }
           },
           {
-            "id": "text-003",
+            "id": "text_003",
             "component": "Text",
             "text": {
               "@path": "/slots/s003"
             }
           },
           {
-            "id": "text-004",
+            "id": "text_004",
             "component": "Text",
             "text": {
               "@path": "/slots/s004"
             }
           },
           {
-            "id": "text-005",
+            "id": "text_005",
             "component": "Text",
             "text": {
               "@path": "/slots/s005"
             }
           },
           {
-            "id": "text-006",
+            "id": "text_006",
             "component": "Text",
             "text": {
               "@path": "/slots/s006"
             }
           },
           {
-            "id": "text-007",
+            "id": "text_007",
             "component": "Text",
             "text": {
               "@path": "/slots/s007"
             }
           },
           {
-            "id": "text-008",
+            "id": "text_008",
             "component": "Text",
             "text": {
               "@path": "/slots/s008"
             }
           },
           {
-            "id": "text-009",
+            "id": "text_009",
             "component": "Text",
             "text": {
               "@path": "/slots/s009"
             }
           },
           {
-            "id": "text-010",
+            "id": "text_010",
             "component": "Text",
             "text": {
               "@path": "/slots/s010"
             }
           },
           {
-            "id": "text-011",
+            "id": "text_011",
             "component": "Text",
             "text": {
               "@path": "/slots/s011"
             }
           },
           {
-            "id": "text-012",
+            "id": "text_012",
             "component": "Text",
             "text": {
               "@path": "/slots/s012"
             }
           },
           {
-            "id": "text-013",
+            "id": "text_013",
             "component": "Text",
             "text": {
               "@path": "/slots/s013"
             }
           },
           {
-            "id": "text-014",
+            "id": "text_014",
             "component": "Text",
             "text": {
               "@path": "/slots/s014"

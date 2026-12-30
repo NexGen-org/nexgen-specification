@@ -11,7 +11,7 @@ def walk(x):
         for v in x.values():yield from walk(v)
     elif isinstance(x,list):
         for v in x:yield from walk(v)
-samples=['shop.example.com','https://shop.example.com','/nexgen/products','/nexgen/products/{id}','record-001','shop','0.1.0','a'*64,'event_0123456789abcdefghi','/slots/s001','s001','text-001']
+samples=['shop.example.com','https://shop.example.com','/nexgen/products','/nexgen/products/{id}','record-001','shop','0.1.0','a'*64,'event_0123456789abcdefghi','/slots/s001','s001','text-001','text_001']
 for p in sorted(root.glob('*/schemas/*.json')):
     for pattern in set(walk(json.loads(p.read_text()))):
         if not pattern.startswith('^'):continue

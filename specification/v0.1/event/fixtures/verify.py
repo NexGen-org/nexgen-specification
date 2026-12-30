@@ -44,6 +44,33 @@ for path,value in [
     x=copy.deepcopy(f["response"]);change(x,[{"path":path,"value":value,"op":"set"}])
     assert outcome(lambda:validate("response",x))=="reject",path
     print("response mutation",path,"reject")
+# M1-A2UI-001: all component definitions and references share the strict ASCII XID subset.
+for good in ("root", "_", "_field", "Text_001", "a"*128):
+    validate("componentId",good)
+for bad in ("", "text-001", "field.001", "1text", "é", "text\n", "text\r", "text\x00", "text\u2028", "text\u2029", "a"*129):
+    assert outcome(lambda:validate("componentId",bad))=="reject",repr(bad)
+    for component in (
+        {"id":bad,"component":"Text","text":{"@path":"/slots/s001"}},
+        {"id":bad,"component":"Column","children":["text_001"]},
+        {"id":bad,"component":"Row","children":["text_001"]},
+        {"id":bad,"component":"Card","child":"text_001"},
+        {"id":"root","component":"Column","children":[bad]},
+        {"id":"root","component":"Row","children":[bad]},
+        {"id":"root","component":"Card","child":bad},
+    ):
+        x=copy.deepcopy(f["response"]["surface"])
+        x["createSurface"]["components"]=[component]
+        assert outcome(lambda:validate("surface",x))=="reject",(repr(bad),component["component"])
+for good in (
+    {"id":"text_001","component":"Text","text":{"@path":"/slots/s001"}},
+    {"id":"root","component":"Column","children":["text_001"]},
+    {"id":"root","component":"Row","children":["text_001"]},
+    {"id":"root","component":"Card","child":"text_001"},
+):
+    x=copy.deepcopy(f["response"]["surface"])
+    x["createSurface"]["components"]=[good]
+    validate("surface",x) # shape only; graph validation is independent
+print("M1-A2UI-001 component IDs and child references: positive/negative grammar probes pass")
 for err in f["errorCases"]:validate("problem",err);print("problem",err["code"],"accept")
 for field,value in [("status",200),("recovery","auto-retry"),("type","https://evil.example"),("detail","raw secret"),("code","UNKNOWN")]:
     x={**f["errorCases"][0],field:value}

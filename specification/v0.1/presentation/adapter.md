@@ -21,11 +21,11 @@ The following sample illustrates ID and slot binding only; it is deliberately no
         "id": "root",
         "component": "Column",
         "children": [
-          "field-001"
+          "field_001"
         ]
       },
       {
-        "id": "field-001",
+        "id": "field_001",
         "component": "Text",
         "text": {
           "@path": "/slots/s001"
@@ -40,4 +40,4 @@ The following sample illustrates ID and slot binding only; it is deliberately no
   }
 }
 ```
-Use ASCII adapter-generated sequential slot and component IDs, no Domain strings as path segments. One Text per visible semantic token (label and associated formatted value can be combined); group record blocks in Result order. For table use rows per field and cells in exact record order, with record ID/header association retained, or use stack fallback. Required notices before data, page continuation status after data. Exact slot values are derived only from validated Model, and each slot is bound once to its expected display position. A client shell may display navigation controls only as defined by [Event / Error / State](../event/README.md); no arbitrary A2UI function calls. 
+Use ASCII adapter-generated sequential slot and component IDs, no Domain strings as path segments. Component IDs and every component reference (Column/Row children and Card child) MUST satisfy the same ASCII subset of upstream A2UI 1.0 ComponentId: `^[A-Za-z_][A-Za-z0-9_]{0,127}(?![\s\S])` (1–128 characters, absolute end; root remains `root`). Generate IDs such as `text_001` or `field_001`; reject hyphens, dots, leading digits, non-ASCII and trailing control/newline characters; do not sanitize received IDs at runtime. Validate unique IDs and resolved references as part of graph validation. This applies only to component identity, not surfaceId, presentationId, Resource/record IDs, revision or data slots. The named `componentId` definition in the Event surface schema applies to all three component variants and their child references. One Text per visible semantic token (label and associated formatted value can be combined); group record blocks in Result order. For table use rows per field and cells in exact record order, with record ID/header association retained, or use stack fallback. Required notices before data, page continuation status after data. Exact slot values are derived only from validated Model, and each slot is bound once to its expected display position. A client shell may display navigation controls only as defined by [Event / Error / State](../event/README.md); no arbitrary A2UI function calls. 

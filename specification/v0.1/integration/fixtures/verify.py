@@ -74,7 +74,7 @@ def surface(p):
                 slots.append(model['fields'][k]['label']+': '+str(P['render_value'](row['data'][k],model['fields'][k])))
             else:slots.append(model['fields'][k]['label']+': —')
     keys=['s'+str(i+1).zfill(3) for i in range(len(slots))]
-    ids=['text-'+str(i+1).zfill(3) for i in range(len(slots))]
+    ids=['text_'+str(i+1).zfill(3) for i in range(len(slots))]
     return {'version':'1.0','createSurface':{'surfaceId':'surface-002','catalogId':profile['catalogId'],'components':[{'id':'root','component':'Column','children':ids}]+[{'id':id,'component':'Text','text':{'@path':'/slots/'+k}} for id,k in zip(ids,keys)],'dataModel':{'slots':dict(zip(keys,slots))}}}
 def verify(f, event=None,previous=None, configured=None):
     i=f['intent'];d=registry(f,configured);R['validate_definition'](f['manifest'])

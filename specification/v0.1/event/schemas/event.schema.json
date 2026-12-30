@@ -823,8 +823,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "id": {
-                        "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        "$ref": "#/$defs/componentId"
                       },
                       "component": {
                         "const": "Text"
@@ -854,8 +853,7 @@
                     "additionalProperties": false,
                     "properties": {
                       "id": {
-                        "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        "$ref": "#/$defs/componentId"
                       },
                       "component": {
                         "enum": [
@@ -866,8 +864,7 @@
                       "children": {
                         "type": "array",
                         "items": {
-                          "type": "string",
-                          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                          "$ref": "#/$defs/componentId"
                         },
                         "minItems": 1,
                         "maxItems": 4096,
@@ -885,15 +882,13 @@
                     "additionalProperties": false,
                     "properties": {
                       "id": {
-                        "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        "$ref": "#/$defs/componentId"
                       },
                       "component": {
                         "const": "Card"
                       },
                       "child": {
-                        "type": "string",
-                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                        "$ref": "#/$defs/componentId"
                       }
                     },
                     "required": [
@@ -2092,6 +2087,10 @@
         "fields",
         "intents"
       ]
+    },
+    "componentId": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}(?![\\s\\S])"
     }
   }
 }

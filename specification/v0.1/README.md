@@ -12,3 +12,6 @@
 - [M0横断レビュー対応](../../docs/reviews/v0.1-m0-contract-review-2026-12-28.md): P0修正済み、[統合Fixture](integration/README.md)・REST mapping・Interaction Model・Error mapping採用。[独立レビューの採否・M0完了判定](../../docs/reviews/v0.1-m0-completion-2026-12-28.md): P0解決済み、M0詳細契約完了。次はM1 Local縦切り実装。P1は受入ゲートとして未検証。設計ベースラインは実装試験完了を意味しない。
 
 [横断レビュー](../../docs/reviews/v0.1-architecture-review.md)と[最小PoC計画](https://github.com/NexGen-org/nexgen/blob/main/docs/poc/plan.md)に従う。公開モックデータ、既知ドメイン、REST、固定のA2UI互換プロファイルのみ。
+
+## M1 — A2UI 1.0 適合性修正
+[M1-A2UI-001](../../docs/reviews/v0.1-m1-a2ui-001-2026-12-30.md): Component ID / child referenceのASCII XID subsetを承認し、Event Schema・Adapter契約・Golden Fixtureを整合化。A2UI 1.0、既存ADR、他のidentity/bindingは変更しない。実ブラウザ・M1 runtime受入は別途実装側で検証する。
